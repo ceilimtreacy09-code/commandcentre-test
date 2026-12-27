@@ -122,6 +122,7 @@ The site and app share the look of his Command Centre Athlete OS: a painted fjor
 - Office demo on index.html uses sessionStorage `cc.demo.office.v1` only. No sign-in, no network.
 - Plan config lives in js/plans.js (shared by index.html and paywall.html). Checkout stays off until a planId or link is filled in; while off, prices show as a preview and no trial is offered.
 - Plan rule in use: Command = rooms only, Wellness = Wellness only, Combined = both. Founder to confirm.
+- Google sign-in is OFF on the test site (`google: false` in signin.html). The Google client and Supabase provider exist, but the secret saved in Supabase is wrong. Fix that first, then set it to true.
 - Five taps on the logo of every page outside the app (and the round CC button in Athlete OS) open signin.html?private=1 (js/secret.js).
 - Private access (signin.html): tap the Command Centre logo (top left) five times quickly; one tap still goes home to open a code popup. Supabase emails a one-time sign-in link each time (signInWithOtp, redirect to app.html). Templates cannot be edited without custom SMTP, so emails carry a link; the code box still works if templates later include {{ .Token }}. Site URL and redirect URLs point at the GitHub Pages site (set Dec 2026). Access still needs an active row in public.memberships.
 - Tables public.secret_access and public.secret_access_attempts were dropped (Dec 2026, migration 20261223153000).

@@ -17,7 +17,7 @@ window.CC_AUTH = {
   url: 'https://zbkzdaiemtmusvbqzckd.supabase.co',
   key: 'sb_publishable_bh7pVVyxq2XsOyeVdV0_iA_wCkgjK8t',
   after: 'app.html',
-  google: true
+  google: false   // off (founder, 27 Dec 2026). Set to true to bring the button back once the Google secret in Supabase is right
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -190,7 +190,7 @@ h1{font:400 clamp(44px,5vw,64px)/1 var(--serif);margin:0 0 16px;letter-spacing:-
   /* Google only shows once it is switched on in Supabase (Authentication, Providers, Google).
      Until then the button would open a raw error page. It appears by itself after that, no code change needed. */
   { const g = $('google'), or = document.querySelector('.or'), show = v => { g.style.display = or.style.display = v ? '' : 'none'; }; show(false);
-    fetch(window.CC_AUTH.url + '/auth/v1/settings', { headers: { apikey: window.CC_AUTH.key } }).then(r => r.json()).then(j => show(!!(j.external && j.external.google))).catch(() => show(false)); }
+    if (window.CC_AUTH.google) fetch(window.CC_AUTH.url + '/auth/v1/settings', { headers: { apikey: window.CC_AUTH.key } }).then(r => r.json()).then(j => show(!!(j.external && j.external.google))).catch(() => show(false)); }
   $('google').onclick = async () => { if (!sb) return; busy(true); const r = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: dest } }); if (r.error) { msg(nice(r.error), true); busy(false); } };
   const showSigned = user => {
     ['f','magic','google'].forEach(i => $(i).hidden = true);
