@@ -74,6 +74,7 @@ The site and app share the look of his Command Centre Athlete OS: a painted fjor
 - Not wanted by the founder: a glow beam on the rail, floating widgets, flip-number boards.
 - Font: Manrope, in `fonts/`. No emoji, no fake names, no sample data. Images are separate files, never base64. Always respect `prefers-reduced-motion`.
 - **Photo backgrounds** (founder's picks, 27 Dec 2026): 12 dark, 12 bright in `images/backgrounds/` with `-t` thumbs. Look button → Pictures. home.html starts on Coast Office and wellness.html on Tea and Stillness (`DEF` in look.js; stored 'none' = the person chose a look instead). Both carry the same Command | Wellness switch (`.csw`). Keys `cc.site.pic`, `cc.site.wpic`. Start page mains: Coast Office (dark), Tea and Stillness (bright), set at the top of css/start.css. Not wanted: the other Porsche pictures, Countach, Moon Mountains.
+- "All-new update" card (`.newos` in look.css) on home.html and the app's Command home leads to athlete.html. Not shown in Wellness.
 - Wellness opens in Simple view unless the person has chosen Full.
 
 ## Working agreements

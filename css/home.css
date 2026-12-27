@@ -196,3 +196,6 @@ html:not(.quiet) dialog.welcome-tour[open]{animation:dlg .7s var(--spring)}
 @media(max-width:700px){.nav .end .btn{display:none}}
 @media(max-width:400px){.nav .ccw{width:104px}.csw a{padding:0 10px;font-size:13px}}
 html[data-pic=dark] .hero h1 i{color:rgba(255,253,246,.66)}
+
+.hrow{display:flex;justify-content:space-between;align-items:flex-end;gap:32px}.hrow>.newos{flex:none}
+@media(max-width:1000px){.hrow{flex-direction:column;align-items:stretch;gap:22px}}
