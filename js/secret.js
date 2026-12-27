@@ -9,7 +9,7 @@
     /* judged by when the finger landed, not when the page got round to it, so a slow device still counts all five */
     taps = e.timeStamp - last < 1500 ? taps + 1 : 1; last = e.timeStamp;
     if (taps >= 5) { taps = 0; location.href = 'signin.html?private=1'; return; }
-    const n = taps; if (n > 1) return;
+    const n = taps;   // one to four taps all do the logo's normal job once the tapping stops
     timer = setTimeout(() => requestAnimationFrame(() => setTimeout(() => { if (taps === n && last === e.timeStamp) { replay = true; a.click(); replay = false; } })), 480);
   }, true);
   document.addEventListener('dblclick', e => { if (e.target.closest?.(LOGO)) e.preventDefault(); });

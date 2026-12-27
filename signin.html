@@ -230,7 +230,7 @@ h1{font:400 clamp(44px,5vw,64px)/1 var(--serif);margin:0 0 16px;letter-spacing:-
       const now = Date.now(); taps = now - tapT < 700 ? taps + 1 : 1; tapT = now;
       clearTimeout(homeT);
       if (taps >= 5) { taps = 0; reset(); dlg.showModal(); $('kEmail').focus(); return; }
-      homeT = setTimeout(() => { if (taps === 1) location.href = 'index.html'; taps = 0; }, 700);
+      homeT = setTimeout(() => { taps = 0; location.href = 'index.html'; }, 700);
     });
     $('kClose').onclick = () => dlg.close();
     const send = async () => {
