@@ -75,6 +75,7 @@ The site and app share the look of his Command Centre Athlete OS: a painted fjor
 - Font: Manrope, in `fonts/`. No emoji, no fake names, no sample data. Images are separate files, never base64. Always respect `prefers-reduced-motion`.
 - **Photo backgrounds** (founder's picks, 27 Dec 2026): 12 dark, 12 bright in `images/backgrounds/` with `-t` thumbs. Look button → Pictures. home.html starts on Coast Office and wellness.html on Tea and Stillness (`DEF` in look.js; stored 'none' = the person chose a look instead). Both carry the same Command | Wellness switch (`.csw`). Keys `cc.site.pic`, `cc.site.wpic`. Start page mains: Coast Office (dark), Tea and Stillness (bright), set at the top of css/start.css. Not wanted: the other Porsche pictures, Countach, Moon Mountains.
 - "All-new update" card (`.newos` in look.css) on home.html and the app's Command home leads to athlete.html. Not shown in Wellness.
+- Athlete OS menu has a labelled "Command Centre" button under the initials: back to app.html if they came from it, otherwise home.html.
 - Wellness opens in Simple view unless the person has chosen Full.
 
 ## Working agreements
@@ -120,6 +121,7 @@ The site and app share the look of his Command Centre Athlete OS: a painted fjor
 - Office demo on index.html uses sessionStorage `cc.demo.office.v1` only. No sign-in, no network.
 - Plan config lives in js/plans.js (shared by index.html and paywall.html). Checkout stays off until a planId or link is filled in; while off, prices show as a preview and no trial is offered.
 - Plan rule in use: Command = rooms only, Wellness = Wellness only, Combined = both. Founder to confirm.
+- Five taps on the logo of every page outside the app (and the round CC button in Athlete OS) open signin.html?private=1 (js/secret.js).
 - Private access (signin.html): tap the Command Centre logo (top left) five times quickly; one tap still goes home to open a code popup. Supabase emails a one-time sign-in link each time (signInWithOtp, redirect to app.html). Templates cannot be edited without custom SMTP, so emails carry a link; the code box still works if templates later include {{ .Token }}. Site URL and redirect URLs point at the GitHub Pages site (set Dec 2026). Access still needs an active row in public.memberships.
 - Tables public.secret_access and public.secret_access_attempts were dropped (Dec 2026, migration 20261223153000).
 - legal.html / cookies.html (css/legal.css) added Dec 2026 and linked from every page footer. If anything new is stored in the browser or a new outside service is added, update cookies.html and the privacy section.
