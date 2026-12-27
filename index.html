@@ -11,26 +11,26 @@
 <link rel="preload" as="font" type="font/woff2" href="fonts/manrope.woff2" crossorigin>
 <link rel="stylesheet" href="css/start.css">
 <script>
-/* Old links such as index.html#pricing now live on home.html. Then set bright or dark before anything shows. */
+/* Old links such as index.html#pricing now live on home.html. Then set the centre before anything shows: Command is the dark picture, Wellness the bright one. */
 { const old = () => { if (/^#(try|pricing|residence|about|day|wellbeing)$/.test(location.hash)) location.replace('home.html' + location.hash); }; old(); addEventListener('hashchange', old); }
-(() => { let m = ''; try { m = localStorage.getItem('cc.site.mode'); } catch {} document.documentElement.dataset.mode = m === 'bright' || m === 'dark' ? m : matchMedia('(prefers-color-scheme: light)').matches ? 'bright' : 'dark'; })();
+(() => { let m = ''; try { m = localStorage.getItem('cc.site.mode'); } catch {} document.documentElement.dataset.mode = m === 'bright' ? m : 'dark'; })();
 </script>
 </head>
 <body>
 <div class="bg" aria-hidden="true"><i class="d"></i><i class="b"></i></div>
 <header>
   <a href="index.html" aria-label="Command Centre, start page"><img class="ond" src="images/brand/cc-word.svg" width="186" height="20" alt="Command Centre"><img class="onb" src="images/brand/cc-word-onlight.svg" width="186" height="20" alt=""></a>
-  <div class="sw" role="group" aria-label="Bright or dark"><i aria-hidden="true"></i><button type="button" data-m="bright">Bright</button><button type="button" data-m="dark">Dark</button></div>
+  <div class="sw" role="group" aria-label="Which centre"><i aria-hidden="true"></i><button type="button" data-m="dark" aria-label="Command Centre">Command<span> Centre</span></button><button type="button" data-m="bright" aria-label="Wellness Centre">Wellness<span> Centre</span></button></div>
 </header>
 <main>
   <h1>Where would you like to start?</h1>
   <p class="lead">Two centres, one account.</p>
   <div class="two">
-    <a class="c" href="home.html"><span class="mk"><img class="ond" src="images/brand/cc-peak.svg" alt=""><img class="onb" src="images/brand/cc-peak-onlight.svg" alt=""></span>
+    <a class="c cmd" href="home.html"><span class="mk"><img class="ond" src="images/brand/cc-peak.svg" alt=""><img class="onb" src="images/brand/cc-peak-onlight.svg" alt=""></span>
       <h2>Command Centre</h2>
       <p>Everything in its place. Food, training, sleep, money, habits and a journal, each in its own room.</p>
       <span class="go">Explore Command Centre</span></a>
-    <a class="c" href="wellness.html"><span class="mk lotus"><img class="ond" src="images/brand/wc-mark-ondark.webp" alt=""><img class="onb" src="images/brand/wc-mark.webp" alt=""></span>
+    <a class="c wel" href="wellness.html"><span class="mk lotus"><img class="ond" src="images/brand/wc-mark-ondark.webp" alt=""><img class="onb" src="images/brand/wc-mark.webp" alt=""></span>
       <h2>The Wellness Centre</h2>
       <p>Life at your own pace. For living with fibromyalgia, chronic pain and harder days.</p>
       <span class="go">Explore Wellness Centre</span></a>

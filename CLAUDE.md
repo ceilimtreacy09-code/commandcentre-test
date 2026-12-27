@@ -13,7 +13,7 @@ Owner: Ceilim (CJ). Call him "Sir". Be direct, keep explanations short, push bac
 ## Files
 
 ```
-index.html          start page: explains both centres, Bright | Dark switch (css/start.css, js/start.js)
+index.html          start page: explains both centres; switch = Command Centre (dark picture) | Wellness Centre (bright picture) (css/start.css, js/start.js)
 home.html           Command Centre homepage (rooms, a day in the house, pricing, about). index.html#pricing etc. forwards here
 wellness.html       The Wellness Centre landing page (light default, own theme toggle)
 paywall.html        membership / checkout page. Edit `window.CC_CHECKOUT` at the top: plan IDs and checkout links from Whop, prices, trial days

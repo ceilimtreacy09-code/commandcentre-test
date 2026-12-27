@@ -1,4 +1,4 @@
-/* Start page: Bright | Dark, and a little movement in the picture. The choice is kept on this device (cc.site.mode). */
+/* Start page: Command Centre (dark picture) | Wellness Centre (bright picture), and a little movement in the picture. The choice is kept on this device (cc.site.mode). */
 (() => {
   const H = document.documentElement, still = matchMedia('(prefers-reduced-motion:reduce)'), B = [...document.querySelectorAll('.sw button')];
   const paint = () => B.forEach(b => b.setAttribute('aria-pressed', b.dataset.m === H.dataset.mode)); paint();
