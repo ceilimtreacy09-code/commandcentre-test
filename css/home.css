@@ -10,7 +10,7 @@ h1 i,h2 i{font-style:normal;color:var(--soft)}
 .btn.ghost,.btn.g{background:var(--rail);color:var(--fg);border-color:var(--edge)}
 .btn.p{background:var(--acc);color:var(--accink)}
 .page,footer.gl{width:auto;max-width:1440px;margin:0 auto;padding:0 26px 0 140px}
-@media(min-width:1500px){.page,footer.gl{max-width:1560px}}
+@media(min-width:1500px){.page{max-width:1960px;margin:0}}
 .sec{padding:52px 0}
 .sec h2{font-size:clamp(34px,3.9vw,60px);line-height:1.04}
 /* top line */
@@ -92,7 +92,7 @@ html:not(.quiet) .qc:hover .qi path{animation:ink .75s cubic-bezier(.5,0,.2,1)}
 /* about, footer */
 .aboutc{align-items:center}.aboutc img{width:min(100%,380px);margin-bottom:40px}.aboutc h2{font-size:clamp(32px,3.2vw,48px)}
 footer.gl{padding:40px 44px 28px;margin:20px 26px 26px 140px;width:auto;max-width:none;font-size:14.5px}
-@media(min-width:1500px){footer.gl{max-width:1406px;margin:20px auto 26px;translate:57px 0}}
+@media(min-width:1500px){footer.gl{max-width:1794px}}
 .fw{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:32px}footer h4{margin:0 0 8px;font-size:14px;font-weight:600;color:var(--fg)}footer a{display:block;padding:5px 0;text-decoration:none;color:var(--muted)}footer a:hover{color:var(--fg)}
 footer .base{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:20px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
 /* smaller screens */
@@ -191,3 +191,8 @@ html:not(.quiet) dialog.welcome-tour[open]{animation:dlg .7s var(--spring)}
 .demo .add,.tr-chips button[aria-pressed=true],.tr-scale button[aria-pressed=true],.demo fieldset label:has(input:checked){background:var(--acc);color:var(--accink);border-color:transparent}
 @media(max-width:900px){.tr-head{grid-template-columns:1fr}.tr-ctrl{justify-self:start}.tr-row{margin-right:-16px;padding-right:16px}dialog.welcome-tour{bottom:84px}}
 @media(prefers-reduced-motion:reduce){dialog.demo[open]{animation:none!important}}
+
+/* phones: the bottom bar already has Join, so the switch takes the Get started spot */
+@media(max-width:700px){.nav .end .btn{display:none}}
+@media(max-width:400px){.nav .ccw{width:104px}.csw a{padding:0 10px;font-size:13px}}
+html[data-pic=dark] .hero h1 i{color:rgba(255,253,246,.66)}

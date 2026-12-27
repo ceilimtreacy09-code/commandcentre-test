@@ -14,10 +14,13 @@
   const wanted = () => saved() || (app && H.dataset.theme ? (H.dataset.theme === 'light' ? 'calm' : 'glass') : well() ? 'calm' : 'glass');
   /* the founder's chosen photo backgrounds: dark ones sit on Glass, bright ones on Calm */
   const PICS = { dark: ['Coast Office','Irish Lighthouse','Wicklow Peaks','Night Hills','Concrete Noir','London Noir','Manhattan Midnight','Underground Garage','Mechanical Watch','Chrome Gallery','Marble Figure','Black Abstract'], bright: ['Tea and Stillness','Garden Window','Rose Garden','Soft Sanctuary','Pink Orchard','Water Lily','Lilac Morning','Peony Window','Chiffon Light','Rose Quartz','Peach Coast','Mauve Rain'] }, slug = n => n.toLowerCase().replace(/ /g, '-'), ALL = [...PICS.dark, ...PICS.bright].map(slug), isBright = p => PICS.bright.map(slug).includes(p);
-  const pkey = () => well() ? 'cc.site.wpic' : 'cc.site.pic', savedPic = () => { try { const v = localStorage.getItem(pkey()); return ALL.includes(v) ? v : ''; } catch { return ''; } };
+  /* the homepage and the Wellness page start on the same two pictures as the start page */
+  const DEF = { home: 'coast-office', wellness: 'tea-and-stillness' }[page] || '';
+  const pkey = () => well() ? 'cc.site.wpic' : 'cc.site.pic', savedPic = () => { try { const v = localStorage.getItem(pkey()); return ALL.includes(v) ? v : v === 'none' ? '' : DEF; } catch { return DEF; } };
   let pic = savedPic();
   const paintPic = () => { H.toggleAttribute('data-pic', !!pic); if (pic) { H.dataset.pic = isBright(pic) ? 'bright' : 'dark'; H.style.setProperty('--pic', `url("${new URL('images/backgrounds/' + pic + '.webp', location.href).href}")`); } };
-  let look = wanted(), ready = false; paintPic();
+  const lookNow = () => pic ? (isBright(pic) ? 'calm' : 'glass') : wanted();
+  let look = lookNow(), ready = false; paintPic();
   H.dataset.look = look; H.dataset.page = page; H.classList.add('boot');
   if (page === 'wellness') H.dataset.theme = LIGHT.includes(look) ? 'light' : 'dark';
 
@@ -33,7 +36,7 @@
       const r = from.getBoundingClientRect(); H.style.setProperty('--vx', r.left + r.width / 2 + 'px'); H.style.setProperty('--vy', r.top + r.height / 2 + 'px'); document.startViewTransition(swap);
     } else swap();
   }
-  const pick = (v, b, p = '') => { try { localStorage.setItem(key(), v); p ? localStorage.setItem(pkey(), p) : localStorage.removeItem(pkey()); } catch {}
+  const pick = (v, b, p = '') => { try { localStorage.setItem(key(), v); p ? localStorage.setItem(pkey(), p) : localStorage.setItem(pkey(), 'none'); } catch {}
     apply(v, b);
     // the app keeps its own light/dark setting: keep the two in step
     if (app && H.dataset.theme && (H.dataset.theme === 'light') !== LIGHT.includes(v)) document.getElementById('theme')?.click(); };
@@ -57,7 +60,9 @@
   /* split a headline into words that arrive one by one */
   function words(h) { let i = 0; (function walk(n) { [...n.childNodes].forEach(c => { if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.data.split(/(\s+)/).forEach(w => { if (!w.trim()) return f.append(w); const s = document.createElement('span'); s.className = 'w'; s.style.setProperty('--i', i++); s.textContent = w; f.append(s); }); c.replaceWith(f); } else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c); }); })(h); }
   const burst = (x, y, n = 34, v = 7) => { if (!quiet() && !still.matches) window.CCScene?.fx(x, y, n, v); };
-  window.CCLook = { glide, words, burst, quiet, still, current: () => look, refresh: () => { const v = wanted(); if (v !== look || savedPic() !== pic || H.classList.contains('quiet') !== quiet()) apply(v); if (app && H.dataset.theme && (H.dataset.theme === 'light') !== LIGHT.includes(look)) document.getElementById('theme')?.click(); } };
+  window.CCLook = { glide, words, burst, quiet, still, current: () => look, refresh: () => { pic = savedPic(); const v = lookNow(); if (v !== look || H.style.getPropertyValue('--pic').includes('/' + pic + '.webp') !== !!pic || H.classList.contains('quiet') !== quiet()) apply(v); if (app && H.dataset.theme && (H.dataset.theme === 'light') !== LIGHT.includes(look)) document.getElementById('theme')?.click(); } };
+
+  document.addEventListener('click', e => { const a = e.target.closest?.('.csw a'); if (a) try { localStorage.setItem('cc.site.mode', a.dataset.m); } catch {} });
 
   const start = () => {
     if (ready) return; ready = true;
@@ -70,7 +75,7 @@
     const L = document.createElement('div'); L.className = 'looks'; K.append(L); const lb = K.firstChild, openK = v => { K.classList.toggle('open', v); lb.setAttribute('aria-expanded', v); if (v) paintSwitch(true); };
     lb.addEventListener('click', () => openK(!K.classList.contains('open'))); document.addEventListener('click', e => { if (!K.contains(e.target)) openK(false); }); K.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); openK(false); lb.focus(); } }); L.setAttribute('role', 'group'); L.setAttribute('aria-label', 'Look');
     L.innerHTML = LOOKS.map(v => `<button type="button" data-look="${v}" title="${NAME[v]}"><b class="dotl" aria-hidden="true"></b><span>${NAME[v]}</span></button>`).join('') + '<button type="button" class="morep"><b class="dotl" aria-hidden="true"></b><span>Pictures</span></button>';
-    const slot = document.querySelector('[data-looks]') || document.querySelector('.top .foot') || document.querySelector('.nav .end') || document.querySelector('.nav nav') || document.querySelector('.nav .acts') || document.querySelector('.top') || document.querySelector('.side');
+    const slot = document.querySelector('[data-looks]') || document.querySelector('.top .foot') || document.querySelector('.nav .end') || document.querySelector('.nav nav:not(.csw)') || document.querySelector('.nav .acts') || document.querySelector('.top') || document.querySelector('.side');
     if (slot) { if (slot.matches('.top,.side')) slot.append(K); else slot.prepend(K); }
     L.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.classList.contains('morep')) { openK(false); return pictures(lb); } if (pic || b.dataset.look !== look) pick(b.dataset.look, b); });
     H.classList.toggle('quiet', quiet()); logos(); paintSwitch(true); addEventListener('resize', () => paintSwitch(true)); document.fonts?.ready.then(() => paintSwitch(true));

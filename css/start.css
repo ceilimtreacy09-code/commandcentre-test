@@ -29,7 +29,8 @@ footer{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px}footer a{text-dec
 html[data-mode=dark] .cmd .go,html[data-mode=bright] .wel .go{background:var(--on);color:var(--onink);box-shadow:none}
 html[data-mode=dark] .cmd,html[data-mode=bright] .wel{border-color:color-mix(in srgb,var(--ink) 55%,transparent)}
 @media(hover:hover){.c:hover{translate:0 -5px}html .c:hover .go{background:var(--acc)!important;color:#fff!important;box-shadow:none}html[data-mode=dark] .c:hover .go{color:#23150d!important}}
-::view-transition-old(root){animation:none}::view-transition-new(root){animation:open .9s cubic-bezier(.6,0,.2,1)}@keyframes open{from{clip-path:circle(0 at var(--vx) var(--vy))}to{clip-path:circle(150% at var(--vx) var(--vy))}}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:none}::view-transition-new(root){animation:open .9s cubic-bezier(.6,0,.2,1)}@keyframes open{from{clip-path:circle(0 at var(--vx,80%) var(--vy,5%))}to{clip-path:circle(150% at var(--vx,80%) var(--vy,5%))}}
 @media(max-width:700px){.sw button span{display:none}}
 @media(max-width:820px){.bg{bottom:auto;height:50svh;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}.bg i{background-position:84% 50%}main{padding:27svh 0 24px}h1{font-size:38px}.lead{margin-bottom:20px;font-size:17px}header img{width:150px}.sw button{padding:0 14px}}
 @media(max-width:560px){.two{grid-template-columns:1fr;gap:12px}.c{padding:20px}.c p{margin-bottom:16px;font-size:15px}.mk{display:none!important}footer{gap:8px 18px}}

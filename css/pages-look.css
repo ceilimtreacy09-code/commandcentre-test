@@ -56,3 +56,6 @@ html[data-page=wellness] .pv .ph{flex-direction:column;gap:2px}html[data-page=we
 @media(max-width:560px){html[data-page=paywall] .bill{display:grid;grid-template-columns:1fr 1fr;border-radius:26px;gap:4px}html[data-page=paywall] .bill button{white-space:nowrap;padding:0 8px;gap:8px;font-size:15px}html[data-page=paywall] .save{font-size:11.5px;padding:3px 8px}
 .banner{left:12px;right:12px;bottom:12px;gap:12px;font-size:14px;padding:14px 16px;max-width:none}.banner .bx{flex:none}}
 .banner a{flex:none}
+html[data-page=wellness] .csw{background:var(--gl2);margin-left:auto!important}html[data-page=wellness] .nav nav:not(.csw){margin-left:14px}
+@media(max-width:760px){html[data-page=wellness] .nav .wrap{padding:7px 8px 7px 14px;gap:8px}html[data-page=wellness] .mark{font-size:0}html[data-page=wellness] .nav nav:not(.csw){margin-left:0;gap:8px}}
+@media(max-width:420px){html[data-page=wellness] .nav .lookw{display:none}}
