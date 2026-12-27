@@ -13,9 +13,8 @@ Owner: Ceilim (CJ). Call him "Sir". Be direct, keep explanations short, push bac
 ## Files
 
 ```
-index.html          sends everyone straight to home.html (founder, 27 Dec 2026), keeping #pricing etc.
-start.html          the old "Where would you like to start?" page, kept but not linked (css/start.css, js/start.js)
-home.html           Command Centre homepage (rooms, a day in the house, pricing, about). This is the front page; every logo and Home link leads here
+index.html          start page "Where would you like to start?" (css/start.css, js/start.js). Its logo and the Command card lead to home.html. index.html#pricing etc. forwards to home.html
+home.html           Command Centre homepage (rooms, a day in the house, pricing, about). Every logo and Home link on the site pages leads here. Inside the app and Command OS, the logo goes back to index.html instead (founder, 27 Dec 2026)
 athlete.html        Command OS, one self-contained page, copied from the repo command-centre-athlete-os (ed6e591) plus photo backgrounds and a link home. Members only (js/members.js: Command or Combined plan). Not on the start page. Own records: `cc.test.athlete.v2` here, `command-centre-v2` on the live one
 wellness.html       The Wellness Centre landing page (light default, own theme toggle)
 paywall.html        membership / checkout page. Edit `window.CC_CHECKOUT` at the top: plan IDs and checkout links from Whop, prices, trial days

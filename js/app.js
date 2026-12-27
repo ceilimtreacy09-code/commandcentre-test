@@ -1085,7 +1085,7 @@ function simpleHome() {
     </div>
     <figure class="h2photo"><img src="images/site/simple-wellness.webp" alt="A soft armchair by a sunny window with plants and a mug" width="454" height="570"></figure>
     <nav class="h2strip" aria-label="Wellness rooms">${main.map(([id, name]) => `<button data-wtab="${id}"><i class="ph-light ph-${WROOMICON[id]}" aria-hidden="true"></i><span>${name.replace(' Room', '')}</span></button>`).join('')}</nav>
-    <p class="h2foot">Saved on this device only · <button class="linkbtn" data-corner="exportBtn">Export</button> · <button class="linkbtn" data-corner="importBtn">Import</button> · <button class="linkbtn" data-wbig>${W.big ? 'Normal text' : 'Bigger text'}</button> · <a href="signout.html">Sign out</a></p>
+    <p class="h2foot"><a href="index.html">Start page</a> · Saved on this device only · <button class="linkbtn" data-corner="exportBtn">Export</button> · <button class="linkbtn" data-corner="importBtn">Import</button> · <button class="linkbtn" data-wbig>${W.big ? 'Normal text' : 'Bigger text'}</button> · <a href="signout.html">Sign out</a></p>
   </div>`;
 }
 /* ---------- one-tap day check-in, water, bad day plan, appointment calendar files, voice notes ---------- */
@@ -1200,7 +1200,7 @@ function renderRetreat() {
   document.body.classList.toggle('retreat', on);
   if (!on) { $('#wside').innerHTML = ''; $('#whome').innerHTML = ''; document.body.classList.remove('athome'); return; }
   document.body.classList.toggle('athome', t === 'home');
-  $('#wside').innerHTML = `<a class="wbrand" href="home.html" aria-label="Command Centre home page"><img data-mark="wc" src="${MARK(true)}" width="40" height="40" alt=""><span>The<b>Wellness Centre</b></span></a>` +
+  $('#wside').innerHTML = `<a class="wbrand" href="index.html" aria-label="Back to the start page"><img data-mark="wc" src="${MARK(true)}" width="40" height="40" alt=""><span>The<b>Wellness Centre</b></span></a>` +
     SIDE_NAV.map(([g, items]) => `<div class="sg">${g}</div><nav aria-label="${g}">${items.filter(i => i[0] === 'home' || !W.cust.hidden.includes(i[0])).map(([id, l, ic]) => `<button data-wtab="${id}" aria-current="${id === t}" title="${WDESC[id] || ''}"><i class="ph-light ph-${ic}" aria-hidden="true"></i><span>${l}${id === t && id !== 'home' && WDESC[id] ? `<small>${WDESC[id]}</small>` : ''}</span></button>`).join('')}</nav>`).join('') +
     `<div class="sfoot"><button data-flarequick class="sflare ${W.flare ? 'on' : ''}" aria-pressed="${!!W.flare}"><i class="ph-light ph-leaf" aria-hidden="true"></i><span>${W.flare ? 'Flare mode is on' : 'Flare mode'}</span>${W.flare ? '<em class="sdot" aria-hidden="true"></em>' : ''}</button>
      <div class="srow"><button data-layout title="Switch to Simple view"><i class="ph-light ph-layout" aria-hidden="true"></i><span>Simple</span></button>
@@ -1696,7 +1696,7 @@ function renderSnav() {
   n.innerHTML = `<button class="sni${p.atHome ? ' on' : ''}" ${p.homeAttr}${p.atHome ? ' aria-current="page"' : ''}>Home</button>` + menu('Logs', p.logs) + menu('Rooms', p.rooms) +
     (p.centre ? `<span class="sdiv" aria-hidden="true"></span>${p.centre}` : '');
   if (r) r.innerHTML = p.view;
-  if (m) m.innerHTML = `<button class="mi${p.atHome ? ' on' : ''}" ${p.homeAttr}>Home</button>
+  if (m) m.innerHTML = `<button class="mi${p.atHome ? ' on' : ''}" ${p.homeAttr}>Home</button><a class="mi" href="index.html">Start page</a>
     <p class="mh">Logs</p>${p.logs.join('').replace(/role="menuitem"/g, 'class="mi"')}
     <p class="mh">Rooms</p>${p.rooms.join('').replace(/role="menuitem"/g, 'class="mi"')}
     <div class="mrow">${p.centre}${p.view}</div>
@@ -1736,7 +1736,7 @@ function cSimpleHome() {
     </div>
     <figure class="h2photo"><img src="images/site/simple-command.webp" alt="A quiet desk by a window with a plant, a mug and a notebook" width="427" height="467"></figure>
     <nav class="h2strip rooms" aria-label="All rooms"><span class="h2sl">All rooms</span>${ROOMS.map(r => `<button data-cgo="${r.id}:"><img src="images/rooms/${r.id}-thumb.webp" width="72" height="56" alt=""><span>${r.name}</span></button>`).join('')}</nav>
-    <p class="h2foot">Saved on this device only · <button class="linkbtn" data-corner="exportBtn">Export</button> · <button class="linkbtn" data-corner="importBtn">Import</button> · <a href="signout.html">Sign out</a></p>
+    <p class="h2foot"><a href="index.html">Start page</a> · Saved on this device only · <button class="linkbtn" data-corner="exportBtn">Export</button> · <button class="linkbtn" data-corner="importBtn">Import</button> · <a href="signout.html">Sign out</a></p>
   </div>`;
 }
 /* Back: every Wellness page and room keeps where you came from. Back closes an open form first, then goes to the last page. */

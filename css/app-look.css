@@ -111,3 +111,6 @@ html[data-theme=light] .chooser{background:linear-gradient(90deg,rgba(255,250,24
 #nright{border:0!important;padding:0!important}
 @media(min-width:641px){.home2.wel .mood{display:flex;align-items:center;gap:10px;margin:20px 0 0!important;padding:10px 12px 10px 22px!important;width:fit-content;max-width:100%;border-radius:99px!important}.home2.wel .mood .mq{width:auto!important;margin:0 8px 0 0;color:var(--fg);font-size:15px;font-weight:600}}
 .panel{scrollbar-width:thin;scrollbar-color:var(--track) transparent}
+
+/* phones: the menu stops above the bottom bar, so its last links can always be reached */
+@media(max-width:900px){.mnavp{max-height:calc(100dvh - 62px - 96px - env(safe-area-inset-bottom,0px))!important;overscroll-behavior:contain}}
