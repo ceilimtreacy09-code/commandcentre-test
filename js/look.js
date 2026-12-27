@@ -9,14 +9,17 @@
   const app = page === 'app';
   const well = () => page === 'wellness' || (app && document.body?.classList.contains('wellmode'));
   const quiet = () => well() || H.classList.contains('calm') || !!H.dataset.wbg;
+  /* Wellness has its own, softer motion. Off with "reduce motion" in Settings, in flare mode, and when the device asks for less motion. */
+  const soft = () => well() && !still.matches && !H.classList.contains('calm') && !document.body?.classList.contains('flare');
+  const mark = () => { H.classList.toggle('quiet', quiet()); H.classList.toggle('soft', soft()); };
   const key = () => well() ? 'cc.site.wlook' : 'cc.site.look';
   const saved = () => { try { const v = localStorage.getItem(key()); return LOOKS.includes(v) ? v : ''; } catch { return ''; } };
   const wanted = () => saved() || (app && H.dataset.theme ? (H.dataset.theme === 'light' ? 'calm' : 'glass') : well() ? 'calm' : 'glass');
   /* the founder's chosen photo backgrounds: dark ones sit on Glass, bright ones on Calm */
   const PICS = { dark: ['Coast Office','Irish Lighthouse','Wicklow Peaks','Night Hills','Concrete Noir','London Noir','Manhattan Midnight','Underground Garage','Mechanical Watch','Chrome Gallery','Marble Figure','Black Abstract'], bright: ['Tea and Stillness','Garden Window','Rose Garden','Soft Sanctuary','Pink Orchard','Water Lily','Lilac Morning','Peony Window','Chiffon Light','Rose Quartz','Peach Coast','Mauve Rain'] }, slug = n => n.toLowerCase().replace(/ /g, '-'), ALL = [...PICS.dark, ...PICS.bright].map(slug), isBright = p => PICS.bright.map(slug).includes(p);
   /* the homepage and the Wellness page start on the same two pictures as the start page */
-  const DEF = { home: 'coast-office', wellness: 'tea-and-stillness' }[page] || '';
-  const pkey = () => well() ? 'cc.site.wpic' : 'cc.site.pic', savedPic = () => { try { const v = localStorage.getItem(pkey()); return ALL.includes(v) ? v : v === 'none' ? '' : DEF; } catch { return DEF; } };
+  const DEF = () => page === 'home' ? 'coast-office' : page === 'wellness' || (app && well() && !H.dataset.wbg) ? 'tea-and-stillness' : '';
+  const pkey = () => well() ? 'cc.site.wpic' : 'cc.site.pic', savedPic = () => { try { const v = localStorage.getItem(pkey()); return ALL.includes(v) ? v : v === 'none' ? '' : DEF(); } catch { return DEF(); } };
   let pic = savedPic();
   const paintPic = () => { H.toggleAttribute('data-pic', !!pic); if (pic) { H.dataset.pic = isBright(pic) ? 'bright' : 'dark'; H.style.setProperty('--pic', `url("${new URL('images/backgrounds/' + pic + '.webp', location.href).href}")`); } };
   const lookNow = () => pic ? (isBright(pic) ? 'calm' : 'glass') : wanted();
@@ -32,7 +35,7 @@
     document.querySelectorAll('img[src*="brand/cc-"]').forEach(i => { const s = i.getAttribute('src').replace('-onlight.svg', '.svg'), w = l ? s.replace(/(cc-(?:word|lockup|peak))\.svg/, '$1-onlight.svg') : s; if (w !== i.getAttribute('src')) i.src = w; }); };
   const paintSwitch = now => document.querySelectorAll('.looks').forEach(h => { h.querySelectorAll('button').forEach(b => { const on = !pic && b.dataset.look === look; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); glide(h, now); });
   function apply(v, from) {
-    const swap = () => { look = v; H.dataset.look = v; pic = savedPic(); paintPic(); H.classList.toggle('quiet', quiet());
+    const swap = () => { look = v; H.dataset.look = v; pic = savedPic(); paintPic(); mark();
       if (page === 'wellness') H.dataset.theme = LIGHT.includes(v) ? 'light' : 'dark';
       window.CCScene?.set(v); if (quiet()) window.CCScene?.wipe(); logos(); paintSwitch(!from); };
     if (from && document.startViewTransition && !still.matches && !H.classList.contains('lite')) {
@@ -50,7 +53,8 @@
     const b = h.querySelector('.on'); let d = h.querySelector(':scope>.disc'); if (!b || !b.offsetWidth) { if (d) d.style.opacity = 0; return; }
     if (!d) { d = document.createElement('i'); d.className = 'disc'; d.setAttribute('aria-hidden', 'true'); h.prepend(d); now = true; }
     const to = { x: b.offsetLeft, y: b.offsetTop, w: b.offsetWidth, h: b.offsetHeight }, f = d.at || to, css = (q, sx = 1, sy = 1) => ({ transform: `translate(${q.x}px,${q.y}px) scale(${sx},${sy})`, width: q.w + 'px', height: q.h + 'px' });
-    d.style.opacity = 1; d.at = to; Object.assign(d.style, css(to)); if (now || still.matches || quiet() || (f.x === to.x && f.y === to.y)) return;
+    d.style.opacity = 1; d.at = to; Object.assign(d.style, css(to)); if (now || still.matches || (quiet() && !soft()) || (f.x === to.x && f.y === to.y)) return;
+    if (soft()) return void d.animate([css(f), css(to)], { duration: 620, easing: 'cubic-bezier(.3,.7,.2,1)' });
     const row = Math.abs(to.x - f.x) > Math.abs(to.y - f.y), far = Math.min(.75, (Math.abs(to.x - f.x) + Math.abs(to.y - f.y)) / 420), mid = { x: (f.x + to.x) / 2, y: (f.y + to.y) / 2, w: (f.w + to.w) / 2, h: (f.h + to.h) / 2 };
     d.animate([css(f), { ...css(mid, row ? 1 + far : 1 - far * .45, row ? 1 - far * .45 : 1 + far), offset: .38 }, { ...css(to, row ? .88 : 1.1, row ? 1.1 : .88), offset: .7 }, css(to)], { duration: 560, easing: 'cubic-bezier(.35,0,.2,1)' });
   }
@@ -63,10 +67,10 @@
   }
   /* split a headline into words that arrive one by one */
   function words(h) { let i = 0; (function walk(n) { [...n.childNodes].forEach(c => { if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.data.split(/(\s+)/).forEach(w => { if (!w.trim()) return f.append(w); const s = document.createElement('span'); s.className = 'w'; s.style.setProperty('--i', i++); s.textContent = w; f.append(s); }); c.replaceWith(f); } else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c); }); })(h); }
-  const burst = (x, y, n = 34, v = 7) => { if (!quiet() && !still.matches) window.CCScene?.fx(x, y, n, v); };
+  const burst = (x, y, n = 34, v = 7) => { if (soft()) { const i = document.createElement('i'); i.className = 'bloom'; i.style.left = x + 'px'; i.style.top = y + 'px'; i.innerHTML = '<b></b><b></b><b></b>'; document.body.append(i); return setTimeout(() => i.remove(), 1700); } if (!quiet() && !still.matches) window.CCScene?.fx(x, y, n, v); };
   /* have the other centre's picture ready before switching, so it never pops in late */
   const preload = w => { let v = ''; try { v = localStorage.getItem(w ? 'cc.site.wpic' : 'cc.site.pic'); } catch {} if (!ALL.includes(v)) return Promise.resolve(); const i = new Image(); i.src = 'images/backgrounds/' + v + '.webp'; return Promise.race([i.decode().catch(() => {}), new Promise(r => setTimeout(r, 450))]); };
-  window.CCLook = { preload, glide, words, burst, quiet, still, current: () => look, refresh: () => { pic = savedPic(); const v = lookNow(); if (v !== look || H.style.getPropertyValue('--pic').includes('/' + pic + '.webp') !== !!pic || H.classList.contains('quiet') !== quiet()) apply(v); if (app && H.dataset.theme && (H.dataset.theme === 'light') !== LIGHT.includes(look)) document.getElementById('theme')?.click(); } };
+  window.CCLook = { soft, mark, preload, glide, words, burst, quiet, still, current: () => look, refresh: () => { pic = savedPic(); const v = lookNow(); if (v !== look || H.style.getPropertyValue('--pic').includes('/' + pic + '.webp') !== !!pic || H.classList.contains('quiet') !== quiet()) apply(v); mark(); if (app && H.dataset.theme && (H.dataset.theme === 'light') !== LIGHT.includes(look)) document.getElementById('theme')?.click(); } };
 
   document.addEventListener('click', e => { const a = e.target.closest?.('.csw a'); if (a) try { localStorage.setItem('cc.site.mode', a.dataset.m); } catch {} });
 
@@ -84,10 +88,14 @@
     const slot = document.querySelector('[data-looks]') || document.querySelector('.top .foot') || document.querySelector('.nav .end') || document.querySelector('.nav nav:not(.csw)') || document.querySelector('.nav .acts') || document.querySelector('.top') || document.querySelector('.side');
     if (slot) { if (slot.matches('.top,.side')) slot.append(K); else slot.prepend(K); }
     L.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.classList.contains('morep')) { openK(false); return pictures(lb); } if (pic || b.dataset.look !== look) pick(b.dataset.look, b); });
-    H.classList.toggle('quiet', quiet()); logos(); paintSwitch(true); addEventListener('resize', () => paintSwitch(true)); document.fonts?.ready.then(() => paintSwitch(true));
+    mark(); logos(); paintSwitch(true); addEventListener('resize', () => paintSwitch(true)); document.fonts?.ready.then(() => paintSwitch(true));
     setTimeout(() => H.classList.remove('boot'), 2600);
 
     /* cards arrive as you scroll to them */
+    if (page === 'wellness' && soft()) {
+      document.querySelectorAll('.hero h1,.spaces h2,.split h2,.priv h2,.cta h2').forEach(e => { e.dataset.words = ''; e.dataset.rise = ''; });
+      document.querySelectorAll('.hero p,.hero .ctas,.pv,.sp a,.split .wrap,.priv .wrap,.cta .wrap').forEach(e => e.dataset.rise = '');
+    }
     const R = [...document.querySelectorAll('[data-rise]')];
     if (!still.matches && 'IntersectionObserver' in window && R.length) {
       document.querySelectorAll('h1[data-words],h2[data-words]').forEach(words);
@@ -100,11 +108,11 @@
   /* cards tilt and catch the light under the pointer; buttons lean and ripple */
   const TILT = '.gl,.plan-c,.tr-card,.h2card,.plan', LEAN = '.act .btn,.rail a,.rail button'; let hov = null, ln = null;
   addEventListener('pointermove', e => {
-    if (e.pointerType === 'touch' || still.matches || quiet() || !e.target.closest) return;
-    const c = e.target.closest(TILT);
+    if (e.pointerType === 'touch' || still.matches || (quiet() && !soft()) || !e.target.closest) return; const sf = soft();
+    const c = e.target.closest(sf ? TILT + ',.sp a,.pt,.wrooms button,.qt button,.welcome,.mood' : TILT);
     if (hov && hov !== c) { hov.classList.remove('hov'); hov.style.removeProperty('--rx'); hov.style.removeProperty('--ry'); }
-    if (hov = c) { const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, k = Math.min(1, 380 / Math.max(r.width, r.height)) * 2.2; c.classList.add('hov'); c.style.setProperty('--mx', x + 'px'); c.style.setProperty('--my', y + 'px'); c.style.setProperty('--ry', ((x / r.width - .5) * k * 2).toFixed(2) + 'deg'); c.style.setProperty('--rx', ((.5 - y / r.height) * k * 2).toFixed(2) + 'deg'); }
-    const b = e.target.closest(LEAN); if (ln && ln !== b) ln.style.translate = ''; if (ln = b) { const r = b.getBoundingClientRect(); b.style.translate = `${((e.clientX - r.left) / r.width - .5) * 8}px ${((e.clientY - r.top) / r.height - .5) * 8}px`; }
+    if (hov = c) { const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, k = Math.min(1, 380 / Math.max(r.width, r.height)) * 2.2; c.classList.add('hov'); c.style.setProperty('--mx', x + 'px'); c.style.setProperty('--my', y + 'px'); if (!sf) c.style.setProperty('--ry', ((x / r.width - .5) * k * 2).toFixed(2) + 'deg'); if (!sf) c.style.setProperty('--rx', ((.5 - y / r.height) * k * 2).toFixed(2) + 'deg'); }
+    if (sf) return; const b = e.target.closest(LEAN); if (ln && ln !== b) ln.style.translate = ''; if (ln = b) { const r = b.getBoundingClientRect(); b.style.translate = `${((e.clientX - r.left) / r.width - .5) * 8}px ${((e.clientY - r.top) / r.height - .5) * 8}px`; }
   }, { passive: true });
   addEventListener('pointerdown', e => { const b = e.target.closest?.('.btn,.choose,.go,.tr-go'); if (!b || still.matches || quiet()) return; const r = b.getBoundingClientRect(), i = document.createElement('i'); i.className = 'rip'; i.style.left = e.clientX - r.left + 'px'; i.style.top = e.clientY - r.top + 'px'; b.append(i); setTimeout(() => i.remove(), 700); });
 })();

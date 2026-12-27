@@ -1633,7 +1633,7 @@ document.addEventListener('click', e => {
   if (x = q('data-later')) { const c = W.commits.find(y => y.id === x.dataset.later); const d = new Date(); d.setDate(d.getDate() + 1); c.day = dk(d); commit('Moved to tomorrow'); renderPanel(); return; }
   if (x = q('data-act')) { const a = W.spoons[K].acts.find(y => y.id === x.dataset.act); a.done = !a.done; commit(); renderPanel(); return; }
   if (x = q('data-cs')) { const dd = W.cycle.days[K] || (W.cycle.days[K] = { s: [] }); const i = dd.s.indexOf(x.dataset.cs); i > -1 ? dd.s.splice(i, 1) : dd.s.push(x.dataset.cs); commit(); renderPanel(); return; }
-  if (x = q('data-wtab')) { wPush(); WSPOT = null; TAB.well = x.dataset.wtab; OPEN.note = null; WSLIDE = 'fwd'; OPEN.meal = null; OPEN.gp = false; $('#panel').scrollTop = 0; renderStage(); renderPanel(); renderDock(); history.replaceState(null, '', '#wellness'); return; }
+  if (x = q('data-wtab')) { wPush(); WSPOT = null; TAB.well = x.dataset.wtab; OPEN.note = null; OPEN.meal = null; OPEN.gp = false; wsmooth(() => { $('#panel').scrollTop = 0; scrollTo(0, 0); renderStage(); renderPanel(); renderDock(); history.replaceState(null, '', '#wellness'); }); return; }
   if (x = q('data-hide')) { const id = x.dataset.hide, h = W.cust.hidden, i = h.indexOf(id); if (i > -1) h.splice(i, 1); else { if (WLIST.filter(y => y[0] !== 'privacy' && !h.includes(y[0])).length <= 1) return toast('Keep at least one space'); h.push(id); } commit(); renderStage(); renderPanel(); renderDock(); return; }
   if (x = q('data-tile')) { const t = W.cust.tiles, i = t.indexOf(x.dataset.tile); if (i > -1) t.splice(i, 1); else { if (t.length >= 5) return toast('Five shortcuts at most'); t.push(x.dataset.tile); } commit(); renderPanel(); return; }
   if (x = q('data-wspot')) { const h = Object.values(WSPOTS).flat().find(y => y.id === x.dataset.wspot); WSPOT = WSPOT === h.id ? null : h.id; renderStage(); if (WSPOT) h.act(); return; }
@@ -1743,8 +1743,8 @@ function cSimpleHome() {
 const WHIST = []; let WSLIDE = '';
 const wState = () => ({ tab: TAB.well || 'home', spot: WSPOT });
 function wPush() { if (!WELL()) return; const s = wState(), l = WHIST[WHIST.length - 1]; if (!l || l.tab !== s.tab || l.spot !== s.spot) WHIST.push(s); if (WHIST.length > 30) WHIST.shift(); }
-function wBack() {
-  WSLIDE = 'back';
+function wBack() { wsmooth(wBackNow); }
+function wBackNow() {
   if (OPEN.flare || OPEN.energy || OPEN.gp || OPEN.meal || OPEN.note) {
     OPEN.flare = OPEN.energy = OPEN.gp = false; OPEN.meal = null; OPEN.note = null;
     const l = WHIST[WHIST.length - 1];   // opened straight from another page (e.g. Home): go back there, not to the room behind the form
@@ -1850,6 +1850,8 @@ function smooth(change, before) {
   const run = () => { const t = document.startViewTransition(all); t.ready.catch(() => {}); t.finished.catch(() => {}); };
   before ? before.then(run, run) : run();
 }
+/* Wellness rooms change with the same soft fade (off in flare mode and with reduce motion) */
+function wsmooth(change) { window.CCLook?.soft() ? smooth(change) : change(); }
 let MODEBUSY = false;
 function setMode(m) {
   if (ACC !== 'combined' && m !== ACC) { toast(`Your plan includes the ${ACC === 'wellness' ? 'Wellness Centre' : 'Command Centre'}. Choose Combined for both.`); return; }

@@ -23,7 +23,7 @@
     } else if (rail.offsetWidth && rail.querySelector('.disc')?.style.opacity !== '1') look.glide(rail, true);
     // a new room or home arrives with movement; changes inside a room don't
     const now = p.at + wel;
-    if (now !== lastNav) { const first = !lastNav; lastNav = now; const v = $('#panel .view'); if (v && !look.still.matches) { v.classList.remove('arrive'); [...v.querySelectorAll('.h2card,.h2strip.rooms button,.block')].forEach((e, k) => e.style.setProperty('--n', k)); if (!look.quiet()) { const h = v.querySelector('h1'); if (h && !h.querySelector('.w')) { look.words(h); h.querySelectorAll('.w').forEach(w => w.classList.add('go1')); } } v.classList.add('arrive'); } if (!first) { const k = all.findIndex(a => a[3]); window.CCScene?.cam((3 - k) * 3); } }
+    if (now !== lastNav) { const first = !lastNav; lastNav = now; for (const v of [$('#panel .view'), wel && $('#whome')]) if (v && !look.still.matches) { v.classList.remove('arrive'); [...v.querySelectorAll('.h2card,.h2strip.rooms button,.block')].forEach((e, k) => e.style.setProperty('--n', k)); if (look.soft()) [...v.querySelectorAll('.h2card,.h2sec,.mood,.h2flare,.h2strip,.welcome,.qt button,.wrooms li,.block')].forEach((e, k) => e.style.setProperty('--n', Math.min(k, 14))); if (!look.quiet() || look.soft()) { const h = v.querySelector('h1'); if (h && !h.querySelector('.w')) { look.words(h); h.querySelectorAll('.w').forEach(w => w.classList.add('go1')); } } void v.offsetWidth; v.classList.add('arrive'); } if (!first) { const k = all.findIndex(a => a[3]); window.CCScene?.cam((3 - k) * 3); } }
   }
   function open() {
     const p = window.CC_NAV(), wel = p.wel; back = document.activeElement;
