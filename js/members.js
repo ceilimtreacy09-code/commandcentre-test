@@ -1,4 +1,4 @@
-/* Athlete OS is for Command and Combined members. Same check as js/access.js:
+/* Command OS is for Command and Combined members. Same check as js/access.js:
    not signed in -> sign-in (and back here after), no active membership -> the membership page. */
 (() => {
   const H = document.documentElement, show = () => H.classList.remove('gated');

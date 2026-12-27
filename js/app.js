@@ -1728,7 +1728,7 @@ function cSimpleHome() {
       <h1 class="h2title">Get started.</h1>
       <p class="h2sub">Choose one thing to do.</p>
       <div class="h2prog"><span class="num">${done} of ${ROOMS.length}</span> rooms handled today<span class="h2bar" role="progressbar" aria-label="Rooms handled today" aria-valuemin="0" aria-valuemax="${ROOMS.length}" aria-valuenow="${done}"><i style="width:${Math.round(done / ROOMS.length * 100)}%"></i></span></div>
-      <a class="newos inapp" href="athlete.html"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26"/><circle class="run" pathLength="1" cx="32" cy="32" r="26"/><path d="M35.500 21a2.200 2.200 0 1 0 0-4.400a2.200 2.200 0 1 0 0 4.400M23.500 29l6-4.500 6 1.500 3 4.500h4.500M32.500 26l-3 9 6 3v8M29 37l-3 4.500h-4.500"/></svg><span class="nt"><small>All-new update</small><b>Athlete OS is here</b><em>Readiness, training load, runs, lifts and a plan.</em></span><span class="ngo">Switch to the new OS</span></a>
+      <a class="newos inapp" href="athlete.html"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26"/><circle class="run" pathLength="1" cx="32" cy="32" r="26"/><path d="M35.500 21a2.200 2.200 0 1 0 0-4.400a2.200 2.200 0 1 0 0 4.400M23.500 29l6-4.500 6 1.500 3 4.500h4.500M32.500 26l-3 9 6 3v8M29 37l-3 4.500h-4.500"/></svg><span class="nt"><small>All-new update</small><b>Command OS is here</b><em>Readiness, training load, runs, lifts and a plan.</em></span><span class="ngo">Switch to the new OS</span></a>
       <h2 class="h2sec"><span>Body</span></h2>
       <div class="h2grid g2">${pick(['island', 'glass', 'bench', 'clock']).map(c => card(c)).join('')}</div>
       <h2 class="h2sec"><span>Mind &amp; money</span></h2>
