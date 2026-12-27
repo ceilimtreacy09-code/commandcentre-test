@@ -13,7 +13,8 @@ Owner: Ceilim (CJ). Call him "Sir". Be direct, keep explanations short, push bac
 ## Files
 
 ```
-index.html          public homepage (hero, residence map, a day in the house, pricing, about)
+index.html          start page: explains both centres, Bright | Dark switch (css/start.css, js/start.js)
+home.html           Command Centre homepage (rooms, a day in the house, pricing, about). index.html#pricing etc. forwards here
 wellness.html       The Wellness Centre landing page (light default, own theme toggle)
 paywall.html        membership / checkout page. Edit `window.CC_CHECKOUT` at the top: plan IDs and checkout links from Whop, prices, trial days
 signout.html        signs the browser out (Supabase local sign-out), says records stay on this device; linked as "Sign out" in the app corner
@@ -71,6 +72,7 @@ The site and app share the look of his Command Centre Athlete OS: a painted fjor
 - **Wellness stays still:** starts in Calm, no drifting, tilt or sparks (`quiet()` in look.js).
 - Not wanted by the founder: a glow beam on the rail, floating widgets, flip-number boards.
 - Font: Manrope, in `fonts/`. No emoji, no fake names, no sample data. Images are separate files, never base64. Always respect `prefers-reduced-motion`.
+- **Photo backgrounds** (founder's picks, 27 Dec 2026): 12 dark, 12 bright in `images/backgrounds/` with `-t` thumbs. Look button → Pictures. Keys `cc.site.pic`, `cc.site.wpic`. Start page mains: Coast Office (dark), Tea and Stillness (bright), set at the top of css/start.css. Not wanted: the other Porsche pictures, Countach, Moon Mountains.
 - Wellness opens in Simple view unless the person has chosen Full.
 
 ## Working agreements

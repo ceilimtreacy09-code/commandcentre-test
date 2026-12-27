@@ -12,23 +12,28 @@
   const key = () => well() ? 'cc.site.wlook' : 'cc.site.look';
   const saved = () => { try { const v = localStorage.getItem(key()); return LOOKS.includes(v) ? v : ''; } catch { return ''; } };
   const wanted = () => saved() || (app && H.dataset.theme ? (H.dataset.theme === 'light' ? 'calm' : 'glass') : well() ? 'calm' : 'glass');
-  let look = wanted(), ready = false;
+  /* the founder's chosen photo backgrounds: dark ones sit on Glass, bright ones on Calm */
+  const PICS = { dark: ['Coast Office','Irish Lighthouse','Wicklow Peaks','Night Hills','Concrete Noir','London Noir','Manhattan Midnight','Underground Garage','Mechanical Watch','Chrome Gallery','Marble Figure','Black Abstract'], bright: ['Tea and Stillness','Garden Window','Rose Garden','Soft Sanctuary','Pink Orchard','Water Lily','Lilac Morning','Peony Window','Chiffon Light','Rose Quartz','Peach Coast','Mauve Rain'] }, slug = n => n.toLowerCase().replace(/ /g, '-'), ALL = [...PICS.dark, ...PICS.bright].map(slug), isBright = p => PICS.bright.map(slug).includes(p);
+  const pkey = () => well() ? 'cc.site.wpic' : 'cc.site.pic', savedPic = () => { try { const v = localStorage.getItem(pkey()); return ALL.includes(v) ? v : ''; } catch { return ''; } };
+  let pic = savedPic();
+  const paintPic = () => { H.toggleAttribute('data-pic', !!pic); if (pic) { H.dataset.pic = isBright(pic) ? 'bright' : 'dark'; H.style.setProperty('--pic', `url("${new URL('images/backgrounds/' + pic + '.webp', location.href).href}")`); } };
+  let look = wanted(), ready = false; paintPic();
   H.dataset.look = look; H.dataset.page = page; H.classList.add('boot');
   if (page === 'wellness') H.dataset.theme = LIGHT.includes(look) ? 'light' : 'dark';
 
   /* white logos on dark looks, black logos on light ones (the app does its own) */
   const logos = () => { if (app) return; const l = LIGHT.includes(look);
     document.querySelectorAll('img[src*="brand/cc-"]').forEach(i => { const s = i.getAttribute('src').replace('-onlight.svg', '.svg'), w = l ? s.replace(/(cc-(?:word|lockup|peak))\.svg/, '$1-onlight.svg') : s; if (w !== i.getAttribute('src')) i.src = w; }); };
-  const paintSwitch = now => document.querySelectorAll('.looks').forEach(h => { h.querySelectorAll('button').forEach(b => { const on = b.dataset.look === look; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); glide(h, now); });
+  const paintSwitch = now => document.querySelectorAll('.looks').forEach(h => { h.querySelectorAll('button').forEach(b => { const on = !pic && b.dataset.look === look; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); glide(h, now); });
   function apply(v, from) {
-    const swap = () => { look = v; H.dataset.look = v; H.classList.toggle('quiet', quiet());
+    const swap = () => { look = v; H.dataset.look = v; pic = savedPic(); paintPic(); H.classList.toggle('quiet', quiet());
       if (page === 'wellness') H.dataset.theme = LIGHT.includes(v) ? 'light' : 'dark';
       window.CCScene?.set(v); if (quiet()) window.CCScene?.wipe(); logos(); paintSwitch(!from); };
     if (from && document.startViewTransition && !still.matches && !quiet() && !H.classList.contains('lite')) {
       const r = from.getBoundingClientRect(); H.style.setProperty('--vx', r.left + r.width / 2 + 'px'); H.style.setProperty('--vy', r.top + r.height / 2 + 'px'); document.startViewTransition(swap);
     } else swap();
   }
-  const pick = (v, b) => { try { localStorage.setItem(key(), v); } catch {}
+  const pick = (v, b, p = '') => { try { localStorage.setItem(key(), v); p ? localStorage.setItem(pkey(), p) : localStorage.removeItem(pkey()); } catch {}
     apply(v, b);
     // the app keeps its own light/dark setting: keep the two in step
     if (app && H.dataset.theme && (H.dataset.theme === 'light') !== LIGHT.includes(v)) document.getElementById('theme')?.click(); };
@@ -42,22 +47,32 @@
     const row = Math.abs(to.x - f.x) > Math.abs(to.y - f.y), far = Math.min(.75, (Math.abs(to.x - f.x) + Math.abs(to.y - f.y)) / 420), mid = { x: (f.x + to.x) / 2, y: (f.y + to.y) / 2, w: (f.w + to.w) / 2, h: (f.h + to.h) / 2 };
     d.animate([css(f), { ...css(mid, row ? 1 + far : 1 - far * .45, row ? 1 - far * .45 : 1 + far), offset: .38 }, { ...css(to, row ? .88 : 1.1, row ? 1.1 : .88), offset: .7 }, css(to)], { duration: 560, easing: 'cubic-bezier(.35,0,.2,1)' });
   }
+  function pictures(back) {
+    let d = document.getElementById('picd');
+    if (!d) { d = document.createElement('dialog'); d.id = 'picd'; d.setAttribute('aria-labelledby', 'picT'); document.body.append(d); d.addEventListener('click', e => { if (e.target === d || e.target.closest('.px')) return d.close(); const b = e.target.closest('[data-pick]'); if (!b) return; const p = b.dataset.pick; pick(p ? (isBright(p) ? 'calm' : 'glass') : (well() ? 'calm' : 'glass'), b, p); d.querySelectorAll('[data-pick]').forEach(x => x.setAttribute('aria-pressed', x.dataset.pick === pic)); }); }
+    const grp = (t, L) => `<h3>${t}</h3><div class="pg">${L.map(n => `<button type="button" data-pick="${slug(n)}" aria-pressed="${slug(n) === pic}"><img src="images/backgrounds/${slug(n)}-t.webp" width="420" height="236" loading="lazy" alt=""><span>${n}</span></button>`).join('')}</div>`;
+    d.innerHTML = `<div class="ph"><div><h2 id="picT">Pick a background</h2><p>${well() ? 'For the Wellness Centre.' : 'For the Command Centre.'} Saved on this device.</p></div><button type="button" class="px" aria-label="Close">×</button></div>` + (well() ? grp('Bright', PICS.bright) + grp('Dark', PICS.dark) : grp('Dark', PICS.dark) + grp('Bright', PICS.bright)) + `<button type="button" class="pn btn ghost" data-pick="" aria-pressed="${!pic}">No picture</button>`;
+    d.onclose = () => back.focus(); d.showModal();
+  }
   /* split a headline into words that arrive one by one */
   function words(h) { let i = 0; (function walk(n) { [...n.childNodes].forEach(c => { if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.data.split(/(\s+)/).forEach(w => { if (!w.trim()) return f.append(w); const s = document.createElement('span'); s.className = 'w'; s.style.setProperty('--i', i++); s.textContent = w; f.append(s); }); c.replaceWith(f); } else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c); }); })(h); }
   const burst = (x, y, n = 34, v = 7) => { if (!quiet() && !still.matches) window.CCScene?.fx(x, y, n, v); };
-  window.CCLook = { glide, words, burst, quiet, still, current: () => look, refresh: () => { const v = wanted(); if (v !== look || H.classList.contains('quiet') !== quiet()) apply(v); if (app && H.dataset.theme && (H.dataset.theme === 'light') !== LIGHT.includes(look)) document.getElementById('theme')?.click(); } };
+  window.CCLook = { glide, words, burst, quiet, still, current: () => look, refresh: () => { const v = wanted(); if (v !== look || savedPic() !== pic || H.classList.contains('quiet') !== quiet()) apply(v); if (app && H.dataset.theme && (H.dataset.theme === 'light') !== LIGHT.includes(look)) document.getElementById('theme')?.click(); } };
 
   const start = () => {
     if (ready) return; ready = true;
     const f = document.createElement('div'); f.id = 'fj'; f.setAttribute('aria-hidden', 'true'); document.body.prepend(f);
-    window.CCScene?.build(look, quiet);
+    window.CCScene?.build(look, () => quiet() || !!pic);
+    const pd = document.createElement('div'); pd.id = 'pic'; pd.setAttribute('aria-hidden', 'true'); document.body.prepend(pd);
+    // choosing your own picture or a tint in Wellness settings takes over from these
+    document.addEventListener('click', e => { if (pic && well() && e.target.closest?.('button[data-wbg],[data-wbgphoto],button[data-wbgs]')) { try { localStorage.removeItem(pkey()); } catch {} apply(look); } }, true);
     const K = document.createElement('div'); K.className = 'lookw'; K.innerHTML = '<button type="button" class="lookb" aria-expanded="false" aria-label="Change the look" title="Change the look"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 3.500a8.500 8.500 0 0 1 0 17z"/></svg></button>';
     const L = document.createElement('div'); L.className = 'looks'; K.append(L); const lb = K.firstChild, openK = v => { K.classList.toggle('open', v); lb.setAttribute('aria-expanded', v); if (v) paintSwitch(true); };
     lb.addEventListener('click', () => openK(!K.classList.contains('open'))); document.addEventListener('click', e => { if (!K.contains(e.target)) openK(false); }); K.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); openK(false); lb.focus(); } }); L.setAttribute('role', 'group'); L.setAttribute('aria-label', 'Look');
-    L.innerHTML = LOOKS.map(v => `<button type="button" data-look="${v}" title="${NAME[v]}"><b class="dotl" aria-hidden="true"></b><span>${NAME[v]}</span></button>`).join('');
+    L.innerHTML = LOOKS.map(v => `<button type="button" data-look="${v}" title="${NAME[v]}"><b class="dotl" aria-hidden="true"></b><span>${NAME[v]}</span></button>`).join('') + '<button type="button" class="morep"><b class="dotl" aria-hidden="true"></b><span>Pictures</span></button>';
     const slot = document.querySelector('[data-looks]') || document.querySelector('.top .foot') || document.querySelector('.nav .end') || document.querySelector('.nav nav') || document.querySelector('.nav .acts') || document.querySelector('.top') || document.querySelector('.side');
     if (slot) { if (slot.matches('.top,.side')) slot.append(K); else slot.prepend(K); }
-    L.addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.look !== look) pick(b.dataset.look, b); });
+    L.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.classList.contains('morep')) { openK(false); return pictures(lb); } if (pic || b.dataset.look !== look) pick(b.dataset.look, b); });
     H.classList.toggle('quiet', quiet()); logos(); paintSwitch(true); addEventListener('resize', () => paintSwitch(true)); document.fonts?.ready.then(() => paintSwitch(true));
     setTimeout(() => H.classList.remove('boot'), 2600);
 

@@ -103,3 +103,10 @@ body.retreat .welcome,body.retreat .qt button,body.retreat .wrooms button{backgr
 .wside .sg{letter-spacing:0!important;text-transform:none!important}
 .home2 .h2prog .num{white-space:nowrap}
 @media(max-width:900px){.home2 .h2prog{flex-wrap:wrap}.home2 .h2bar{margin:0;flex-basis:100%}.home2 .h2grid>:last-child:nth-child(odd){grid-column:1/-1;min-height:104px}body.wellmode .rail>:is(a,button){font-size:9px}}
+
+/* first visit: the same start screen as index.html, on the main dark or bright picture */
+.chooser{place-items:center start;padding:clamp(20px,5vw,84px);background:linear-gradient(90deg,rgba(8,10,11,.3),transparent 70%),url(../images/backgrounds/coast-office.webp) 72% 50%/cover #0d0f10;-webkit-backdrop-filter:none;backdrop-filter:none;color:#fffdf6}
+html[data-theme=light] .chooser{background:linear-gradient(90deg,rgba(255,250,244,.5),rgba(255,250,244,.3) 45%,transparent 68%),url(../images/backgrounds/tea-and-stillness.webp) 72% 50%/cover #efe2d3;color:#2a2620}
+.ch-in{max-width:660px;background:none!important;border:0!important;padding:0;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.ch-in h2{font-size:clamp(36px,4.6vw,68px)!important;line-height:1.02;letter-spacing:-.035em}.ch-in .sub{font-size:17px;color:inherit}
+.ch-grid button{padding:22px;border-radius:22px!important;background:rgba(16,18,19,.62)!important;border-color:rgba(255,255,255,.18);color:inherit;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}html[data-theme=light] .ch-grid button{background:rgba(255,251,243,.8)!important;border-color:rgba(255,255,255,.85)}.ch-grid b{font-size:20px}.ch-grid span{font-size:15px;color:inherit;opacity:.86}.ch-grid button:hover{border-color:currentColor}
+@media(max-width:640px){.chooser{align-content:end}}
