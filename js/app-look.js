@@ -18,7 +18,7 @@
     if (s !== sig) {
       const same = rail.dataset.set === all.map(a => a[2]).join();
       if (same) { [...rail.querySelectorAll('button:not(.plus)')].forEach((b, k) => { b.classList.toggle('on', !!all[k][3]); all[k][3] ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); }); }
-      else { rail.innerHTML = `<a class="me" href="index.html" aria-label="Command Centre home page"><img src="images/brand/cc-peak-onlight.svg" alt=""></a>` + all.map((a, k) => btn(a[0], a[1], a[2], a[3], k, '', a[4])).join('') + btn('data-lopen', 'plus', 'Log', false, 9, 'plus', wel ? 'Log how you are' : 'Log something'); rail.dataset.set = all.map(a => a[2]).join(); }
+      else { rail.innerHTML = `<a class="me" href="home.html" aria-label="Command Centre home page"><img src="images/brand/cc-peak-onlight.svg" alt=""></a>` + all.map((a, k) => btn(a[0], a[1], a[2], a[3], k, '', a[4])).join('') + btn('data-lopen', 'plus', 'Log', false, 9, 'plus', wel ? 'Log how you are' : 'Log something'); rail.dataset.set = all.map(a => a[2]).join(); }
       sig = s; look.glide(rail, !same);
     } else if (rail.offsetWidth && rail.querySelector('.disc')?.style.opacity !== '1') look.glide(rail, true);
     // a new room or home arrives with movement; changes inside a room don't

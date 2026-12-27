@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Command Centre: where would you like to start?</title>
+<meta name="description" content="Two centres, one account. The Command Centre for food, training, sleep, money and habits. The Wellness Centre for harder days.">
+<link rel="icon" href="images/brand/cc-peak-64.png">
+<link rel="apple-touch-icon" href="images/brand/cc-peak-180.png">
+<link rel="preload" as="font" type="font/woff2" href="fonts/manrope.woff2" crossorigin>
+<link rel="stylesheet" href="css/start.css">
+<script>
+/* Old links such as index.html#pricing now live on home.html. Then set the centre before anything shows: Command is the dark picture, Wellness the bright one. */
+{ const old = () => { if (/^#(try|pricing|residence|about|day|wellbeing)$/.test(location.hash)) location.replace('home.html' + location.hash); }; old(); addEventListener('hashchange', old); }
+(() => { let m = ''; try { m = localStorage.getItem('cc.site.mode'); } catch {} document.documentElement.dataset.mode = m === 'bright' ? m : 'dark'; })();
+</script>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i class="d"></i><i class="b"></i></div>
+<header>
+  <a href="home.html" aria-label="Command Centre home page"><img class="ond" src="images/brand/cc-word.svg" width="186" height="20" alt="Command Centre"><img class="onb" src="images/brand/cc-word-onlight.svg" width="186" height="20" alt=""></a>
+  <div class="sw" role="group" aria-label="Which centre"><i aria-hidden="true"></i><button type="button" data-m="dark" aria-label="Command Centre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 18.500L9 8l3.500 5.500L15 10l6.500 8.500z"/></svg>Command</button><button type="button" data-m="bright" aria-label="Wellness Centre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19c-3.500-2.500-4.500-7-0-13c4.500 6 3.500 10.500 0 13zM12 19c-4.500.5-8-2-9-7c2.500 0 4.500.7 6 2.200M12 19c4.500.5 8-2 9-7c-2.500 0-4.500.7-6 2.200"/></svg>Wellness</button></div>
+</header>
+<main>
+  <h1>Where would you like to start?</h1>
+  <p class="lead">Two centres, one account.</p>
+  <div class="two">
+    <a class="c cmd" href="home.html"><span class="mk"><img class="ond" src="images/brand/cc-peak.svg" alt=""><img class="onb" src="images/brand/cc-peak-onlight.svg" alt=""></span>
+      <h2>Command Centre</h2>
+      <p>Everything in its place. Food, training, sleep, money, habits and a journal, each in its own room.</p>
+      <span class="go">Explore Command Centre</span></a>
+    <a class="c wel" href="wellness.html"><span class="mk lotus"><img class="ond" src="images/brand/wc-mark-ondark.webp" alt=""><img class="onb" src="images/brand/wc-mark.webp" alt=""></span>
+      <h2>The Wellness Centre</h2>
+      <p>Life at your own pace. For living with fibromyalgia, chronic pain and harder days.</p>
+      <span class="go">Explore Wellness Centre</span></a>
+  </div>
+  <p class="foot">Already a member? <a href="app.html">Open the app</a></p>
+</main>
+<footer><a href="home.html#pricing">Pricing</a><a href="tutorial.html">How it works</a><a href="legal.html">Terms and privacy</a><a href="cookies.html">Cookies</a></footer>
+<script src="js/start.js"></script>
+<script src="js/secret.js"></script>
+</body>
+</html>

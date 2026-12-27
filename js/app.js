@@ -1200,7 +1200,7 @@ function renderRetreat() {
   document.body.classList.toggle('retreat', on);
   if (!on) { $('#wside').innerHTML = ''; $('#whome').innerHTML = ''; document.body.classList.remove('athome'); return; }
   document.body.classList.toggle('athome', t === 'home');
-  $('#wside').innerHTML = `<a class="wbrand" href="index.html" aria-label="Command Centre home page"><img data-mark="wc" src="${MARK(true)}" width="40" height="40" alt=""><span>The<b>Wellness Centre</b></span></a>` +
+  $('#wside').innerHTML = `<a class="wbrand" href="home.html" aria-label="Command Centre home page"><img data-mark="wc" src="${MARK(true)}" width="40" height="40" alt=""><span>The<b>Wellness Centre</b></span></a>` +
     SIDE_NAV.map(([g, items]) => `<div class="sg">${g}</div><nav aria-label="${g}">${items.filter(i => i[0] === 'home' || !W.cust.hidden.includes(i[0])).map(([id, l, ic]) => `<button data-wtab="${id}" aria-current="${id === t}" title="${WDESC[id] || ''}"><i class="ph-light ph-${ic}" aria-hidden="true"></i><span>${l}${id === t && id !== 'home' && WDESC[id] ? `<small>${WDESC[id]}</small>` : ''}</span></button>`).join('')}</nav>`).join('') +
     `<div class="sfoot"><button data-flarequick class="sflare ${W.flare ? 'on' : ''}" aria-pressed="${!!W.flare}"><i class="ph-light ph-leaf" aria-hidden="true"></i><span>${W.flare ? 'Flare mode is on' : 'Flare mode'}</span>${W.flare ? '<em class="sdot" aria-hidden="true"></em>' : ''}</button>
      <div class="srow"><button data-layout title="Switch to Simple view"><i class="ph-light ph-layout" aria-hidden="true"></i><span>Simple</span></button>

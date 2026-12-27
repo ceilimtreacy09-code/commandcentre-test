@@ -2,7 +2,7 @@
    not signed in -> sign-in (and back here after), no active membership -> the membership page. */
 (() => {
   const H = document.documentElement, show = () => H.classList.remove('gated');
-  const fail = () => { document.body.innerHTML = '<main class="gate-msg"><p>We couldn’t check your membership just now. Please try again in a moment.</p><a href="athlete.html">Try again</a> <a href="index.html">Start page</a></main>'; show(); };
+  const fail = () => { document.body.innerHTML = '<main class="gate-msg"><p>We couldn’t check your membership just now. Please try again in a moment.</p><a href="athlete.html">Try again</a> <a href="home.html">Home page</a></main>'; show(); };
   if (!window.supabase) return fail();
   const sb = window.supabase.createClient('https://zbkzdaiemtmusvbqzckd.supabase.co', 'sb_publishable_bh7pVVyxq2XsOyeVdV0_iA_wCkgjK8t');
   sb.auth.getSession().then(async ({ data }) => {
