@@ -23,7 +23,7 @@ html[data-look] :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 /* ---------- the backdrop ---------- */
 #fj{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;background:var(--base)}
 #fj svg{width:100%;height:100%;display:block}#fj .defs{position:absolute;width:0;height:0}
-#fj .ly{position:absolute;inset:-3%;transform:translate3d(calc(var(--px,0)*var(--k)*1px),calc(var(--py,0)*var(--k)*1px),0);will-change:transform}#fj .ly>svg{position:absolute;inset:0}#fj canvas{position:absolute;inset:0;width:100%;height:100%}
+#fj .ly{position:absolute;inset:-3%;transform:translate3d(calc(var(--px,0)*var(--k)*1px),calc(var(--py,0)*var(--k)*1px),0);will-change:transform}@media(max-width:900px){#fj .ly{left:-16%;right:-16%}}#fj .ly>svg{position:absolute;inset:0}#fj canvas{position:absolute;inset:0;width:100%;height:100%}
 #fj .sc{display:none}html[data-look=glass] #fj .glass,html[data-look=calm] #fj .calm,html[data-look=editorial] #fj .editorial,html[data-look=night] #fj .night,html[data-look=kinetic] #fj .kinetic{display:inline}
 html:not([data-look=glass]) #fj .g{display:none}
 html[data-wbg]:not([data-wbg=""]) #fj{display:none}

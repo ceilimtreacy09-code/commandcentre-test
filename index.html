@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0f10">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Command Centre: where would you like to start?</title>
 <meta name="description" content="Two centres, one account. The Command Centre for food, training, sleep, money and habits. The Wellness Centre for harder days.">
@@ -13,7 +14,7 @@
 <script>
 /* Old links such as index.html#pricing now live on home.html. Then set the centre before anything shows: Command is the dark picture, Wellness the bright one. */
 { const old = () => { if (/^#(try|pricing|residence|about|day|wellbeing)$/.test(location.hash)) location.replace('home.html' + location.hash); }; old(); addEventListener('hashchange', old); }
-(() => { let m = ''; try { m = localStorage.getItem('cc.site.mode'); } catch {} document.documentElement.dataset.mode = m === 'bright' ? m : 'dark'; })();
+(() => { let m = ''; try { m = localStorage.getItem('cc.site.mode'); } catch {} document.documentElement.dataset.mode = m === 'bright' ? m : 'dark'; if (m === 'bright') document.querySelector('meta[name=theme-color]').content = '#efe2d3'; })();
 </script>
 </head>
 <body>

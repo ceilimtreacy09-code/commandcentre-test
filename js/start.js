@@ -3,7 +3,7 @@
   const H = document.documentElement, still = matchMedia('(prefers-reduced-motion:reduce)'), B = [...document.querySelectorAll('.sw button')];
   const paint = () => B.forEach(b => b.setAttribute('aria-pressed', b.dataset.m === H.dataset.mode)); paint();
   B.forEach(b => b.addEventListener('click', () => { if (b.dataset.m === H.dataset.mode) return; try { localStorage.setItem('cc.site.mode', b.dataset.m); } catch {}
-    const go = () => { H.dataset.mode = b.dataset.m; paint(); };
+    const go = () => { H.dataset.mode = b.dataset.m; paint(); document.querySelector('meta[name=theme-color]').content = b.dataset.m === 'bright' ? '#efe2d3' : '#0d0f10'; };
     document.startViewTransition && !still.matches ? document.startViewTransition(go) : go(); }));
   const h = document.querySelector('h1'); h.innerHTML = h.textContent.split(' ').map((w, i) => `<span style="--i:${i}">${w}</span>`).join(' ');
   /* the picture leans gently with the pointer */
