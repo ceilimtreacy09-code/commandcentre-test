@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Membership — Command Centre</title>
+<meta name="description" content="Choose the Command Centre, the Wellness Centre, or both. Weekly, monthly, yearly or every 2 years. Cancel any time.">
+<meta name="claude:search" content="Membership page for Command Centre with three plans: Command Centre, the Wellness Centre, and a Combined membership with both. Monthly or yearly billing with a yearly saving, a comparison table, short answers to common questions, and a checkout panel handled securely by Whop. Dark, warm, photographic design.">
+<link rel="icon" href="images/brand/cc-peak-64.png">
+<link rel="apple-touch-icon" href="images/brand/cc-peak-180.png">
+<link rel="preload" as="image" href="images/site/wellbeing-entry.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5.3.1/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5.3.1/index.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/plans.js"></script>
+<style>
+:root{
+  --ink:#171716;--ivory:#ECE9E2;
+  --fg:var(--ivory);--bg:var(--ink);
+  --muted:color-mix(in srgb,var(--fg) 72%,var(--bg));
+  --faint:color-mix(in srgb,var(--fg) 64%,var(--bg));
+  --line:color-mix(in srgb,var(--fg) 15%,var(--bg));
+  --card:color-mix(in srgb,var(--bg) 92%,var(--fg));
+  --serif:'Instrument Serif',Georgia,serif;
+  --sans:'Geist Variable',ui-sans-serif,system-ui,sans-serif;
+  --mono:'Geist Mono Variable',ui-monospace,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --gold:#D9C39A;--goldline:color-mix(in srgb,#D9C39A 34%,transparent);--green:#1F2D23;--cream:#F1E9DA;
+  color-scheme:dark
+}
+*{box-sizing:border-box;min-width:0}
+
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+p{margin:0}
+:focus-visible{outline:1.5px solid var(--fg);outline-offset:3px}
+.wrap{max-width:1400px;margin:0 auto;padding:0 32px}
+.plans.wrap{max-width:1390px}
+.label{font-size:14px;letter-spacing:.42em;text-transform:uppercase;color:var(--muted);margin:0}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media(max-width:760px){.wrap{padding:0 20px}}
+</style>
+
+<style>
+.backdrop{position:absolute;inset:0 0 auto 0;height:1100px;z-index:-1;overflow:hidden}
+.backdrop img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.backdrop::after{content:"";position:absolute;inset:0;background:color-mix(in srgb,#120f0b 66%,transparent)}
+.backdrop::before{content:"";position:absolute;left:0;right:0;bottom:0;height:420px;z-index:1;background:var(--ink);mask-image:linear-gradient(to top,#000 0,transparent 100%);-webkit-mask-image:linear-gradient(to top,#000 0,transparent 100%)}
+.nav{border-bottom:1px solid color-mix(in srgb,var(--ivory) 14%,transparent)}
+.nav .wrap{display:flex;align-items:center;height:76px;gap:32px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.brand img{width:36px;height:36px;border-radius:9px;object-fit:cover}
+.brand .ccw{width:196px;height:21px;border-radius:0}
+.brand span{font:400 21px/1 var(--serif);letter-spacing:.16em;text-transform:uppercase}
+.links{display:flex;gap:40px;margin:0 auto;font-size:15.5px}
+.links a{text-decoration:none;color:color-mix(in srgb,var(--fg) 82%,transparent);padding:26px 0;border-bottom:1px solid transparent;transition:color .2s}
+.links a:hover{color:var(--fg)}
+.links a[aria-current]{color:var(--fg);border-color:var(--fg)}
+.acts{display:flex;gap:20px}
+.ghostbtn{height:44px;padding:0 28px;border-radius:8px;border:1px solid color-mix(in srgb,var(--ivory) 70%,transparent);display:inline-flex;align-items:center;text-decoration:none;font-size:16px;transition:background .2s}
+.ghostbtn:hover{background:color-mix(in srgb,var(--ivory) 10%,transparent)}
+.cta{height:44px;padding:0 28px;border-radius:8px;background:var(--cream);color:var(--ink);display:inline-flex;align-items:center;text-decoration:none;font-size:15px;font-weight:500;transition:opacity .2s;white-space:nowrap}
+.cta:hover{opacity:.88}
+@media(max-width:980px){.links{display:none}.nav .wrap{justify-content:space-between}}
+@media(max-width:600px){.ghostbtn{display:none}}
+@media(max-width:480px){.brand span{font-size:15px;letter-spacing:.1em}.brand .ccw{width:150px;height:16px}.brand{gap:10px}.cta{padding:0 16px;height:40px}}
+</style>
+<style>
+.head{text-align:center;padding:30px 0 44px}
+.head h1{font:400 clamp(46px,5.4vw,72px)/1 var(--serif);margin:10px 0 14px;letter-spacing:-.015em}
+.head p.sub{font-size:19px;margin-bottom:22px!important;color:color-mix(in srgb,var(--fg) 82%,transparent);max-width:34em;margin:0 auto 36px;line-height:1.5}
+.bill{display:inline-flex;padding:5px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ivory) 28%,transparent);background:color-mix(in srgb,var(--ink) 55%,transparent)}
+.bill button{height:44px;min-width:180px;padding:0 24px;border:0;border-radius:999px;background:none;color:var(--fg);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;transition:background .25s var(--ease),color .25s var(--ease)}
+.bill button[aria-pressed="true"]{background:var(--cream);color:var(--ink);font-weight:500}
+.bill{border-color:var(--goldline)!important}
+@media(max-width:560px){.bill{display:flex;flex-wrap:wrap;justify-content:center;border-radius:18px;max-width:100%}.bill button{flex:1 1 45%}}
+.save{font-size:13px;font-weight:500;padding:4px 11px;border-radius:999px;background:var(--cream);color:var(--ink);letter-spacing:.02em}
+@media(max-width:560px){.bill button{min-width:0;padding:0 18px}.head{padding:48px 0 40px}.head p.sub{font-size:17px}}
+</style>
+<style>
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:center;padding-top:16px;padding-bottom:40px}
+.plan{position:relative;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:color-mix(in srgb,#1a1612 94%,transparent);--card:#1a1612;border:1px solid var(--goldline);transition:border-color .3s}
+.plan:hover{border-color:color-mix(in srgb,var(--ivory) 30%,transparent)}
+.plan figure{margin:0;position:relative;aspect-ratio:840/268;overflow:hidden}
+.plan figure img.ph{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+
+.plan figure::after{content:"";position:absolute;left:0;right:0;bottom:0;height:35%;background:var(--card);mask-image:linear-gradient(to top,#000,transparent);-webkit-mask-image:linear-gradient(to top,#000,transparent)}
+.plan .mark{position:absolute;left:22px;top:18px;width:36px;height:36px;object-fit:contain;z-index:1}
+.plan .mark{display:none}
+.chip{position:absolute;right:16px;top:16px;z-index:1;font-size:13px;font-weight:500;padding:6px 14px;border-radius:999px;background:var(--ink);color:var(--ivory)}
+.body{display:flex;flex-direction:column;flex:1;padding:16px 28px 22px;margin-top:-6px;position:relative;z-index:1}
+.plan h2{font:400 34px/1.05 var(--serif);white-space:nowrap;margin:0;text-align:center}
+.tag{text-align:center;color:color-mix(in srgb,var(--fg) 86%,transparent);margin:4px 0 16px;font-size:16px}
+.pr{border-top:1px solid var(--goldline);padding-top:20px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pr b{font:400 42px/1 var(--serif);letter-spacing:0}
+.pr span{color:var(--fg);font-size:16px}
+.pr s{color:var(--fg);font:17px var(--serif);margin-left:10px}
+.note{display:none}
+.addon{display:grid;gap:6px;margin:-6px 0 8px;font-size:13px;color:color-mix(in srgb,var(--fg) 70%,transparent);letter-spacing:.06em;text-transform:uppercase}
+.addon select{height:44px;border-radius:12px;border:1px solid var(--goldline);background:transparent;color:var(--fg);font:15px var(--sans);padding:0 12px;letter-spacing:0;text-transform:none;appearance:auto}
+.addon select option{background:#1a1612;color:var(--fg)}
+.addon-note{margin:0 0 18px;font-size:13.5px;line-height:1.45;color:color-mix(in srgb,var(--fg) 70%,transparent)}
+.pr{margin-bottom:18px}
+.plan ul{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:8px;font-size:15.5px}
+.plan li{display:grid;grid-template-columns:18px 1fr;gap:12px;align-items:start;line-height:1.45}
+.plan li svg{width:16px;height:16px;margin-top:2px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;color:var(--gold);stroke-width:1.9}
+.choose{margin-top:auto;height:48px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ivory) 80%,transparent);background:none;font-size:17px;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.choose:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+/* combined sits taller like the mockup */
+.plan.feature{--fg:var(--ink);--bg:var(--cream);--card:var(--cream);--gold:#3b3a2e;--muted:color-mix(in srgb,var(--ink) 72%,var(--ivory));--faint:color-mix(in srgb,var(--ink) 64%,var(--ivory));--line:color-mix(in srgb,var(--ink) 14%,var(--ivory));background:var(--card);color:var(--fg);border-color:transparent;transform:none;align-self:stretch;margin:-16px 0}
+
+.plan.feature .choose{background:var(--green);color:var(--cream);border-color:var(--green);height:52px}
+.plan.feature{padding:7px;border:0}
+.plan.feature figure{border-radius:12px}
+.plan.feature .pr{border-color:color-mix(in srgb,var(--ink) 18%,transparent)}
+.plan.feature .choose:hover{opacity:.9}
+@media(max-width:1060px){.plans{grid-template-columns:minmax(0,560px);justify-content:center}.plan.feature{order:-1;transform:none}}
+@media(max-width:560px){.body{padding:4px 22px 24px}.plan h2{font-size:30px;white-space:normal}.pr b{font-size:38px}}
+</style>
+<style>
+.assure{display:grid;grid-template-columns:repeat(4,1fr);border-radius:14px;background:var(--cream);color:var(--ink);padding:26px 8px;margin:24px 0 0}
+.assure div{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:center;padding:0 24px;border-left:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+.assure div:first-child{border:0}
+.assure svg{width:32px;height:32px;fill:none;stroke:#4a4436;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.assure b{display:block;font:400 21px/1.2 var(--serif)}
+.assure span{display:block;line-height:1.45;margin-top:2px;font-size:13.5px;color:color-mix(in srgb,var(--ink) 66%,var(--ivory))}
+@media(max-width:1060px){.assure{grid-template-columns:1fr 1fr;gap:22px 0}.assure div:nth-child(3){border:0}}
+@media(max-width:560px){.assure{grid-template-columns:1fr;padding:20px 0}.assure div{border:0}}
+</style>
+<style>
+.faq h2{font:400 clamp(40px,5vw,64px)/1 var(--serif);margin:16px 0 40px}
+</style>
+<style>
+.faq{padding:120px 0 120px}
+.faq .wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:64px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:24px;padding:22px 0;font-size:17px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";width:10px;height:10px;margin-top:7px;flex:none;border-right:1.4px solid var(--muted);border-bottom:1.4px solid var(--muted);transform:rotate(45deg);transition:transform .3s var(--ease)}
+.faq details[open] summary::after{transform:rotate(-135deg)}
+.faq details p{margin:0 0 22px;color:var(--muted);max-width:60ch}
+@media(max-width:860px){.faq .wrap{grid-template-columns:1fr;gap:8px}.compare{padding:88px 0 24px}.faq{padding:72px 0 88px}}
+</style>
+<style>
+footer{border-top:1px solid var(--line);padding:32px 0;font-size:13.5px;color:var(--faint)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--fg)}
+</style>
+<style>
+dialog.co{width:min(980px,calc(100% - 32px));max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--fg);overflow:auto}
+dialog.co::backdrop{background:rgba(23,23,22,.86)}
+dialog.co[open]{animation:rise .45s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.co-grid{display:grid;grid-template-columns:1fr 1fr}
+.co-sum{background:var(--card);padding:32px;border-right:1px solid var(--line)}
+.co-sum figure{margin:0 0 24px;border-radius:14px;overflow:hidden;aspect-ratio:16/8}
+.co-sum figure img{width:100%;height:100%;object-fit:cover}
+.co-sum h3{font:400 34px/1.05 var(--serif);margin:8px 0 4px}
+.co-sum .tag{text-align:left;margin:0 0 20px}
+.seg{display:flex;padding:3px;border-radius:999px;border:1px solid var(--line);margin-bottom:20px}
+.seg button{flex:1;height:38px;border:0;border-radius:999px;background:none;color:var(--muted);cursor:pointer;font-size:14px}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.lines{list-style:none;margin:0;padding:0;font-size:14.5px}
+.lines li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.lines li span:last-child{font-family:var(--mono)}
+.lines li.tot{font-weight:500;font-size:16px}
+.co-pay{padding:32px;display:flex;flex-direction:column}
+.co-pay h4{font:400 30px/1.1 var(--serif);margin:8px 0 12px}
+.co-pay > p:not(.label){color:var(--muted);font-size:14.5px;margin:0 0 24px}
+.go{height:56px;border-radius:12px;border:0;background:var(--fg);color:var(--bg);font-size:16px;font-weight:500;cursor:pointer;width:100%}
+.go:hover{opacity:.9}
+.go[disabled]{opacity:.45;cursor:default}
+#embed:not(:empty){min-height:420px;margin-top:4px}
+.fine{font-size:12.5px;color:var(--faint);line-height:1.55;margin:20px 0 0}
+.lock{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-top:auto;padding-top:24px}
+.lock svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5}
+.x{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);cursor:pointer;display:grid;place-items:center;z-index:2}
+.x svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.6;fill:none}
+@media(max-width:760px){.co-grid{grid-template-columns:1fr}.co-sum{border-right:0;border-bottom:1px solid var(--line);padding:24px}.co-pay{padding:24px}.co-sum figure{display:none}}
+.banner{position:fixed;left:50%;top:20px;transform:translateX(-50%);z-index:20;background:var(--ivory);color:var(--ink);border-radius:14px;padding:16px 20px;display:flex;gap:20px;align-items:center;max-width:calc(100% - 32px);font-size:15px}
+.banner a{font-weight:500;white-space:nowrap}
+.banner .bx{border:0;background:none;color:inherit;font-size:20px;line-height:1;padding:0 2px;cursor:pointer;opacity:.6}.banner .bx:hover{opacity:1}
+@media(max-width:640px){.banner{left:12px;right:12px;transform:none;top:12px}}
+</style>
+<link rel="stylesheet" href="css/look.css">
+<link rel="stylesheet" href="css/pages-look.css">
+<script src="js/look.js"></script>
+<script src="js/scene.js" defer></script>
+</head>
+<body>
+
+<div class="backdrop" aria-hidden="true"><img src="images/site/wellbeing-entry.webp" alt=""></div>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><img class="ccw" src="images/brand/cc-word.svg" width="196" height="21" alt="Command Centre"></a>
+  <nav class="links" aria-label="Main"><a href="index.html">Home</a><a href="index.html#residence">Command Centre</a><a href="wellness.html">Wellness Centre</a><a href="paywall.html" aria-current="page">Membership</a><a href="index.html#about">About</a></nav>
+  <div class="acts"><a class="ghostbtn" href="signin.html">Sign In</a><a class="cta" href="#plans">Get Started</a></div>
+</div></header>
+
+<section class="head"><div class="wrap">
+  <p class="label">Membership</p>
+  <h1>Choose Your Centre</h1>
+  <p class="sub">Two focused experiences. One account. Built to help you organise your ambitions, your wellbeing, and everyday life.</p>
+  <div class="bill" role="group" aria-label="Billing period" id="billTop"></div>
+</div></section>
+
+<section id="plans"><div class="wrap plans">
+  <article class="plan" data-plan="command">
+    <figure><img class="ph" src="images/site/plan-command.webp" alt="" loading="lazy"></figure>
+    <div class="body">
+      <h2>Command Centre</h2><p class="tag">Everything in its place.</p>
+      <div class="pr"><b class="num" data-price></b><span data-per></span></div><p class="note" data-note></p>
+      <ul>
+        <li><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>Personal dashboard (tasks, goals, habits)</li>
+        <li><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>Finance &amp; money management tools</li>
+        <li><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>Study, work &amp; project organisation</li>
+        <li><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>Fitness &amp; performance tracking</li>
+        <li><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>Notes, journal &amp; reflection</li>
+        <li><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>Light &amp; dark mode, your choice</li>
+      </ul>
+      <label class="addon"><span>Add-on</span><select data-addon="command" aria-describedby="addonNote"></select></label>
+      <p class="addon-note" id="addonNote"></p>
+      <button class="choose" type="button" data-choose="command">Choose Command Centre</button>
+    </div>
+  </article>
+
+  <article class="plan feature" data-plan="combined">
+    <figure><img class="ph" src="images/site/plan-combined.webp" alt="" loading="lazy"></figure>
+    <div class="body">
+      <h2>Combined Membership</h2><p class="tag">The complete experience.</p>
+      <div class="pr"><b class="num" data-price></b><span data-per></span><s data-was></s></div><p class="note" data-note></p>
+      <ul>
+        <li><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>Full access to Command Centre</li>
+        <li><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>Full access to Wellness Centre</li>
+        <li><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>One account, both experiences</li>
+        <li><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>Switch centres in one tap</li>
+        <li><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>Priority updates &amp; new features</li>
+        <li><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>Both centres</li>
+      </ul>
+      <button class="choose" type="button" data-choose="combined">Choose Combined</button>
+    </div>
+  </article>
+
+  <article class="plan" data-plan="wellness">
+    <figure><img class="ph" src="images/site/plan-wellness.webp" alt="" loading="lazy"></figure>
+    <div class="body">
+      <h2>Wellness Centre</h2><p class="tag">Life at your own pace.</p>
+      <div class="pr"><b class="num" data-price></b><span data-per></span></div><p class="note" data-note></p>
+      <ul>
+        <li><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>Wellbeing &amp; symptom tracking</li>
+        <li><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>Flare-up support &amp; recovery tools</li>
+        <li><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>Medication &amp; appointment management</li>
+        <li><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>Energy &amp; pacing guidance</li>
+        <li><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>Nutrition &amp; simple meal planning</li>
+        <li><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>Breathing, rest &amp; gentle movement</li>
+      </ul>
+      <button class="choose" type="button" data-choose="wellness">Choose Wellness Centre</button>
+    </div>
+  </article>
+</div></section>
+
+<div class="wrap"><div class="assure">
+  <div><svg viewBox="0 0 32 32"><path d="M16 4l10 4v7c0 6.5-4.2 11-10 13-5.8-2-10-6.5-10-13V8z"/><path d="M11.5 16l3 3 6-6"/></svg><p><b>Secure &amp; Private</b><span>Your data is always protected</span></p></div>
+  <div><svg viewBox="0 0 32 32"><rect x="5" y="7" width="22" height="14" rx="2"/><path d="M2 25h28"/></svg><p><b>Use Anywhere</b><span>Web, tablet &amp; mobile. Records stay on each device</span></p></div>
+  <div><svg viewBox="0 0 32 32"><path d="M6 11h18l-4-4M26 21H8l4 4"/></svg><p><b>Switch with Combined</b><span>Move between Centres in one tap</span></p></div>
+  <div><svg viewBox="0 0 32 32"><rect x="5" y="7" width="22" height="20" rx="2"/><path d="M5 13h22M11 4v6M21 4v6M12 18l8 6M20 18l-8 6"/></svg><p><b>Cancel Anytime</b><span>No long-term commitment</span></p></div>
+</div></div>
+
+
+<section class="faq"><div class="wrap">
+  <div><p class="label">Questions</p><h2>Before you join.</h2></div>
+  <div>
+    <details><summary id="qTrialQ">How does the free trial work?</summary><p id="qTrial"></p></details>
+    <details><summary>Can I change plan later?</summary><p>Yes. Start with one centre and move to Combined whenever you like, or switch the other way. Changes are handled in your Whop account.</p></details>
+    <details><summary>How do I cancel?</summary><p>From your Whop account, under your memberships. Cancelling stops the next payment, and you keep access until the end of the period you’ve paid for.</p></details>
+    <details><summary>Who takes the payment?</summary><p>Whop processes checkout, billing and receipts. Command Centre never sees your card details.</p></details>
+    <details><summary>Where is my data kept?</summary><p>In the browser on the device you use. It isn’t uploaded or shared, and you can export a backup or delete everything at any time.</p></details>
+    <details><summary>Is the Wellness Centre medical advice?</summary><p>No. It helps you notice patterns and keep notes for your appointments. It never diagnoses or suggests treatment, and it isn’t a substitute for your doctor.</p></details>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Command Centre · Made in Ireland</span><span><a href="index.html">Home</a> · <a href="wellness.html">Wellness Centre</a> · <a href="signin.html">Sign in</a> · <a href="https://whop.com/@me/settings/memberships/" target="_blank" rel="noopener">Manage membership</a> · <a href="legal.html">Terms and privacy</a> · <a href="cookies.html">Cookies</a></span></div></footer>
+
+<dialog class="co" id="co" aria-label="Checkout">
+  <button class="x" type="button" id="coX" aria-label="Close"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button>
+  <div class="co-grid">
+    <div class="co-sum">
+      <figure><img id="coImg" src="images/site/plan-combined.webp" alt=""></figure>
+      <p class="label">Your membership</p>
+      <h3 id="coTitle">Your plan</h3><p class="tag" id="coTag"></p>
+      <div class="seg" role="group" aria-label="Billing period" id="billCo"></div>
+      <ul class="lines">
+        <li><span id="lnPlan"></span><span id="lnPrice"></span></li>
+        <li id="lnTrialRow"><span>Free trial</span><span id="lnTrial"></span></li>
+        <li class="tot"><span>Due today</span><span id="lnToday"></span></li>
+      </ul>
+      <p class="fine" id="coTerms"></p>
+    </div>
+    <div class="co-pay">
+      <p class="label">Payment</p>
+      <h4>Secure checkout</h4>
+      <p id="coLead"></p>
+      <button class="go" type="button" id="go"></button>
+      <div id="embed"></div>
+      <div class="lock"><svg viewBox="0 0 14 14"><rect x="2.5" y="6" width="9" height="6.5" rx="1"/><path d="M4.5 6V4.5a2.5 2.5 0 0 1 5 0V6"/></svg>Payments are encrypted and processed by Whop</div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+{
+  const C = window.CC_CHECKOUT, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const IMG = { command: 'images/site/plan-command.webp', combined: 'images/site/plan-combined.webp', wellness: 'images/site/plan-wellness.webp' };
+  const TAG = { command: 'Everything in its place.', combined: 'The whole house.', wellness: 'Life at your own pace.' };
+  const eur = n => C.currency + n.toFixed(2);
+  const q = new URLSearchParams(location.search);
+  const PER = C.periods, perOf = id => PER.find(p => p.id === id) || PER[1];
+  let period = q.get('plan') === 'annual' ? 'yearly' : PER.some(p => p.id === q.get('period')) ? q.get('period') : 'monthly';
+  // Price shown big on each card: per week for weekly, per month otherwise (long plans show their monthly equivalent).
+  const show = v => period === 'weekly' ? v : v / perOf(period).months;
+  const showPer = () => period === 'weekly' ? '/ week' : '/ month';
+  const billBtns = el => { el.innerHTML = PER.map(p => `<button type="button" data-p="${p.id}" aria-pressed="false">${p.label}${p.save ? ` <span class="save">${p.save}</span>` : ''}</button>`).join(''); };
+  billBtns(document.getElementById('billTop')); billBtns(document.getElementById('billCo'));
+  let chosen = C.plans[q.get('plan')] ? q.get('plan') : 'combined';
+  const wasPrice = p => C.plans.command[p].price + C.plans.wellness[p].price;
+  const OPEN = C.isOpen();   // false while checkout is off: pricing is a preview, no trial is offered
+  const trialFor = p => (OPEN && p === 'monthly' ? C.trialDays : 0);
+  const per = () => perOf(period).per;
+
+  const paintPlans = () => {
+    $$('.bill button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === period));
+    $$('.plan').forEach(card => {
+      const k = card.dataset.plan, pr = C.plans[k][period];
+      card.querySelector('[data-price]').textContent = eur(show(pr.price));
+      card.querySelector('[data-per]').textContent = showPer();
+      const was = card.querySelector('[data-was]');
+      const sel = card.querySelector('[data-addon]');
+      if (sel) {
+        const list = Object.entries(C.addons || {}).filter(([, a]) => a.for.includes(k)), cur = sel.value;
+        sel.innerHTML = '<option value="">No add-on</option>' + list.map(([id, a]) => `<option value="${id}"${a.available ? '' : ' disabled'}>${a.name} · +${eur(show(a[period].price))} ${showPer()}${a.available ? '' : ' · coming soon'}</option>`).join('');
+        sel.value = list.some(([id, a]) => id === cur && a.available) ? cur : '';
+        const t = list[0] && list[0][1], tot = t && (pr.price + t[period].price);
+        card.querySelector('.addon-note').textContent = t ? `${t.name}: ${t.blurb} ${t.available ? '' : 'Coming soon. '}With it, Command Centre would be ${eur(show(tot))} ${showPer().replace('/ ', 'a ')}${['yearly', 'twoyear'].includes(period) ? ` (${eur(tot)} ${perOf(period).every})` : ''}.` : '';
+      }
+      if (was) { const w = show(wasPrice(period)), now = show(pr.price);
+        was.textContent = eur(w); was.hidden = w <= now + 0.005; }   // only show a "was" price when it's really higher
+      card.querySelector('[data-note]').textContent = period === 'monthly'
+        ? (!OPEN ? 'Preview price · checkout not open yet' : trialFor('monthly') ? `${trialFor('monthly')}-day free trial · billed monthly` : 'Billed monthly')
+        : period === 'weekly' ? (OPEN ? 'Billed every week' : 'Preview price · billed weekly')
+        : (OPEN ? `${eur(pr.price)} billed ${perOf(period).every}` : `Preview price · ${eur(pr.price)} ${perOf(period).every}`);
+      
+    });
+    
+  };
+  $$('.bill button').forEach(b => b.addEventListener('click', () => { period = b.dataset.p; paintPlans(); }));
+
+  const ROWS = [
+    ['Command Centre', [['Six rooms with tap-to-open tools',1,1,0],['Meals, macros, water and recipes',1,1,0],['Workouts, records, runs and benchmarks',1,1,0],['Money, savings and spending',1,1,0],['Habits, sleep and daily score',1,1,0],['Private journal',1,1,0]]],
+    ['Wellness Centre', [['Daily check-in, symptoms and body map',0,1,1],['Flare mode and comfort plan',0,1,1],['Energy pacing',0,1,1],['Medications, appointments and doctor’s report',0,1,1],['Comfort meals and week plan',0,1,1],['Breathing, rest and gentle movement',0,1,1]]],
+    ['Everyday', [['Light and dark mode',1,1,1],['Export and delete your data',1,1,1],['Switch centres in one tap',0,1,0],['New rooms and tools as they’re built',1,1,1]]]
+  ];
+  const tick = '<svg viewBox="0 0 18 18"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg>';
+  if ($('#tbl')) $('#tbl tbody').innerHTML = ROWS.map(([g, rows]) => `<tr><th scope="rowgroup" colspan="4">${g}</th></tr>` +
+    rows.map(([t, ...v]) => `<tr><td>${t}</td>${v.map(x => x ? `<td class="y">${tick}<span class="sr">Included</span></td>` : '<td class="n">—<span class="sr">Not included</span></td>').join('')}</tr>`).join('')).join('');
+
+  /* account: checkout needs a signed-in member so the payment is linked to them */
+  let user = null, member = null;
+  const sb = window.supabase && window.supabase.createClient('https://zbkzdaiemtmusvbqzckd.supabase.co', 'sb_publishable_bh7pVVyxq2XsOyeVdV0_iA_wCkgjK8t');
+  const ready = sb ? sb.auth.getSession().then(async ({ data }) => {
+    user = data.session ? data.session.user : null;
+    if (user) { const r = await sb.from('memberships').select('plan,status').maybeSingle(); member = r.data && r.data.status === 'active' ? r.data : null; }
+  }).catch(() => {}) : Promise.resolve();
+  const NAMES = { command: 'Command Centre', wellness: 'Wellness Centre', combined: 'Combined membership' };
+  const banner = html => { document.querySelectorAll('.banner').forEach(x => x.remove());   // one message at a time, so they never stack
+    const b = document.createElement('div'); b.className = 'banner'; b.setAttribute('role', 'status'); b.innerHTML = html + '<button class="bx" aria-label="Dismiss">×</button>'; b.querySelector('.bx').onclick = () => b.remove(); document.body.append(b); };
+  const dlg = $('#co');
+  const live = () => { const pr = C.plans[chosen][period]; return !!(pr.planId || pr.link); };
+  const paintCo = () => {
+    const P = C.plans[chosen], pr = P[period], t = trialFor(period);
+    $('#coImg').src = IMG[chosen]; $('#coTitle').textContent = P.name; $('#coTag').textContent = TAG[chosen];
+    $$('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === period));
+    $('#lnPlan').textContent = 'Billed ' + perOf(period).every;
+    $('#lnPrice').textContent = `${eur(pr.price)} / ${per()}`;
+    $('#lnTrialRow').hidden = !t; $('#lnTrial').textContent = `${t} days`;
+    $('#lnToday').textContent = live() ? eur(t ? 0 : pr.price) : 'Nothing · preview';
+    if (!live()) $('#coTerms').textContent = 'Preview only. Checkout is off, so nothing will be charged and no trial will start.'; else $('#coTerms').textContent = (t ? `After your ${t}-day free trial you’ll be charged ${eur(pr.price)} every ${per()} until you cancel. Cancel before the trial ends and you won’t be charged.` : `You’ll be charged ${eur(pr.price)} today and every ${per()} after until you cancel.`) + ' VAT may apply depending on where you live.';
+    $('#go').hidden = false; $('#go').disabled = false; $('#embed').innerHTML = '';
+    if (!user) {
+      $('#go').textContent = 'Create account to continue';
+      $('#coLead').textContent = 'First, create your account or sign in. Your membership is linked to it, so you can open the app on any device.';
+    } else if (!live()) {
+      $('#go').textContent = 'Checkout not open yet'; $('#go').disabled = true;
+      $('#coLead').textContent = 'This is a pricing preview. Online payment isn’t switched on yet, so nothing can be charged.';
+    } else {
+      $('#go').textContent = t ? 'Start free trial' : `Pay ${eur(pr.price)}`;
+      $('#coLead').textContent = `Signed in as ${user.email}. Use this same email at checkout so your membership unlocks the app.`;
+    }
+  };
+  const open = k => { chosen = k; paintCo(); dlg.showModal(); };
+  $$('[data-choose]').forEach(b => b.addEventListener('click', () => open(b.dataset.choose)));
+  $$('.seg button').forEach(b => b.addEventListener('click', () => { period = b.dataset.p; paintCo(); paintPlans(); }));
+  $('#coX').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  $('#go').addEventListener('click', () => {
+    const pr = C.plans[chosen][period];
+    if (!user) { location.href = 'signin.html?next=' + encodeURIComponent(`paywall.html?plan=${chosen}&period=${period}`); return; }
+    if (pr.planId) {
+      $('#embed').innerHTML = `<div data-whop-checkout-plan-id="${pr.planId}" data-whop-checkout-theme="dark" data-whop-checkout-return-url="${C.returnUrl}?plan=${chosen}"></div>`;
+      if (!document.getElementById('whop-loader')) { const s = document.createElement('script'); s.id = 'whop-loader'; s.async = true; s.src = 'https://js.whop.com/static/checkout/loader.js'; document.head.append(s); }
+      $('#go').hidden = true;
+    } else if (pr.link) location.href = pr.link;
+  });
+
+  const st = q.get('status');
+  if (st) banner(st === 'success' ? '<span>Payment received. Welcome home.</span><a href="app.html">Open the app</a>' : '<span>Payment wasn’t completed. Nothing was charged.</span><a href="#plans">Try again</a>');
+  if (!OPEN) $('#qTrialQ').textContent = 'Is there a free trial?';
+  $('#qTrial').textContent = !OPEN ? 'Checkout isn’t open yet, so there’s no free trial running and nobody can be charged. Prices on this page are a preview.' : C.trialDays ? `Monthly plans start with ${C.trialDays} days free. Your first payment is taken when the trial ends, unless you cancel before then. Yearly plans are paid up front.` : 'There’s no free trial at the moment.';
+  paintPlans();
+  if (!OPEN && !st) banner('<span>Pricing preview. Checkout isn’t open yet, so no one can be charged and no free trial is running.</span><a href="index.html">Back home</a>');
+  ready.then(() => {
+    if (dlg.open) paintCo();
+    if (member && !st) banner(`<span>You’re a member: ${NAMES[member.plan]}.</span><a href="app.html">Open the app</a>`);
+    else if (q.get('locked') && !st) banner('<span>The app is for members. Choose a plan to get in.</span><a href="#plans">See plans</a>');
+    if (C.plans[q.get('plan')] && !st) open(chosen);
+  });
+}
+</script>
+</body>
+</html>
