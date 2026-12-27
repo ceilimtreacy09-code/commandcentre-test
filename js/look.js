@@ -21,11 +21,13 @@
   const paintPic = () => { H.toggleAttribute('data-pic', !!pic); if (pic) { H.dataset.pic = isBright(pic) ? 'bright' : 'dark'; H.style.setProperty('--pic', `url("${new URL('images/backgrounds/' + pic + '.webp', location.href).href}")`); } };
   const lookNow = () => pic ? (isBright(pic) ? 'calm' : 'glass') : wanted();
   let look = lookNow(), ready = false; paintPic();
+  try { localStorage.removeItem('ccw.theme'); } catch {}   // old Wellness page light/dark setting, replaced by the looks
   H.dataset.look = look; H.dataset.page = page; H.classList.add('boot');
   if (page === 'wellness') H.dataset.theme = LIGHT.includes(look) ? 'light' : 'dark';
 
   /* white logos on dark looks, black logos on light ones (the app does its own) */
   const logos = () => { if (app) return; const l = LIGHT.includes(look);
+    document.querySelectorAll('img[src*="brand/wc-mark"]').forEach(i => { const w = `images/brand/wc-mark${l ? '' : '-ondark'}.webp`; if (i.getAttribute('src') !== w) i.src = w; });
     document.querySelectorAll('img[src*="brand/cc-"]').forEach(i => { const s = i.getAttribute('src').replace('-onlight.svg', '.svg'), w = l ? s.replace(/(cc-(?:word|lockup|peak))\.svg/, '$1-onlight.svg') : s; if (w !== i.getAttribute('src')) i.src = w; }); };
   const paintSwitch = now => document.querySelectorAll('.looks').forEach(h => { h.querySelectorAll('button').forEach(b => { const on = !pic && b.dataset.look === look; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); glide(h, now); });
   function apply(v, from) {

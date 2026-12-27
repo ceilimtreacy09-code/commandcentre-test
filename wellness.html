@@ -14,7 +14,6 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5.3.1/index.css">
 <style>
 :root{--ink:#171716;--ivory:#ECE9E2;--fg:var(--ink);--bg:var(--ivory);--muted:color-mix(in srgb,var(--fg) 72%,var(--bg));--faint:color-mix(in srgb,var(--fg) 64%,var(--bg));--line:color-mix(in srgb,var(--fg) 14%,var(--bg));--serif:'Instrument Serif',Georgia,serif;--sans:'Geist Variable',ui-sans-serif,system-ui,sans-serif;color-scheme:light}
-:root[data-theme=dark]{--fg:var(--ivory);--bg:var(--ink);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;transition:background .3s,color .3s}
@@ -134,7 +133,7 @@ footer a{color:var(--muted);text-decoration:none}
 
 <header class="nav"><div class="wrap">
   <a class="mark" href="#top"><img src="images/brand/wc-mark.webp" width="30" height="30" alt="" >The <em>Wellness Centre</em></a>
-  <nav class="csw" aria-label="Which centre" data-on="1"><i aria-hidden="true"></i><a href="home.html" data-m="dark" aria-label="Command Centre">Command<span> Centre</span></a><a href="wellness.html" data-m="bright" aria-current="page" aria-label="Wellness Centre">Wellness<span> Centre</span></a></nav><nav><a href="#spaces">Explore</a><a href="#flare">Harder days</a><a href="home.html#pricing">Pricing</a><a href="signin.html?next=app.html%23wellness">Sign in</a><button class="themesw" id="tg" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><span class="sw-t" aria-hidden="true"><svg class="sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3"/></svg><svg class="moon" viewBox="0 0 16 16"><path d="M13 9.5A5.5 5.5 0 0 1 6.5 3a5.5 5.5 0 1 0 6.5 6.5z"/></svg><i></i></span></button><a class="btn" href="app.html#wellness">Enter</a></nav>
+  <nav class="csw" aria-label="Which centre" data-on="1"><i aria-hidden="true"></i><a href="home.html" data-m="dark" aria-label="Command Centre">Command<span> Centre</span></a><a href="wellness.html" data-m="bright" aria-current="page" aria-label="Wellness Centre">Wellness<span> Centre</span></a></nav><nav><a href="#spaces">Explore</a><a href="#flare">Harder days</a><a href="home.html#pricing">Pricing</a><a href="signin.html?next=app.html%23wellness">Sign in</a><a class="btn" href="app.html#wellness">Enter</a></nav>
 </div></header>
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/light/style.css">
@@ -216,10 +215,7 @@ footer a{color:var(--muted);text-decoration:none}
     ['06', 'Garden Retreat', 'Breathing, a relaxation timer and a quiet minute.']
   ];
   document.getElementById('sp').innerHTML = SP.map(([n, t, d]) => `<a href="app.html#wellness"><span class="n">${n}</span><h3>${t}</h3><p>${d}</p></a>`).join('');
-  const root = document.documentElement, tg = document.getElementById('tg');
-  let th = 'light'; try { th = localStorage.getItem('ccw.theme') || 'light'; } catch {}
-  const set = t => { root.dataset.theme = t; tg.setAttribute('aria-checked', t === 'dark'); try { localStorage.setItem('ccw.theme', t); } catch {} };
-  set(th); tg.addEventListener('click', () => set(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+  
 }
 </script>
 </body>
