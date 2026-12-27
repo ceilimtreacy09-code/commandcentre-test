@@ -15,6 +15,7 @@ Owner: Ceilim (CJ). Call him "Sir". Be direct, keep explanations short, push bac
 ```
 index.html          start page: explains both centres; switch = Command Centre (dark picture) | Wellness Centre (bright picture) (css/start.css, js/start.js)
 home.html           Command Centre homepage (rooms, a day in the house, pricing, about). index.html#pricing etc. forwards here
+athlete.html        Athlete OS, one self-contained page, copied from the repo command-centre-athlete-os (ed6e591) plus photo backgrounds and a link home. Open to anyone. Own records: `cc.test.athlete.v2` here, `command-centre-v2` on the live one
 wellness.html       The Wellness Centre landing page (light default, own theme toggle)
 paywall.html        membership / checkout page. Edit `window.CC_CHECKOUT` at the top: plan IDs and checkout links from Whop, prices, trial days
 signout.html        signs the browser out (Supabase local sign-out), says records stay on this device; linked as "Sign out" in the app corner
