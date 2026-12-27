@@ -21,10 +21,6 @@ html[data-look] .num{font-family:var(--nf);letter-spacing:var(--ns)}
 .themesw{display:none!important}
 .top{z-index:35}
 /* switches in the top line: one pill each, like the looks */
-.nseg{border-radius:99px;background:var(--rail);border-color:var(--edge);padding:4px;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
-.nseg button{height:32px;border-radius:99px;font-weight:600;font-size:13px;padding:0 16px}.nseg button[aria-pressed=true]{color:var(--onink)}
-.nseg .knob{top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:99px;background:var(--on)}html:not(.quiet) .nseg .knob{transition:transform .6s var(--spring)}
-html[data-look=editorial] :is(.nseg,.nseg button,.nseg .knob){border-radius:0}
 .foot{align-items:center;gap:10px}
 .mnavp,.sdm,.wside{background:var(--bg)}.mnavp .mi.on,.snav .sni.on{color:var(--onink)}.mnav summary{background:var(--rail);border:1px solid var(--edge);border-radius:50%}
 /* controls: accent for what matters */
@@ -110,3 +106,8 @@ html[data-theme=light] .chooser{background:linear-gradient(90deg,rgba(255,250,24
 .ch-in{max-width:660px;background:none!important;border:0!important;padding:0;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.ch-in h2{font-size:clamp(36px,4.6vw,68px)!important;line-height:1.02;letter-spacing:-.035em}.ch-in .sub{font-size:17px;color:inherit}
 .ch-grid button{padding:22px;border-radius:22px!important;background:rgba(16,18,19,.62)!important;border-color:rgba(255,255,255,.18);color:inherit;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}html[data-theme=light] .ch-grid button{background:rgba(255,251,243,.8)!important;border-color:rgba(255,255,255,.85)}.ch-grid b{font-size:20px}.ch-grid span{font-size:15px;color:inherit;opacity:.86}.ch-grid button:hover{border-color:currentColor}
 @media(max-width:640px){.chooser{align-content:end}}
+
+/* tidier top bar and check-in row */
+#nright{border:0!important;padding:0!important}
+@media(min-width:641px){.home2.wel .mood{display:flex;align-items:center;gap:10px;margin:20px 0 0!important;padding:10px 12px 10px 22px!important;width:fit-content;max-width:100%;border-radius:99px!important}.home2.wel .mood .mq{width:auto!important;margin:0 8px 0 0;color:var(--fg);font-size:15px;font-weight:600}}
+.panel{scrollbar-width:thin;scrollbar-color:var(--track) transparent}

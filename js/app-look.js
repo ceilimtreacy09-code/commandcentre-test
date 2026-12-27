@@ -36,6 +36,7 @@
   document.addEventListener('click', e => { if (e.target.closest('[data-lopen]')) return open(); if (e.target === veil || e.target.closest('[data-lclose]')) return close(true); if (e.target.closest('.lsb button')) setTimeout(close, 0); });
   document.addEventListener('keydown', e => { if (!H.classList.contains('lopen')) return; if (e.key === 'Escape') { e.stopPropagation(); close(true); } if (e.key === 'Tab') { const f = [...sheet.querySelectorAll('button')], a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } } }, true);
 
+  window.CC_SYNC = () => { look.refresh(); draw(); };   // js/app.js calls this so the picture and rail change in the same moment as the page
   /* wait until the app has drawn itself, then follow it */
   B.append(rail, veil, sheet);
   let queued = 0; const later = () => { if (!queued) { queued = 1; requestAnimationFrame(() => { queued = 0; look.refresh(); draw(); }); } };

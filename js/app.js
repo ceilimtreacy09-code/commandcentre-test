@@ -1682,7 +1682,7 @@ function navParts() {
   }
   const simple = wel ? WSIMPLE() : CSIMPLE();
   const seg = (cls, label, opts, cur) => `<div class="nseg ${cls}" role="group" aria-label="${label}" data-on="${opts.findIndex(o => o[0] === cur)}"><span class="knob" aria-hidden="true"></span>${opts.map(([v, l, attr]) => `<button ${attr} aria-pressed="${v === cur}">${l}</button>`).join('')}</div>`;
-  const centre = ACC === 'combined' ? seg('cseg', 'Centre', [['command', 'Command', 'data-mode="command"'], ['wellness', 'Wellness', 'data-mode="wellness"']], wel ? 'wellness' : 'command') : '';
+  const centre = ACC === 'combined' ? seg('cseg', 'Centre', [['command', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 18.500L9 8l3.500 5.500L15 10l6.500 8.500z"/></svg>Command', 'data-mode="command"'], ['wellness', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19c-3.500-2.500-4.500-7-0-13c4.500 6 3.500 10.500 0 13zM12 19c-4.500.5-8-2-9-7c2.500 0 4.500.7 6 2.200M12 19c4.500.5 8-2 9-7c-2.500 0-4.500.7-6 2.200"/></svg>Wellness', 'data-mode="wellness"']], wel ? 'wellness' : 'command') : '';
   const view = seg('vseg', 'View', [['simple', 'Simple', 'data-view="simple"'], ['full', 'Full', 'data-view="full"']], simple ? 'simple' : 'full');
   return { logs, rooms, homeAttr, atHome, centre, view };
 }
@@ -1709,10 +1709,11 @@ document.addEventListener('click', e => {
   const cb = e.target.closest('[data-corner]'); if (cb) { document.getElementById(cb.dataset.corner)?.click(); return; }
   const v = e.target.closest('[data-view]'), ml = e.target.closest('[data-wmeals]');
   if (v) {   // set the view directly (toggling could flip the wrong way if the state and the switch ever disagreed)
-    const want = v.dataset.view === 'simple';
+    const want = v.dataset.view === 'simple'; if (v.getAttribute('aria-pressed') === 'true') return;
+    smooth(() => {
     if (WELL()) { if (W.simple !== want) { W.simple = want; TAB.well = 'home'; commit(want ? 'Simple view' : 'Retreat view'); } }
     else if ((S.csimple !== false) !== want) { S.csimple = want; CHOME = want; spot = null; commit(want ? 'Simple view' : 'Full view'); }
-    renderStage(); renderPanel(); renderDock(); return;
+    renderStage(); renderPanel(); renderDock(); }); return;
   }
   if (ml) { e.stopPropagation(); wPush(); WSLIDE = 'fwd'; WSPOT = null; TAB.well = 'nourish'; TAB.nourish = 'meals'; OPEN.meal = null; OPEN.gp = false; renderStage(); renderPanel(); renderDock(); }
 }, true);
@@ -1840,18 +1841,26 @@ function go(s) {
   spot = s; renderStage(); renderPanel();
   if (window.innerWidth <= 900 && s) $('#panel').scrollIntoView({ behavior: 'smooth' });
 }
+/* One smooth move: everything changes together, the page cross-fades and the switch slides (css/look.css).
+   Falls back to a plain change where the browser can't, or when reduced motion is on. */
+function smooth(change, before) {
+  const back = document.activeElement?.closest?.('.nseg button'), at = back && (back.dataset.mode ? `[data-mode="${back.dataset.mode}"]` : `[data-view="${back.dataset.view}"]`);
+  const all = () => { change(); window.CC_SYNC?.(); if (at) (document.querySelector('#snav ' + at) || document.querySelector('#nright ' + at))?.focus({ preventScroll: true }); };
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion:reduce)').matches) return all();
+  const run = () => { const t = document.startViewTransition(all); t.ready.catch(() => {}); t.finished.catch(() => {}); };
+  before ? before.then(run, run) : run();
+}
+let MODEBUSY = false;
 function setMode(m) {
   if (ACC !== 'combined' && m !== ACC) { toast(`Your plan includes the ${ACC === 'wellness' ? 'Wellness Centre' : 'Command Centre'}. Choose Combined for both.`); return; }
+  if (MODEBUSY || m === (WELL() ? 'wellness' : 'command')) return; MODEBUSY = true;
+  smooth(() => { MODEBUSY = false;
   S.mode = m; save(); spot = null; if (m === 'wellness') TAB.well = W.cust.start || 'home';
   applyTheme();
   document.body.classList.toggle('wellmode', m === 'wellness'); applyLook();
-  const p = $('#plate'); p.classList.add('swap');
-  setTimeout(() => {
-    if (m === 'command') { if (room === 'wellbeing') room = 'gym'; const r = ROOMS.find(x => x.id === room), img = $('#roomImg'); img.onload = () => p.classList.remove('swap'); img.src = `images/rooms/${room}.webp`; img.alt = r.alt; }
-    else setTimeout(() => p.classList.remove('swap'), 40);
-    renderStage(); renderPanel(); renderDock(); history.replaceState(null, '', '#' + (m === 'wellness' ? 'wellness' : room));
-  }, 240);
-  toast(m === 'wellness' ? 'Wellness Centre' : 'Command Centre');
+  if (m === 'command') { if (room === 'wellbeing') room = 'gym'; const r = ROOMS.find(x => x.id === room), img = $('#roomImg'); img.src = `images/rooms/${room}.webp`; img.alt = r.alt; }
+  renderStage(); renderPanel(); renderDock(); history.replaceState(null, '', '#' + (m === 'wellness' ? 'wellness' : room)); $('#panel').scrollTop = 0; scrollTo(0, 0);
+  }, window.CCLook?.preload(m === 'wellness'));
 }
 function pick(id) {
   if (WELL()) return;

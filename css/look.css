@@ -74,7 +74,7 @@ html:not(.quiet) .rail>:is(a,button):hover svg path,html:not(.quiet) .rail>.on s
 .wait{opacity:0}.in{animation:rise .95s var(--spring) backwards;animation-delay:calc(var(--n,0)*70ms)}@keyframes rise{from{opacity:0;translate:0 56px;scale:.94}35%{opacity:1}}
 .quiet .in{animation:fadein .5s ease-out backwards}@keyframes fadein{from{opacity:0}}
 .w{display:inline-block}.in .w,.w.go1{animation:word .8s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(60ms + var(--i)*55ms)}@keyframes word{from{opacity:0;translate:0 .6em;rotate:4deg;filter:blur(9px)}}.quiet .w{animation:none!important}
-::view-transition-old(root){animation:none}::view-transition-new(root){animation:open .9s cubic-bezier(.6,0,.2,1)}@keyframes open{from{clip-path:circle(0 at var(--vx,80%) var(--vy,3%))}to{clip-path:circle(150% at var(--vx,80%) var(--vy,3%))}}
+[data-vt=open]::view-transition-old(root){animation:none}[data-vt=open]::view-transition-new(root){animation:open .9s cubic-bezier(.6,0,.2,1)}@keyframes open{from{clip-path:circle(0 at var(--vx,80%) var(--vy,3%))}to{clip-path:circle(150% at var(--vx,80%) var(--vy,3%))}}
 .lite .rn *,.quiet .rn *{animation:none!important}
 @media(prefers-reduced-motion:reduce){::view-transition-new(root){animation:none!important}.rn *,#fj,.rail,.rail *,.in,.w{animation:none!important}}
 
@@ -98,11 +98,9 @@ html:not(.quiet)[data-pic] #pic{animation:picin 1.6s cubic-bezier(.16,.8,.2,1) b
 @media(prefers-reduced-motion:reduce){#pic{animation:none!important}}
 
 /* ---------- Command Centre | Wellness Centre switch (homepage and Wellness page) ---------- */
-@view-transition{navigation:auto}html[data-page=wellness]::view-transition-new(root){animation:fadein .6s ease-out}
-.csw{position:relative;display:grid!important;grid-template-columns:1fr 1fr;gap:0!important;padding:4px;margin:0!important;border-radius:99px;background:var(--rail);border:1px solid var(--edge);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);flex:none}
-.csw a{position:relative;display:grid!important;grid-auto-flow:column;place-content:center;height:34px;padding:0 16px;border-radius:99px;color:var(--fg)!important;font:600 14px/1 var(--ui);text-decoration:none;white-space:pre}.csw [aria-current]{color:var(--onink)!important}
-.csw i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:99px;background:var(--on)}.csw[data-on="1"] i{transform:translateX(100%)}html[data-look=editorial] :is(.csw,.csw i){border-radius:0}
-@media(max-width:1100px){.csw a span{display:none}.csw a{padding:0 12px}}
+@view-transition{navigation:auto}
+.csw{display:grid!important;grid-template-columns:1fr 1fr;gap:0!important;margin:0!important;flex:none;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}.csw a{color:var(--fg)!important}.csw [aria-current]{color:var(--onink)!important}.csw[data-on="1"] i{transform:translateX(100%)}html[data-look=editorial] :is(.csw,.csw i,.csw a){border-radius:0}
+@media(max-width:1100px){.csw a{padding:0 13px!important}}
 html[data-pic=dark] #tod{display:block;opacity:.45}
 
 /* ---------- "All-new update" card, leads to athlete.html ---------- */
@@ -114,3 +112,21 @@ html:not(.quiet) .newos .run{animation:ring 1.8s cubic-bezier(.3,.8,.2,1) .5s ba
 .newos.inapp{width:100%;grid-template-columns:52px minmax(0,1fr) auto;padding:14px 16px 14px 20px;margin-top:20px}.newos.inapp svg{width:52px;height:52px}.newos.inapp .ngo{grid-column:auto;margin:0;padding:0 22px}
 @media(max-width:700px){.newos.inapp{grid-template-columns:52px minmax(0,1fr)}.newos.inapp .ngo{grid-column:1/-1;margin-top:6px}}
 @media(prefers-reduced-motion:reduce){.newos .run{animation:none!important;transition:none!important}}
+
+/* the centre switch: one raised pill that slides, and the page fades with it */
+:is(.csw,.nseg){position:relative;padding:4px!important;border:1px solid var(--edge);border-radius:99px;background:color-mix(in srgb,var(--rail) 88%,transparent);box-shadow:inset 0 1px 2px rgba(0,0,0,.08);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+:is(.csw a,.nseg button){display:flex!important;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 18px;border:0;border-radius:99px;background:none;font:600 14px/1 var(--ui,"Manrope Variable",system-ui,sans-serif);letter-spacing:-.01em;white-space:nowrap;text-decoration:none;opacity:.74;transition:opacity .25s,color .3s}
+:is(.csw a,.nseg button):hover,:is(.csw [aria-current],.nseg [aria-pressed=true]){opacity:1}
+:is(.csw a,.nseg button) svg{flex:none;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+:is(.csw>i,.nseg .knob){position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:99px;background:var(--on);box-shadow:0 1px 2px rgba(0,0,0,.16),0 5px 14px -4px rgba(0,0,0,.3)}
+.nseg button{color:var(--fg)!important}.nseg button[aria-pressed=true]{color:var(--onink)!important}html[data-look=editorial] :is(.nseg,.nseg button,.nseg .knob){border-radius:0}
+@media(max-width:560px){.csw a svg{display:none!important}.csw a{height:34px!important}}
+/* clean page changes: the page cross-fades, the menu stays put, the pill slides to its new place */
+::view-transition{pointer-events:none}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.48s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+::view-transition-group(*){animation-duration:.52s;animation-timing-function:cubic-bezier(.3,.85,.25,1)}
+.rail{view-transition-name:rail}.csw{view-transition-name:csw}.csw>i{view-transition-name:csw-pill}.csw a:nth-of-type(1){view-transition-name:csw-a}.csw a:nth-of-type(2){view-transition-name:csw-b}
+@media(min-width:1181px){#snav .cseg{view-transition-name:csw}#snav .cseg .knob{view-transition-name:csw-pill}#snav .cseg button:nth-of-type(1){view-transition-name:csw-a}#snav .cseg button:nth-of-type(2){view-transition-name:csw-b}#nright .vseg{view-transition-name:vsw}#nright .vseg .knob{view-transition-name:vsw-pill}#nright .vseg button:nth-of-type(1){view-transition-name:vsw-a}#nright .vseg button:nth-of-type(2){view-transition-name:vsw-b}}
+/* the picture only fades in on a first visit; after that the page change does it */
+.via #pic,html:not(.boot) #pic{animation-name:none,picdrift!important}.quiet.via #pic,.quiet:not(.boot) #pic{animation:none!important}.via #fj{animation:none!important}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}

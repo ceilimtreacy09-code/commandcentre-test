@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html class="gated" lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Athlete OS · Command Centre</title>
+<style>html.gated body{visibility:hidden}.gate-msg{min-height:100vh;display:grid;place-content:center;gap:16px;text-align:center;font:16px/1.6 system-ui,sans-serif;padding:24px}</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="icon" href="images/brand/cc-peak-64.png">
 <meta name="claude:search" content="A training tracker and athlete operating system that starts at zero. Log sleep, runs, lifts, meals and notes, import GPX or TCX watch files, and 11 tabs work out readiness, load, predictions, splits, a plan and a year view. Smoky glass cards float over a painted fjord, with five looks to switch between: Glass, Calm, Editorial, Night and Kinetic. The scene moves in depth, with birds, glints and fireflies, and every card, chart and button is animated. The calendar has snow, fireworks and lanterns on holidays.">
 <style>
@@ -914,5 +916,6 @@ setInterval(()=>{if(iso(new Date())!=Q.TD&&!sh0)render()},6e4);
 }
 </script>
 <script src="js/secret.js"></script>
+<script src="js/members.js"></script>
 </body>
 </html>

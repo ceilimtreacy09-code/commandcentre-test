@@ -23,6 +23,7 @@
   let look = lookNow(), ready = false; paintPic();
   try { localStorage.removeItem('ccw.theme'); } catch {}   // old Wellness page light/dark setting, replaced by the looks
   H.dataset.look = look; H.dataset.page = page; H.classList.add('boot');
+  if (document.referrer.startsWith(location.origin + '/')) H.classList.add('via');   // came from another page of the site: the picture is already there, so it doesn't fade in again
   if (page === 'wellness') H.dataset.theme = LIGHT.includes(look) ? 'light' : 'dark';
 
   /* white logos on dark looks, black logos on light ones (the app does its own) */
@@ -34,8 +35,9 @@
     const swap = () => { look = v; H.dataset.look = v; pic = savedPic(); paintPic(); H.classList.toggle('quiet', quiet());
       if (page === 'wellness') H.dataset.theme = LIGHT.includes(v) ? 'light' : 'dark';
       window.CCScene?.set(v); if (quiet()) window.CCScene?.wipe(); logos(); paintSwitch(!from); };
-    if (from && document.startViewTransition && !still.matches && !quiet() && !H.classList.contains('lite')) {
-      const r = from.getBoundingClientRect(); H.style.setProperty('--vx', r.left + r.width / 2 + 'px'); H.style.setProperty('--vy', r.top + r.height / 2 + 'px'); document.startViewTransition(swap);
+    if (from && document.startViewTransition && !still.matches && !H.classList.contains('lite')) {
+      H.dataset.vt = quiet() ? '' : 'open';   // a circle opens from the button; Wellness just fades
+      const r = from.getBoundingClientRect(); H.style.setProperty('--vx', r.left + r.width / 2 + 'px'); H.style.setProperty('--vy', r.top + r.height / 2 + 'px'); document.startViewTransition(swap).finished.finally(() => delete H.dataset.vt);
     } else swap();
   }
   const pick = (v, b, p = '') => { try { localStorage.setItem(key(), v); p ? localStorage.setItem(pkey(), p) : localStorage.setItem(pkey(), 'none'); } catch {}
@@ -62,7 +64,9 @@
   /* split a headline into words that arrive one by one */
   function words(h) { let i = 0; (function walk(n) { [...n.childNodes].forEach(c => { if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.data.split(/(\s+)/).forEach(w => { if (!w.trim()) return f.append(w); const s = document.createElement('span'); s.className = 'w'; s.style.setProperty('--i', i++); s.textContent = w; f.append(s); }); c.replaceWith(f); } else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c); }); })(h); }
   const burst = (x, y, n = 34, v = 7) => { if (!quiet() && !still.matches) window.CCScene?.fx(x, y, n, v); };
-  window.CCLook = { glide, words, burst, quiet, still, current: () => look, refresh: () => { pic = savedPic(); const v = lookNow(); if (v !== look || H.style.getPropertyValue('--pic').includes('/' + pic + '.webp') !== !!pic || H.classList.contains('quiet') !== quiet()) apply(v); if (app && H.dataset.theme && (H.dataset.theme === 'light') !== LIGHT.includes(look)) document.getElementById('theme')?.click(); } };
+  /* have the other centre's picture ready before switching, so it never pops in late */
+  const preload = w => { let v = ''; try { v = localStorage.getItem(w ? 'cc.site.wpic' : 'cc.site.pic'); } catch {} if (!ALL.includes(v)) return Promise.resolve(); const i = new Image(); i.src = 'images/backgrounds/' + v + '.webp'; return Promise.race([i.decode().catch(() => {}), new Promise(r => setTimeout(r, 450))]); };
+  window.CCLook = { preload, glide, words, burst, quiet, still, current: () => look, refresh: () => { pic = savedPic(); const v = lookNow(); if (v !== look || H.style.getPropertyValue('--pic').includes('/' + pic + '.webp') !== !!pic || H.classList.contains('quiet') !== quiet()) apply(v); if (app && H.dataset.theme && (H.dataset.theme === 'light') !== LIGHT.includes(look)) document.getElementById('theme')?.click(); } };
 
   document.addEventListener('click', e => { const a = e.target.closest?.('.csw a'); if (a) try { localStorage.setItem('cc.site.mode', a.dataset.m); } catch {} });
 
