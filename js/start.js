@@ -5,6 +5,9 @@
   B.forEach(b => b.addEventListener('click', () => { if (b.dataset.m === H.dataset.mode) return; try { localStorage.setItem('cc.site.mode', b.dataset.m); } catch {}
     const go = () => { H.dataset.mode = b.dataset.m; paint(); document.querySelector('meta[name=theme-color]').content = b.dataset.m === 'bright' ? '#efe2d3' : '#0d0f10'; };
     document.startViewTransition && !still.matches ? document.startViewTransition(go) : go(); }));
+  /* members who are signed in skip the front pages: the two cards open their rooms. app.html still checks the membership. */
+  let inn = false; try { inn = !!JSON.parse(localStorage.getItem('sb-zbkzdaiemtmusvbqzckd-auth-token') || 'null')?.user?.id; } catch {}
+  if (inn) [['.cmd', 'command', 'Open Command Centre'], ['.wel', 'wellness', 'Open Wellness Centre']].forEach(([c, m, t]) => { const a = document.querySelector(c); a.href = 'app.html#' + m; a.querySelector('.go').textContent = t; });
   const h = document.querySelector('h1'); h.innerHTML = h.textContent.split(' ').map((w, i) => `<span style="--i:${i}">${w}</span>`).join(' ');
   /* the picture leans gently with the pointer */
   let tx = 0, ty = 0, x = 0, y = 0, on = false; const bg = document.querySelector('.bg');

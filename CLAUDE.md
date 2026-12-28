@@ -14,7 +14,7 @@ Owner: Ceilim (CJ). Call him "Sir". Be direct, keep explanations short, push bac
 
 ```
 index.html          start page "Where would you like to start?" (css/start.css, js/start.js). Its logo and the Command card lead to home.html. index.html#pricing etc. forwards to home.html
-home.html           Command Centre homepage (rooms, a day in the house, pricing, about). Every logo and Home link on the site pages leads here. Inside the app and Command OS, the logo goes back to index.html instead (founder, 27 Dec 2026)
+home.html           Command Centre homepage (rooms, a day in the house, pricing, about). Every logo and Home link on the site pages leads here. Inside the app, the logo goes back to index.html instead (founder, 27 Dec 2026)
 athlete.html        Command OS, one self-contained page, copied from the repo command-centre-athlete-os (ed6e591) plus photo backgrounds and a link home. Members only (js/members.js: Command or Combined plan). Not on the start page. Own records: `cc.test.athlete.v2` here, `command-centre-v2` on the live one
 wellness.html       The Wellness Centre landing page (light default, own theme toggle)
 paywall.html        membership / checkout page. Edit `window.CC_CHECKOUT` at the top: plan IDs and checkout links from Whop, prices, trial days
@@ -77,7 +77,7 @@ The site and app share the look of his Command OS (first built as Command Centre
 - "All-new update" card (`.newos` in look.css) on home.html and the app's Command home leads to athlete.html. Not shown in Wellness.
 - **Name:** the training OS (athlete.html) is called **Command OS** (founder, 27 Dec 2026; was Athlete OS). The file name, saved-record keys and the original repo keep the old name so nothing breaks.
 - Centre switch (`.csw` on site pages, `.nseg` in the app, `.sw` on the start page): one raised pill with an icon per centre. It slides and the page cross-fades using view transitions (end of css/look.css; `smooth()` in js/app.js). Everything must change inside that one step, nothing on timers.
-- Command OS menu has a small arrow beside the initials, no name (founder, 27 Dec 2026: compact, less busy; the name shows on hover). On phones CC, the arrow and + stay fixed and only the view icons (`#nv`) slide: back to app.html if they came from it, otherwise home.html.
+- Command OS menu has a small arrow beside the initials, no name (founder, 27 Dec 2026: compact, less busy; the name shows on hover). On phones CC, the arrow and + stay fixed and only the view icons (`#nv`) slide. The arrow and the house both go to app.html#command, the rooms (founder, 28 Dec 2026). On the start page, signed-in members' two cards open app.html#command / #wellness instead of the front pages; visitors still get the front pages.
 - Wellness opens in Simple view unless the person has chosen Full.
 
 ## Working agreements
