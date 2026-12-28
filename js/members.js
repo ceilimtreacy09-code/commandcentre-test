@@ -3,11 +3,14 @@
 (() => {
   const H = document.documentElement, show = () => H.classList.remove('gated');
   const fail = () => { document.body.innerHTML = '<main class="gate-msg"><p>We couldn’t check your membership just now. Please try again in a moment.</p><a href="athlete.html">Try again</a> <a href="home.html">Home page</a></main>'; show(); };
+  /* The test site is the founder's mock-up: signed-in people get everything there, no payment wall. Tied to its own address,
+     so this same file keeps the wall up on the real site. */
+  const TEST = /^\/commandcentre-test\//.test(location.pathname);
   if (!window.supabase) return fail();
   const sb = window.supabase.createClient('https://zbkzdaiemtmusvbqzckd.supabase.co', 'sb_publishable_bh7pVVyxq2XsOyeVdV0_iA_wCkgjK8t');
   sb.auth.getSession().then(async ({ data }) => {
     if (!data?.session) return location.replace('signin.html?next=athlete.html');
-    const { data: m, error } = await sb.from('memberships').select('plan,status').maybeSingle();
+    const { data: m, error } = TEST ? { data: { plan: 'combined', status: 'active' } } : await sb.from('memberships').select('plan,status').maybeSingle();
     if (error) return fail();
     if (!m || m.status !== 'active' || !['command', 'combined'].includes(m.plan)) return location.replace('paywall.html?locked=1');
     /* the page picked whose records to open before this check ran: if it is not this person, open it again as them */
