@@ -8,7 +8,7 @@
     url: 'https://zbkzdaiemtmusvbqzckd.supabase.co',
     key: 'sb_publishable_bh7pVVyxq2XsOyeVdV0_iA_wCkgjK8t'
   };
-  /* The test site is the founder's mock-up: signed-in people get everything there, no payment wall. Tied to its own address,
+  /* The test site is the founder's mock-up: everything opens there, no sign-in and no payment wall. Tied to its own address,
      so this same file keeps the wall up on the real site. */
   const TEST = /^\/commandcentre-test\//.test(location.pathname);
   const here = 'app.html' + location.hash;
@@ -29,8 +29,8 @@
   window.CC_SB = sb;
   sb.auth.getSession().then(async ({ data }) => {
     const session = data && data.session;
+    if (TEST) { if (session) window.CC_UID = session.user.id; return start('combined'); }
     if (!session) return go('signin.html?next=' + encodeURIComponent(here));
-    if (TEST) { window.CC_UID = session.user.id; return start('combined'); }
     const { data: m, error } = await sb.from('memberships').select('plan,status').maybeSingle();
     if (error) return fail('We couldn’t check your membership just now. Please try again in a moment.');
     if (!m || m.status !== 'active') return go('paywall.html?locked=1');
