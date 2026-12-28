@@ -16,6 +16,7 @@
 { const old = () => { if (/^#(try|pricing|residence|about|day|wellbeing)$/.test(location.hash)) location.replace('home.html' + location.hash); }; old(); addEventListener('hashchange', old); }
 (() => { let m = ''; try { m = localStorage.getItem('cc.site.mode'); } catch {} document.documentElement.dataset.mode = m === 'bright' ? m : 'dark'; if (m === 'bright') document.querySelector('meta[name=theme-color]').content = '#efe2d3'; })();
 </script>
+<script src="js/peek.js" defer></script>
 </head>
 <body>
 <div class="bg" aria-hidden="true"><i class="d"></i><i class="b"></i></div>
