@@ -161,14 +161,14 @@ footer a{color:var(--muted);text-decoration:none}
 </div></section>
 
 <section class="split" id="flare"><div class="wrap">
-  <figure><img src="images/site/wellbeing-lounge-900.webp" srcset="images/site/wellbeing-lounge-900.webp 900w, images/site/wellbeing-lounge.webp 1672w" sizes="(max-width:860px) 100vw, 680px" width="1672" height="941" loading="lazy" alt="A woman resting in an armchair under a green blanket with a cup of tea"></figure>
+  <figure><img src="images/site/wellbeing-suite-900.webp" srcset="images/site/wellbeing-suite-900.webp 900w, images/site/wellbeing-suite.webp 1672w" sizes="(max-width:860px) 100vw, 680px" width="1672" height="941" loading="lazy" alt="A quiet room with a cream armchair, a blanket and a candle"></figure>
   <div><h2>On harder days, it asks less.</h2>
     <p>Turn on flare mode and the whole app softens. Nothing here treats rest as failing.</p>
     <ul><li>Scores hidden, streaks paused</li><li>Your own comfort plan, right at the top</li><li>Commitments moved to tomorrow in one tap</li><li>Softer screen and reduced motion, if you want them</li></ul></div>
 </div></section>
 
 <section class="split rev"><div class="wrap">
-  <figure><img src="images/site/wellbeing-spa-900.webp" srcset="images/site/wellbeing-spa-900.webp 900w, images/site/wellbeing-spa.webp 1672w" sizes="(max-width:860px) 100vw, 680px" width="1672" height="941" loading="lazy" alt="A calm living space with a woman in an armchair by a tall window, tea on a stone table"></figure>
+  <figure><img src="images/site/wellbeing-entry-900.webp" srcset="images/site/wellbeing-entry-900.webp 900w, images/site/wellbeing-entry.webp 1672w" sizes="(max-width:860px) 100vw, 680px" width="1672" height="941" loading="lazy" alt="A bright entrance hall with armchairs, plants and an open doorway to the garden"></figure>
   <div><h2>Bring a clear picture to your appointments.</h2>
     <p>Record symptoms on a body map in under a minute. Before you see your doctor, turn the last fortnight into a plain summary you can copy into an email or print.</p>
     <p>Insights show patterns in your own records, like how pain sits after poor sleep. They’re patterns, not causes.</p></div>
@@ -180,7 +180,7 @@ footer a{color:var(--muted);text-decoration:none}
     <dt>It stays on your device</dt><dd>Health records are kept in your browser. Export them or delete them permanently at any time.</dd>
     <dt>Nothing is sold</dt><dd>Your information is never sold or used for advertising.</dd>
     <dt>Not a medical service</dt><dd>The Wellness Centre doesn’t diagnose, prescribe or treat any condition, and never suggests medication changes. Your doctor stays in charge of your care.</dd>
-    <dt>Plans</dt><dd>The Wellness Centre comes with the Wellness Centre plan and the Combined plan. The Command Centre plan doesn’t include it. <a href="paywall.html">Compare plans</a>.</dd>
+    <dt>Plans</dt><dd>Join the Wellness Centre on its own, or both centres together. The Command Centre plan doesn’t include it. <a href="paywall.html">Compare plans</a>.</dd>
   </dl>
 </div></section>
 
@@ -200,7 +200,7 @@ footer a{color:var(--muted);text-decoration:none}
   <img src="images/brand/wellness-centre-logo.webp" width="1536" height="1024" loading="lazy" alt="The Wellness Centre logo: a bronze lotus above the words Wellness Centre on warm stone" style="width:100%;height:auto;max-width:560px;margin:0 auto 40px;border-radius:16px">
   <h2>Come in and sit down.</h2>
   <p>It starts empty. Nothing is shared.</p>
-  <div class="ctas" style="justify-content:center"><a class="btn" href="app.html#wellness">Enter the Wellness Centre</a><a class="tlink" href="home.html#try">Try it for two minutes, no account</a></div>
+  <div class="ctas"><a class="btn" href="app.html#wellness">Enter the Wellness Centre</a><a class="tlink" href="home.html#try">Try it for two minutes, no account</a></div>
 </div></section>
 
 <footer><div class="wrap"><span>© 2026 Command Centre. The Wellness Centre is part of Command Centre. Made in Ireland.</span><span><a href="home.html">Command Centre</a> · <a href="home.html#pricing">Membership</a> · <a href="legal.html">Terms and privacy</a> · <a href="cookies.html">Cookies</a></span></div></footer>
@@ -208,14 +208,14 @@ footer a{color:var(--muted);text-decoration:none}
 <script>
 {
   const SP = [
-    ['01', 'The Sanctuary', 'Check in with a body map, track symptoms and switch on flare mode.'],
-    ['02', 'Recovery Suite', 'Pace your energy, plan rest breaks and spot overexertion.'],
-    ['03', 'Movement Studio', 'Gentle stretches and a log of movement, only if it feels right.'],
-    ['04', 'Wellness Kitchen', 'A simple food log, ten easy comfort meals and a week plan.'],
-    ['05', 'Consultation Room', 'Medication, appointments, questions and a report for your doctor.'],
-    ['06', 'Garden Retreat', 'Breathing, a relaxation timer and a quiet minute.']
+    ['sanctuary', 'The Sanctuary', 'Check in with a body map, track symptoms and switch on flare mode.'],
+    ['recovery', 'Recovery Suite', 'Pace your energy, plan rest breaks and spot overexertion.'],
+    ['movement', 'Movement Studio', 'Gentle stretches and a log of movement, only if it feels right.'],
+    ['kitchen', 'Wellness Kitchen', 'A simple food log, ten easy comfort meals and a week plan.'],
+    ['consultation', 'Consultation Room', 'Medication, appointments, questions and a report for your doctor.'],
+    ['garden', 'Garden Retreat', 'Breathing, a relaxation timer and a quiet minute.']
   ];
-  document.getElementById('sp').innerHTML = SP.map(([n, t, d]) => `<a href="app.html#wellness"><span class="n">${n}</span><h3>${t}</h3><p>${d}</p></a>`).join('');
+  document.getElementById('sp').innerHTML = SP.map(([n, t, d]) => `<a href="app.html#wellness"><img src="images/site/space-${n}.webp" width="900" height="675" loading="lazy" alt=""><h3>${t}</h3><p>${d}</p></a>`).join('');
   
 }
 </script>

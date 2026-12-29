@@ -1464,7 +1464,7 @@ WV.nourish = () => {
 
 V.wellbeing = {
   html() {
-    if (!W.enabled) return head('The Wellness Centre', 'Life at your own pace.', 'A separate, optional space for living with fibromyalgia. Included with the Wellness Centre and Combined plans.') +
+    if (!W.enabled) return head('The Wellness Centre', 'Life at your own pace.', 'A separate, optional space for living with fibromyalgia. Comes with the Wellness Centre plan, or with both centres.') +
       `<div class="block"><ul>${['Daily symptoms and a body map', 'Flare mode for difficult days, with streaks paused', 'Energy pacing, based on the spoon idea', 'Medication, appointments and a report for your doctor', 'Optional cycle and menopause tracking', 'Breathing, relaxation and gentle movement'].map(x => `<li class="row"><span>${x}</span></li>`).join('')}</ul></div>
        <div class="block"><p class="sub">Health information is sensitive. It stays in this browser only, isn’t shared with anyone, and you can export or permanently delete it at any time. This isn’t medical advice and doesn’t replace your doctor.</p></div>
        <label class="consent"><input type="checkbox" id="wOk"> I understand and want to turn this on.</label>
@@ -1854,7 +1854,7 @@ function smooth(change, before) {
 function wsmooth(change) { window.CCLook?.soft() ? smooth(change) : change(); }
 let MODEBUSY = false;
 function setMode(m) {
-  if (ACC !== 'combined' && m !== ACC) { toast(`Your plan includes the ${ACC === 'wellness' ? 'Wellness Centre' : 'Command Centre'}. Choose Combined for both.`); return; }
+  if (ACC !== 'combined' && m !== ACC) { toast(`Your plan includes the ${ACC === 'wellness' ? 'Wellness Centre' : 'Command Centre'}. Join both centres to switch.`); return; }
   if (MODEBUSY || m === (WELL() ? 'wellness' : 'command')) return; MODEBUSY = true;
   smooth(() => { MODEBUSY = false;
   S.mode = m; save(); spot = null; if (m === 'wellness') TAB.well = W.cust.start || 'home';
