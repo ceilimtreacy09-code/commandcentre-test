@@ -2,7 +2,7 @@
    One tap still does what it always did. This only opens the door to the sign-in: who gets in for free is decided
    by the memberships list in Supabase, never by code on this page. */
 (() => {
-  const LOGO = '.mark,.brand,.rail .me,#rail #me,header > a[aria-label*="home page"]'; let taps = 0, last = 0, timer = 0, replay = false;
+  const LOGO = '.mark,.brand,.rail .me,#rail #me,#me2,header > a[aria-label*="home page"]'; let taps = 0, last = 0, timer = 0, replay = false;
   document.addEventListener('click', e => {
     const a = e.target.closest?.(LOGO); if (!a || replay || !e.isTrusted || e.metaKey || e.ctrlKey || e.shiftKey || e.button || !e.detail) return;
     e.preventDefault(); e.stopImmediatePropagation(); clearTimeout(timer);
