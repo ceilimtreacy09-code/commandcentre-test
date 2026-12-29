@@ -18,7 +18,7 @@
   /* the founder's chosen photo backgrounds: dark ones sit on Glass, bright ones on Calm */
   const PICS = { dark: ['Coast Office','Irish Lighthouse','Wicklow Peaks','Night Hills','Concrete Noir','London Noir','Manhattan Midnight','Underground Garage','Mechanical Watch','Chrome Gallery','Marble Figure','Black Abstract'], bright: ['Tea and Stillness','Garden Window','Rose Garden','Soft Sanctuary','Pink Orchard','Water Lily','Lilac Morning','Peony Window','Chiffon Light','Rose Quartz','Peach Coast','Mauve Rain'] }, slug = n => n.toLowerCase().replace(/ /g, '-'), ALL = [...PICS.dark, ...PICS.bright].map(slug), isBright = p => PICS.bright.map(slug).includes(p);
   /* the homepage and the Wellness page start on the same two pictures as the start page */
-  const DEF = () => page === 'home' ? 'coast-office' : page === 'wellness' || (app && well() && !H.dataset.wbg) ? 'tea-and-stillness' : '';
+  const DEF = () => page === 'home' || page === 'paywall' ? 'coast-office' : page === 'wellness' || (app && well() && !H.dataset.wbg) ? 'tea-and-stillness' : '';
   const pkey = () => well() ? 'cc.site.wpic' : 'cc.site.pic', savedPic = () => { try { const v = localStorage.getItem(pkey()); return ALL.includes(v) ? v : v === 'none' ? '' : DEF(); } catch { return DEF(); } };
   let pic = savedPic();
   const paintPic = () => { H.toggleAttribute('data-pic', !!pic); if (pic) { H.dataset.pic = isBright(pic) ? 'bright' : 'dark'; H.style.setProperty('--pic', `url("${new URL('images/backgrounds/' + pic + '.webp', location.href).href}")`); } };

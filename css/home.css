@@ -199,3 +199,28 @@ html[data-pic=dark] .hero h1 i{color:rgba(255,253,246,.66)}
 
 .hrow{display:flex;justify-content:space-between;align-items:flex-end;gap:32px}.hrow>.newos{flex:none}
 @media(max-width:1000px){.hrow{flex-direction:column;align-items:stretch;gap:22px}}
+
+/* ---------- Dec 2026: fewer boxes. Sections sit straight on the page; the picture dims once you start reading, so words stay clear. ---------- */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--base);opacity:0;transition:opacity .6s}.past body::before{opacity:.86}
+.sec{padding:clamp(56px,8vw,120px) 0}.hero.sec{padding:112px 0 28px}
+.sec:not(.hero) h2{font-size:clamp(38px,5vw,84px);line-height:1}
+.osl{font-size:16px}.osl span{color:var(--soft)}.osl a{font-weight:600;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:5px}
+.qc{position:relative;padding:0;border:0;background:none;overflow:visible;min-height:0}.qc img{border-radius:16px}.qc .qt{padding:12px 2px 0;margin:0}.qc small{font-size:15px}.hint{padding:0;background:none;font-size:15.5px}
+html[data-look=editorial] .qc img{border-radius:0}
+.probc{display:block;padding:0}.probc h2{max-width:15ch;font-size:clamp(44px,7.4vw,124px)!important;letter-spacing:-.045em}.probc>div{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;max-width:1100px;margin-top:44px}.probc p{font-size:19px}.probc p+p{margin:0}
+.resc{padding:0;gap:0 44px;grid-template-columns:minmax(0,1fr) 260px}.resc .res-head{padding:0 0 30px}.resc .note{padding:20px 0 0;font-size:15.5px}.res-head p{font-size:18px}
+.rc,.rc:hover,.rc.on{background:none;border:0;border-radius:0;border-top:1px solid var(--line)}.rc:last-child{border-bottom:1px solid var(--line)}.rooms{gap:0}.rc>a{padding:10px 0;grid-template-columns:1fr auto;align-items:baseline}.rc .k{display:none}.rc .n{font-size:21px}.rc .d{font-size:15.5px}.rc:hover .n,.rc.on .n{color:var(--acc)}.rc:has(.try){flex-wrap:wrap}.try{margin:0 0 14px;height:38px;font-size:14px}
+.day{gap:clamp(28px,5vw,84px)}.dayside>div{padding:0}.day h2{font-size:clamp(34px,3.2vw,54px)!important}.steps{gap:clamp(40px,6vw,90px)}.step{padding:0;grid-template-columns:1fr;gap:20px}.step figure{aspect-ratio:16/9}.step>div{padding:0;max-width:60ch}.step h3{font-size:clamp(28px,2.7vw,44px)}.step p{font-size:17.5px}.step .t{font-size:16px}
+.wellc{padding:0;gap:clamp(28px,5vw,84px)}.wellc>div{padding:0}.wellc p{font-size:17.5px}.wellc li{font-size:17px}.wellc .fine{font-size:15px}
+.p-head{align-items:center;margin-bottom:30px}
+.prow{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:clamp(18px,2.2vw,30px) 0;border-top:1px solid var(--line);text-decoration:none;transition:color .25s}.prow:last-child{border-bottom:1px solid var(--line)}
+.prow b{display:block;font-size:clamp(27px,3.6vw,58px);font-weight:500;letter-spacing:-.035em;line-height:1.06}.pn3 small{display:block;margin-top:8px;font-size:16.5px;color:var(--muted)}.prow .price{font-size:clamp(27px,3.6vw,58px);white-space:nowrap}.prow .price small{font-size:16px}.prow:hover b,.prow:hover .price>span{color:var(--acc)}
+.bnote{text-align:left;margin-top:20px;font-size:16px;color:var(--muted);max-width:75ch}
+.aboutc{padding:0}.aboutc p{font-size:19px}
+footer.plainf{margin:20px 26px 26px 140px;padding:40px 0 20px;border-top:1px solid var(--line);font-size:15.5px}
+@media(max-width:1180px){.resc{grid-template-columns:1fr;gap:20px}.rooms{grid-template-columns:repeat(3,1fr);gap:0 24px}.p-head{grid-template-columns:1fr}}
+@media(max-width:900px){.hero.sec{padding:96px 0 24px}.rooms{grid-template-columns:1fr 1fr}.rc>a{grid-template-columns:1fr;min-height:70px}.rc .try{margin:0 0 12px}.probc>div{grid-template-columns:1fr;margin-top:28px}.steps{margin-top:8px}.hrow{gap:16px}footer.plainf{margin:16px 16px 92px;padding:28px 0}}
+@media(max-width:560px){.prow .price small{display:block;font-size:14.5px;text-align:right;margin-top:4px}.prow .price{display:block;text-align:right}.bill{display:grid}}
+@media(prefers-reduced-motion:reduce){body::before{transition:none}}
+.hrow{flex-direction:column;align-items:flex-start;gap:20px}.prow .price{flex:none}
+@media(max-width:900px){.rc .try{display:none}}

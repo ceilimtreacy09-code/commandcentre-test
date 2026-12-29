@@ -12,7 +12,7 @@ window.CC_CHECKOUT = {
   returnUrl: new URL('paywall.html', location.href).href,   // works at whatever address the site is on
   plans: {
     command:  { name: 'Command Centre',      weekly: { price: 1.49, planId: '', link: '' }, monthly: { price: 5.99,  planId: '', link: '' }, yearly: { price: 57.50,  planId: '', link: '' }, twoyear: { price: 99.90,  planId: '', link: '' } },
-    combined: { name: 'Combined membership', weekly: { price: 2.29, planId: '', link: '' }, monthly: { price: 8.99,  planId: '', link: '' }, yearly: { price: 86.30,  planId: '', link: '' }, twoyear: { price: 149.90, planId: '', link: '' } },
+    combined: { name: 'Both centres', weekly: { price: 2.29, planId: '', link: '' }, monthly: { price: 8.99,  planId: '', link: '' }, yearly: { price: 86.30,  planId: '', link: '' }, twoyear: { price: 149.90, planId: '', link: '' } },
     wellness: { name: 'The Wellness Centre', weekly: { price: 1.29, planId: '', link: '' }, monthly: { price: 4.99,  planId: '', link: '' }, yearly: { price: 47.90,  planId: '', link: '' }, twoyear: { price: 83.90,  planId: '', link: '' } }
   },
   /* Billing periods, in the order they're offered. months: length in months (weekly = 12/52). save: shown on the toggle. */

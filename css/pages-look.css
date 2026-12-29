@@ -16,26 +16,6 @@ html[data-page=wellness] :is(.spaces,.split,.priv,.cta){padding:36px 0}html[data
 html[data-page=wellness] :is(.split,.priv,.cta) .wrap{width:calc(100% - 64px);padding:40px;max-width:1176px}html[data-page=wellness] .split .wrap{padding:14px 40px 14px 14px}html[data-page=wellness] .split.rev .wrap{padding:14px 14px 14px 40px}html[data-page=wellness] .split figure{border-radius:calc(var(--r) - 12px)}
 html[data-page=wellness] :is(.spaces,.split,.priv,.cta) h2{font-size:clamp(32px,3.6vw,52px)}
 @media(max-width:860px){html[data-page=wellness] :is(.split,.priv,.cta) .wrap,html[data-page=wellness] .split.rev .wrap{width:calc(100% - 28px);padding:16px 16px 24px}}
-/* Membership */
-html[data-page=paywall]{--gold:var(--acc);--goldline:var(--edge);--cream:var(--on);--green:var(--acc);--card:transparent}
-html[data-page=paywall] .backdrop{display:none}
-html[data-page=paywall] .nav{padding-top:12px}html[data-page=paywall] .acts{gap:10px;align-items:center}
-html[data-page=paywall] :is(.ghostbtn,.cta){border-radius:99px;font-weight:600;font-size:14.5px;height:42px;padding:0 20px}html[data-page=paywall] .ghostbtn{background:var(--rail);border-color:var(--edge)}html[data-page=paywall] .nav .cta{color:var(--onink)}
-html[data-page=paywall] .plan{background:var(--gl);--card:transparent;border-radius:var(--r);border:1px solid var(--edge);padding:8px;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));box-shadow:var(--shade)}
-html[data-page=paywall] .plan figure{border-radius:calc(var(--r) - 8px)}html[data-page=paywall] .plan figure::after{display:none}
-html[data-page=paywall] .plan .body{margin-top:0;padding:22px 20px 14px}html[data-page=paywall] .plan h2{text-align:left;font-size:30px;font-weight:600;letter-spacing:-.03em}html[data-page=paywall] .plan .tag{text-align:left}
-html[data-page=paywall] :is(.pr b){font-family:var(--nf);font-weight:var(--nw);letter-spacing:var(--ns);font-size:54px}html[data-page=paywall] .pr s{font-family:var(--nf);color:var(--muted)}
-html[data-page=paywall] .plan.feature{--fg:#1c2a27;--bg:#fbf6ea;--muted:#4b544f;--faint:#5c655f;--line:rgba(28,42,39,.16);--gold:#a4552f;color:#1c2a27;background:#fbf6ea;border:1px solid #fbf6ea}
-html[data-page=paywall] .plan.feature .choose{background:#f58250;color:#23150d;border-color:transparent}html[data-look=night][data-page=paywall] .plan.feature .choose{background:#3b7bff;color:#fff}html[data-look=kinetic][data-page=paywall] .plan.feature .choose{background:#1a1b1d;color:#d9ff1f}
-html[data-page=paywall] .plan .chip{background:#1c2a27;color:#fffdf6}
-html[data-page=paywall] .choose{border-color:var(--line);background:var(--gl2);font-size:16px;height:52px}
-html[data-page=paywall] .bill{background:var(--rail);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}html[data-page=paywall] .bill button[aria-pressed=true]{background:var(--on);color:var(--onink)}html[data-page=paywall] .save{background:var(--acc);color:var(--accink)}html[data-page=paywall] .assure{background:var(--gl);color:var(--fg);border:1px solid var(--edge);border-radius:var(--r);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur))}
-html[data-page=paywall] .assure div{border-color:var(--line)}html[data-page=paywall] .assure svg{stroke:var(--acc)}html[data-page=paywall] .assure b{font-family:var(--ui);font-weight:600;font-size:17px}html[data-page=paywall] .assure span{color:var(--muted)}
-html[data-page=paywall] .faq{padding:56px 0}html[data-page=paywall] .faq .wrap{background:var(--gl);border:1px solid var(--edge);border-radius:var(--r);padding:36px 40px;width:calc(100% - 64px);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur))}
-html[data-page=paywall] footer{border:0;color:var(--fg)}html[data-page=paywall] footer a{color:var(--fg)}
-dialog.co{border-radius:var(--r);border-color:var(--edge)}dialog.co .co-sum{background:var(--gl2)}dialog.co .go{border-radius:99px;background:var(--acc);color:var(--accink)}
-.banner{top:auto;bottom:20px;background:var(--on);color:var(--onink)}
-@media(max-width:860px){html[data-page=paywall] .faq .wrap{padding:24px 20px;width:calc(100% - 32px)}html[data-page=paywall] .nav .wrap{gap:10px;padding:0 16px}}
 /* Sign in: the form is a glass card over the fjord */
 /* Full-height column: logo row at the top, card centred in the space left, footer at the bottom. Grows and scrolls on short screens. */
 html[data-page=signin],html[data-page=signin] body{height:auto;min-height:100vh;min-height:100dvh}
@@ -63,3 +43,12 @@ html[data-page=wellness] .pv .ph{flex-direction:column;gap:2px}html[data-page=we
 html[data-page=wellness] .csw{background:var(--gl2);margin-left:auto!important}html[data-page=wellness] .nav nav:not(.csw){margin-left:14px}
 @media(max-width:760px){html[data-page=wellness] .nav .wrap{padding:7px 8px 7px 14px;gap:8px}html[data-page=wellness] .mark{font-size:0}html[data-page=wellness] .nav nav:not(.csw){margin-left:0;gap:8px}}
 @media(max-width:420px){html[data-page=wellness] .nav .lookw{display:none}}
+
+/* Wellness, Dec 2026: the six spaces are pictures with a name and one line, not numbered boxes */
+html[data-page=wellness] .sp{gap:44px 24px}html[data-page=wellness] .sp a,html[data-page=wellness] .sp a:hover{padding:0;min-height:0;gap:6px;background:none;border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-page=wellness] .sp img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;margin-bottom:10px;transition:opacity .4s}html[data-page=wellness] .sp a:hover img{opacity:.88}
+html[data-page=wellness] .sp h3{font-size:26px;font-weight:600}html[data-page=wellness] .sp p{font-size:16.5px;color:var(--fg)}
+.cta .ctas{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px 28px}
+@media(max-width:860px){html[data-page=wellness] .sp{gap:32px}}
+html[data-page=wellness][data-pic=bright] #pic::after{background:rgba(255,250,244,.62)}
+html[data-page=wellness]{scroll-padding-top:72px}
