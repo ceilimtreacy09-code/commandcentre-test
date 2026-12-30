@@ -222,5 +222,5 @@ footer.plainf{margin:20px 26px 26px 140px;padding:40px 0 20px;border-top:1px sol
 @media(max-width:900px){.hero.sec{padding:96px 0 24px}.rooms{grid-template-columns:1fr 1fr}.rc>a{grid-template-columns:1fr;min-height:70px}.rc .try{margin:0 0 12px}.probc>div{grid-template-columns:1fr;margin-top:28px}.steps{margin-top:8px}.hrow{gap:16px}footer.plainf{margin:16px 16px 92px;padding:28px 0}}
 @media(max-width:560px){.prow .price small{display:block;font-size:14.5px;text-align:right;margin-top:4px}.prow .price{display:block;text-align:right}.bill{display:grid}}
 @media(prefers-reduced-motion:reduce){body::before{transition:none}}
-.hrow{flex-direction:column;align-items:flex-start;gap:20px}.prow .price{flex:none}
+.herob{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:auto;padding-top:28px}.herob+.quick{margin-top:0;padding-top:26px}.prow .price{flex:none}
 @media(max-width:900px){.rc .try{display:none}}
