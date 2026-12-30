@@ -1147,6 +1147,40 @@ async function appleHealthRead(file, first, progress) {
   return records;
 }
 
+// iPhones share the export as a zip. Find export.xml inside it and hand it over as a stream, unpacked piece by piece on this device.
+async function appleHealthUnzip(file) {
+  const bad = () => new Error("That zip could not be opened. Export it again and retry.");
+  const view = async (a, b) => new DataView(await file.slice(a, b).arrayBuffer());
+  const from = Math.max(0, file.size - 65557), end = await view(from, file.size);
+  let e = end.byteLength - 22; while (e >= 0 && end.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw bad();
+  let n = end.getUint16(e + 10, true), size = end.getUint32(e + 12, true), at = end.getUint32(e + 16, true);
+  const big = (v, o) => Number(v.getBigUint64(o, true));
+  if ((n === 0xffff || size === 0xffffffff || at === 0xffffffff) && e >= 20 && end.getUint32(e - 20, true) === 0x07064b50) {   // very large exports
+    const z = await view(big(end, e - 12), big(end, e - 12) + 56);
+    if (z.byteLength < 56 || z.getUint32(0, true) !== 0x06064b50) throw bad();
+    n = big(z, 32); size = big(z, 40); at = big(z, 48);
+  }
+  if (size > 5e7 || at + size > file.size) throw bad();
+  const dir = await view(at, at + size), names = new TextDecoder(), found = [];
+  for (let p = 0; n-- > 0 && p + 46 <= dir.byteLength && dir.getUint32(p, true) === 0x02014b50;) {
+    const nl = dir.getUint16(p + 28, true), xl = dir.getUint16(p + 30, true), cl = dir.getUint16(p + 32, true);
+    const f = { name: names.decode(new Uint8Array(dir.buffer, p + 46, nl)), flags: dir.getUint16(p + 8, true), how: dir.getUint16(p + 10, true), packed: dir.getUint32(p + 20, true), size: dir.getUint32(p + 24, true), at: dir.getUint32(p + 42, true) };
+    for (let x = p + 46 + nl, stop = x + xl; x + 4 <= stop; x += 4 + dir.getUint16(x + 2, true)) if (dir.getUint16(x, true) === 1) {
+      let o = x + 4; for (const k of ["size", "packed", "at"]) if (f[k] === 0xffffffff) { f[k] = big(dir, o); o += 8; }
+    }
+    found.push(f); p += 46 + nl + xl + cl;
+  }
+  const xml = found.filter(f => /\.xml$/i.test(f.name) && !/_cda\.xml$|__MACOSX/i.test(f.name)), f = xml.find(f => /(^|\/)export\.xml$/i.test(f.name)) || xml.sort((a, b) => b.size - a.size)[0];
+  if (!f) throw new Error("There is no export.xml in that zip. Use the one from Health, Export All Health Data.");
+  if (f.flags & 1 || (f.how !== 0 && f.how !== 8)) throw bad();
+  if (f.how === 8 && typeof DecompressionStream === "undefined") throw new Error("This browser cannot open zips. Update it, or unzip the file and choose export.xml.");
+  const h = await view(f.at, f.at + 30);
+  if (h.byteLength < 30 || h.getUint32(0, true) !== 0x04034b50) throw bad();
+  const start = f.at + 30 + h.getUint16(26, true) + h.getUint16(28, true), body = file.slice(start, start + f.packed);
+  return { size: f.size, stream: () => f.how === 0 ? body.stream() : body.stream().pipeThrough(new DecompressionStream("deflate-raw")) };
+}
+
 let ahBusy = false;
 async function importAppleHealth(file) {
   if (window.claude?.use || cloudWrite) {
@@ -1156,11 +1190,12 @@ async function importAppleHealth(file) {
   if (ahBusy) return toast("Still reading the last file.");
   ahBusy = true;
   try {
-    if (!file || !/\.xml$/i.test(file.name)) throw new Error("Unzip the export first, then choose export.xml.");
+    if (!file || !/\.(xml|zip)$/i.test(file.name)) throw new Error("Choose the export.zip from Apple Health, or the export.xml inside it.");
     const today = iso(new Date()), first = iso(add(new Date(), -89));
     let said = 0;
     toast("Reading your export…");
-    const records = await appleHealthRead(file, first, p => {
+    const source = /\.zip$/i.test(file.name) ? await appleHealthUnzip(file) : file;
+    const records = await appleHealthRead(source, first, p => {
       if (Date.now() - said > 700) { said = Date.now(); toast("Reading your export… " + Math.min(99, Math.floor(p * 100)) + "%"); }
     });
     const summary = appleHealthSummarise(records, first, today);
@@ -1179,7 +1214,7 @@ async function importAppleHealth(file) {
     render(false);
     toast("Imported " + ahSay(merged) + ".");
   } catch (e) {
-    toast(e instanceof DOMException ? "This browser could not read or save that. Nothing was changed." : e.message);
+    toast(e instanceof DOMException || e instanceof TypeError ? "This browser could not read or save that. Nothing was changed." : e.message);
   } finally { ahBusy = false; }
 }
 
@@ -1188,7 +1223,7 @@ document.addEventListener("click", e => {
   if (window.claude?.use || cloudWrite) return toast("Open the browser-only version first.");
   const input = document.createElement("input");
   input.type = "file";
-  input.accept = ".xml,application/xml,text/xml";
+  input.accept = ".zip,.xml,application/zip,application/xml,text/xml";
   input.addEventListener("change", () => {
     if (input.files?.[0]) importAppleHealth(input.files[0]);
   }, { once: true });
