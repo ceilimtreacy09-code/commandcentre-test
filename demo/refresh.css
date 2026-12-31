@@ -71,3 +71,30 @@ html[data-glass=glass] body.wellmode .panel:not(:has(.home2)){background:rgba(25
 .lcols select.field{font-family:inherit!important;color:var(--wink);background:#fbfaf5}.lseg button{border:0!important;background:none;font-family:inherit}.lseg button[aria-pressed=true]{background:#4a6444!important;color:#fff!important}
 @media(max-width:760px){.w-laundry img{display:none!important}}
 @media(max-width:420px){.lgo .btn:first-child{width:100%!important}}
+/* light and dark switch */
+.wdk{position:relative;flex:none;display:grid;grid-template-columns:1fr 1fr;align-items:center;justify-items:center;width:76px;height:44px;padding:0 5px;border-radius:999px;border:1px solid var(--wline);background:rgba(251,250,247,.94);color:#29332b;cursor:pointer}
+.wdk::before{content:"";position:absolute;left:5px;top:5px;width:32px;height:32px;border-radius:50%;background:#4a6444;transition:translate .35s cubic-bezier(.3,.7,.2,1)}.wdk i{position:relative;font-size:19px;line-height:1}.wdk[aria-checked=false] i:first-child,.wdk[aria-checked=true] i:last-child{color:#fff}
+.wdk[aria-checked=true]::before{translate:32px 0}.wdk:focus-visible{outline:2px solid #536a54;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.wdk::before{transition:none}}
+/* dark: the same room in the evening */
+html[data-look=glass]{--wink:#f3f0e6;--wsub:#c9cfc2;--wline:rgba(214,224,206,.2);--wbase:#232b25;--fg:#f3f0e6;--muted:#ced3c7;--faint:#b4bcad;--soft:#c3cabb;--bg:#171c18;--base:#171c18;--line:rgba(214,224,206,.18);--gl:rgba(29,36,31,.9);--gl2:rgba(214,224,206,.09);--surface:rgba(214,224,206,.09);--track:rgba(214,224,206,.2);--edge:rgba(214,224,206,.16);--rail:rgba(27,34,29,.94);--on:#a9c8a0;--onink:#172018;--acc:#a9c8a0;--accink:#172018;--acc-ink:#a9c8a0;--nacc:#a9c8a0;color-scheme:dark}
+html[data-theme=dark]{background:#171c18}
+html[data-pic=dark] #pic{filter:brightness(.42) saturate(.7) sepia(.12)}html[data-pic=dark] #pic::before{display:none}html[data-pic=dark] #tod{display:none}
+html[data-theme=dark] :is(.whero,.wtop,.wrooms,.h2strip,.wbphoto,main) img:not([src*=brand]){filter:brightness(.82)}
+html[data-theme=dark] .wellness-quick-card{box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 4px 16px rgba(0,0,0,.2)!important}
+html[data-theme=dark] .wellness-quick-card::before{opacity:1;background:linear-gradient(90deg,rgba(33,41,35,.97) 30%,rgba(33,41,35,.8) 100%),url("../images/wellness/glass-sage.webp") center/cover!important}
+html[data-theme=dark] .wellness-quick-card:nth-child(even)::before{background:linear-gradient(90deg,rgba(35,42,36,.97) 30%,rgba(38,44,38,.84) 100%),url("../images/wellness/glass-ivory.webp") center/cover!important}
+html[data-theme=dark] .wellness-quick-card:hover{border-color:#a9c8a0!important}
+html[data-theme=dark][data-glass=glass] .wellness-quick-card{background:rgba(29,36,31,.7)!important}html[data-theme=dark][data-glass=glass] .wellness-quick-card::before{opacity:.82}
+html[data-theme=dark] :is(.home2.wel .h2card .h2ic,.qt .wellness-quick-card i){color:#a9c8a0!important}
+html[data-theme=dark] .home2.wel .mood button{background:rgba(35,43,37,.94)!important}html[data-theme=dark] .mood button[aria-pressed=true]{background:#a9c8a0!important;color:#172018!important}
+html[data-theme=dark][data-glass=calm] body.wellmode .panel:not(:has(.home2)){background:rgba(27,33,28,.97)!important}html[data-theme=dark][data-glass=glass] body.wellmode .panel:not(:has(.home2)){background:rgba(27,33,28,.86)!important}
+html[data-theme=dark] .plate.wb{background:#d9d5c6!important}
+html[data-theme=dark] :is(.wset,.wdk){background:rgba(35,43,37,.94);color:#f3f0e6}html[data-theme=dark] .wdk::before{background:#a9c8a0}html[data-theme=dark] .wdk i:last-child{color:#172018}
+html[data-theme=dark] .lname .lu{color:#eeb98f}html[data-theme=dark] .lcols select.field{background:#2a322c}html[data-theme=dark] .lseg{background:rgba(214,224,206,.1)}html[data-theme=dark] .lseg button[aria-pressed=true]{background:#a9c8a0!important;color:#172018!important}html[data-theme=dark] .lgo .btn:not(.line){background:#f3f0e6!important}
+html[data-theme=dark] :focus-visible{outline-color:#cfe3c8!important}
+html[data-theme=dark] .fbk{background:#262e28;color:#f3f0e6;border-color:rgba(214,224,206,.2)}
+html[data-page=wellness][data-pic=dark] #pic::after{background:rgba(15,20,16,.35)}
+@media(prefers-reduced-transparency:reduce){html[data-theme=dark] .wellness-quick-card{background:#232b25!important}}
+@media(max-width:420px){.top .foot,.nav .wrap{gap:6px!important}.wdk{width:70px}.wdk[aria-checked=true]::before{translate:26px 0}}
+.plate.wb svg text{fill:#3b443b!important;opacity:1!important}
