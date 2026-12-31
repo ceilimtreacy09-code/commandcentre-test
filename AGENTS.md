@@ -24,6 +24,8 @@ The shared files (`wellness.html`, `app.html`, `js/`, `css/`) also belong to the
 | `demo/theme.js` | light/dark (`CCDark`) and Appearance choices (`CCAp`), kept in localStorage |
 | `demo/appearance.js` | the Appearance page: Wallpaper, Glass, Comfort |
 | `demo/laundry.js` | Laundry Day |
+| `demo/meals.js` | the 26 easy meals in four groups, with filters and recipes |
+| `demo/wholebody.js` | the Everywhere / whole body button for flare-ups (`areas: ['whole']`) |
 | `demo/sample.js` | the made-up entries, in memory only |
 | `demo/feedback.js`, `functions/api/feedback.js` | the feedback box and its endpoint (D1 database, binding `DB`) |
 | `images/wellness/` | his room photos |
@@ -33,7 +35,7 @@ The shared files (`wellness.html`, `app.html`, `js/`, `css/`) also belong to the
 node demo/build.mjs
 npx serve dist
 ```
-Browser tests are in `demo/tests/` (Python and Playwright). Start `node --no-warnings wd.mjs` in that folder, then run `python3 at.py` (Appearance), `ld.py` (Laundry Day), `dk.py` (dark mode), `rf.py` (every section and button) or `wd.py` (feedback and privacy). `wd.mjs` holds the path to the project at the top.
+Browser tests are in `demo/tests/` (Python and Playwright). Start `node --no-warnings wd.mjs` in that folder, then run `python3 at.py` (Appearance), `bm.py` (body map), `mk.py` (Kitchen, and text contrast measured from the picture), `ld.py` (Laundry Day), `dk.py` (dark mode), `rf.py` (every section and button) or `wd.py` (feedback and privacy). `wd.mjs` holds the path to the project at the top.
 Always check at 1440, 1024 and 390 wide, light and dark, Simple and Full view, larger text, keyboard only.
 
 ## Rules that must not break

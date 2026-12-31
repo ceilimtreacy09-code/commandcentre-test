@@ -96,7 +96,7 @@ html[data-page=wellness][data-pic=dark] #pic::after{background:rgba(15,20,16,.35
 /* appearance: one set of colours for every surface, driven by demo/theme.js */
 html[data-ap]{--wpan:#faf8f2;--wpant:color-mix(in srgb,var(--wpan) 100%,var(--wtc))}html[data-ap][data-theme=dark]{--wpan:#1d241f}
 html[data-ap]:not([data-wtinted=none]){--wpant:color-mix(in srgb,var(--wpan) 84%,var(--wtc))}
-html[data-ap][data-look][data-theme]{--gl:color-mix(in srgb,var(--wpant) var(--wopp),transparent);--rail:color-mix(in srgb,var(--wpant) max(var(--wopp),84%),transparent);--wbase:var(--wpant)}
+html[data-ap][data-look][data-theme]{--gl:color-mix(in srgb,var(--wpant) var(--wopp),transparent);--rail:color-mix(in srgb,var(--wpant) var(--wrail),transparent);--wbase:var(--wpant)}
 html[data-ap] body.wellmode .panel:not(:has(.home2)){background:var(--gl)!important}
 html[data-ap] .wellness-quick-card{background:var(--gl)!important;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur))}
 html[data-ap][data-theme=light] .wellness-quick-card::before{opacity:.5}html[data-ap][data-theme=dark] .wellness-quick-card::before{opacity:.5}
@@ -139,3 +139,41 @@ html.bigtext[data-page=wellness] body>section{zoom:1.12}
 html[data-ap][data-theme=light]{--muted:#3f493f;--faint:#475147;--soft:#475147}html[data-ap] #panel small{opacity:1}
 @media(max-width:420px){.bigtext .aptabs i{display:none}.bigtext .aptabs button{font-size:13px;padding:0 2px}.bigtext :is(.apseg,.aptabs){grid-auto-columns:minmax(0,1fr)}.bigtext .apseg button{font-size:13px;padding:0 2px}}
 html[data-ap] body.wellmode :is(.ticks,.ticks span,.sl-top output small,.row .t,.done .t,.t.done){color:var(--wsub)!important;opacity:1!important}
+/* everywhere / whole body */
+.wball{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 14px}.wball.onmap{justify-content:center;margin:12px 0 8px;width:100%}
+.wbbtn{display:flex;align-items:center;gap:14px;min-height:60px;padding:8px 22px 8px 16px;border-radius:16px;border:2px solid var(--on);background:var(--wpan);color:var(--wink);text-align:left;font-family:inherit;cursor:pointer}.wbbtn i{font-size:32px;color:var(--on)}.wbbtn span{display:grid;gap:1px}.wbbtn b{font-size:18px;font-weight:600;line-height:1.25}.wbbtn small{font-size:15px;color:var(--wsub);opacity:1}
+.wbbtn[aria-pressed=true]{background:var(--on);color:var(--onink)}.wbbtn[aria-pressed=true] :is(i,small){color:inherit!important}
+.wball:not(.onmap) .wbbtn{width:100%}.wball.onhome{margin-top:18px}
+.wbback{min-height:44px;padding:0 10px;border:0;background:none;color:inherit;font:600 16px/1.2 inherit;font-family:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.onmap .wbbtn{border-color:#3f4d38;background:#fbfaf5;color:#29332b}.onmap .wbbtn i{color:#3f4d38}.onmap .wbbtn small{color:#3f493f}.onmap .wbbtn[aria-pressed=true]{background:#3f4d38;color:#fff}.onmap .wbback{color:#29332b}
+:is(.wbbtn,.wbback):focus-visible{outline:3px solid var(--on)!important;outline-offset:3px}.onmap :focus-visible{outline-color:#29332b!important}
+.maphint{font-size:18px}.maphint span,.mapsel{font-size:15px}
+.plate.wb svg.body .bp.on{fill:#4f6b47;stroke:#33462e}.plate.wb svg.body .bp{fill:rgba(74,100,68,.07);stroke:#33402f}.plate.wb svg.body .bp:hover{fill:rgba(74,100,68,.24)}.plate.wb svg.body .bp.on:hover{fill:#3f5838}
+.wtop:has(+.ffrm){display:none!important}
+@media(max-width:900px){.plate.wb:has(.bodywrap){height:auto!important;aspect-ratio:auto!important;max-height:none!important;min-height:0}.plate.wb :is(.spots,#spots):has(.bodywrap){position:static!important;inset:auto!important;height:auto!important;padding:18px 14px}.bodywrap{height:auto!important;padding:0!important}.bodywrap svg.body{flex:none;width:100%;height:auto;max-height:440px}}
+@media(max-width:380px){.wbbtn{padding:8px 12px;gap:10px;width:100%}}
+@media(max-width:900px){.plate.wb .scene:has(.bodywrap){position:static;width:100%}}
+@media(max-width:480px){.ffrm fieldset{min-width:0}.ffrm input,.ffrm .two>*{min-width:0;max-width:100%}}
+@media(max-width:380px){.bigtext .ffrm .two{grid-template-columns:1fr}}
+
+/* badges: the Wellness chip rule was painting their words the same colour as the pill */
+body.wellmode .chip.on:not([aria-pressed]),body.wellmode .chip.on{background:var(--on)!important;color:var(--onink)!important;border-color:transparent}
+/* kitchen: meals in four groups. Colours are set on every piece, so nothing depends on being selected or hovered. */
+#panel :is(.mlist,.mrec,.mcats,.mfil,.mnone,.mintro,.mnote),#panel :is(.mlist,.mrec,.mcats,.mfil,.mnone) *{opacity:1;-webkit-text-fill-color:currentColor}
+.mintro{margin:18px 0 14px!important;font-size:16px!important;color:var(--wsub)!important}
+.mcats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border-radius:16px;background:color-mix(in srgb,var(--wink) 9%,transparent)}
+.mcats button{min-height:60px;display:grid;justify-items:center;align-content:center;gap:3px;padding:4px;border:0;border-radius:12px;background:none;color:var(--wink);font:600 15px/1.2 inherit;font-family:inherit;cursor:pointer}.mcats i{font-size:22px}.mcats [aria-pressed=true]{background:var(--on);color:var(--onink)}
+.mfil{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 4px}.mfil>div{display:flex;flex-wrap:wrap;gap:6px}.mfil button{min-height:44px;padding:0 13px;border-radius:99px;border:1px solid var(--wline);background:none;color:var(--wink);font:600 14px/1 inherit;font-family:inherit;cursor:pointer}.mfil [aria-pressed=true]{border-color:var(--on);background:color-mix(in srgb,var(--on) 20%,transparent);box-shadow:inset 0 0 0 1px var(--on)}
+.mlist{list-style:none;margin:8px 0 0;padding:0}.mlist li{border-top:1px solid var(--wline)}.mlist li:last-child{border-bottom:1px solid var(--wline)}
+.mlist button{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 6px;border:0;border-radius:10px;background:none;color:var(--wink);text-align:left;font-family:inherit;cursor:pointer}.mlist .mn{flex:1;min-width:0;display:grid;gap:2px}.mlist b{font-size:17px;font-weight:600;line-height:1.3;color:var(--wink)}.mlist small{font-size:15px;color:var(--wsub)}
+.mlist .mt{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}.mlist em{font-style:normal;font-size:13px;font-weight:600;line-height:1;padding:6px 10px;border-radius:99px;background:color-mix(in srgb,var(--on) 16%,transparent);color:var(--wink)}.mlist i{font-size:18px;color:var(--wsub)}
+@media(hover:hover){.mlist button:hover{background:color-mix(in srgb,var(--on) 12%,transparent)}.mcats button:not([aria-pressed=true]):hover,.mfil button:hover{background:color-mix(in srgb,var(--on) 12%,transparent)}}
+#panel :is(.mlist,.mcats,.mfil,.mrec,.mnone) :focus-visible{outline:3px solid var(--on)!important;outline-offset:2px}#mName:focus{outline:0!important}
+.mnote{margin:14px 0 0!important;font-size:15px!important;color:var(--wsub)!important}.mnone{padding:22px 0;font-size:16px;color:var(--wink)}.mnone button{min-height:44px;font-size:16px;color:var(--wink)}
+.mback{width:auto!important;min-height:44px;padding:0 18px!important}
+.mrec{color:var(--wink);font-size:17px;line-height:1.55}.mrec h2{font-size:28px!important;font-weight:600;line-height:1.15;margin:18px 0 6px;color:var(--wink)}.mrec h3{font-size:18px;font-weight:600;margin:26px 0 8px;color:var(--wink)}.mmeta{margin:0;font-size:16px;font-weight:600;color:var(--wsub)}.mwhy{margin:8px 0 0;color:var(--wsub)}
+.ming{list-style:none;margin:0;padding:0}.ming li{padding:9px 0;border-top:1px solid var(--wline)}.mstep{margin:0;padding:0 0 0 26px}.mstep li{padding:6px 0 6px 6px}.mstep li::marker{font-weight:700;color:var(--wsub)}
+.minfo{margin:26px 0 0;display:grid;gap:0}.minfo div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--wline)}.minfo dt{font-weight:600}.minfo dd{margin:0;color:var(--wsub)}.mdo{margin-top:20px}.mdo .btn{min-height:48px}
+@media(max-width:480px){.mcats button{font-size:14px;min-height:58px}.mlist .mt{flex-direction:column;align-items:flex-end}.minfo div{grid-template-columns:1fr;gap:2px}.mfil button{padding:0 11px}}
+@media(max-width:380px){.bigtext .mcats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wtop:has(~.mrec),.wtop:has(~.block .mback){display:none!important}

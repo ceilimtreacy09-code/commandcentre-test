@@ -20,7 +20,7 @@ window.CCAp = (() => {
   try { const s = localStorage.getItem(K); if (s) p = clean(JSON.parse(s) || {}); else if (localStorage.getItem('cc.site.wlook') === 'glass') p = { ...DEF, surf: 'frosted', op: 84, blur: 'full' }; } catch {}
   const can = CSS.supports('backdrop-filter', 'blur(1px)') || CSS.supports('-webkit-backdrop-filter', 'blur(1px)'), less = matchMedia('(prefers-reduced-transparency:reduce)');
   const paint = () => { const s = H.style, solid = less.matches, op = solid ? 100 : can && p.blur !== 'off' ? p.op : Math.max(p.op, p.surf === 'solid' ? 100 : 86);   // without blur behind it, glass is kept thicker so words stay readable
-    H.dataset.ap = p.surf; H.dataset.wtinted = p.tint; s.setProperty('--wopp', op + '%'); s.setProperty('--blur', (solid ? 0 : BLUR[p.blur][1]) + 'px'); s.setProperty('--wdim', p.dim / 100); s.setProperty('--wtc', TINT[p.tint][1] || 'transparent');
+    H.dataset.ap = p.surf; H.dataset.wtinted = p.tint; s.setProperty('--wopp', op + '%'); s.setProperty('--wrail', Math.max(op, 84) + '%'); s.setProperty('--blur', (solid ? 0 : BLUR[p.blur][1]) + 'px'); s.setProperty('--wdim', p.dim / 100); s.setProperty('--wtc', TINT[p.tint][1] || 'transparent');
     H.classList.toggle('bigtext', !!p.big); H.classList.toggle('calm', !!p.calm); H.dataset.soft = p.soft; };
   if (/\/app(\.html)?$/.test(location.pathname) && p.bg !== 'default') H.dataset.wbg = p.bg;   // a plain colour: no picture is fetched first
   const save = () => { try { localStorage.setItem(K, JSON.stringify(p)); } catch {} };

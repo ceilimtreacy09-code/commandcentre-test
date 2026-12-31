@@ -12,6 +12,8 @@ with sync_playwright() as p:
     def tour(g,tag):
         for i in ['home','today','energy','movement','garden','meds','nourish','journal','notes','cycle','insights','plan','water','pamper','laundry','privacy']:
             g.evaluate("i=>{let e=document.createElement('button');e.dataset.wtab=i;document.body.append(e);e.click();e.remove()}",i); g.wait_for_timeout(900); x=g.evaluate(CON)
+            if i=='nourish':
+                for q in('meals','week'): g.evaluate("q=>{[...document.querySelectorAll('#panel [data-tab]')].find(b=>b.dataset.tab.includes(q))?.click()}",q); g.wait_for_timeout(500); x+=g.evaluate(CON)
             for t in x: bad.setdefault(t,tag+i)
             if tag=='s' and i in('laundry','meds','today'): g.screenshot(path=f'k_{i}.png')
             if tag=='f' and i=='today': g.screenshot(path='k_f.png')
