@@ -1,0 +1,73 @@
+/* Light glass refresh, to his brief of 31 Dec 2026. Wellness demo only. Loaded last. */
+html[data-look=calm]{--wink:#29332b;--wsub:#4d584d;--wline:rgba(86,105,86,.23);--wbase:#f7f6f1;--fg:#29332b;--muted:#4d584d;--faint:#566155;--bg:#f4f1e8}
+/* one card for every quick action */
+.wellness-quick-card{position:relative;isolation:isolate;overflow:hidden;min-height:88px;padding:16px;color:var(--wink)!important;background:var(--wbase)!important;border:1px solid var(--wline)!important;border-radius:16px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 4px 16px rgba(40,52,43,.07)!important;transition:border-color .2s,box-shadow .2s}
+.wellness-quick-card::before{content:""!important;position:absolute!important;inset:0!important;z-index:-1;opacity:.8;pointer-events:none;background:linear-gradient(90deg,rgba(251,250,247,.95) 30%,rgba(251,250,247,.22) 100%),url("../images/wellness/glass-sage.webp") center/cover!important}
+.wellness-quick-card:nth-child(even)::before{background:linear-gradient(90deg,rgba(251,250,247,.93) 30%,rgba(251,250,247,.12) 100%),url("../images/wellness/glass-ivory.webp") center/cover!important}
+.wellness-quick-card::after{display:none!important}
+.wellness-quick-card:hover{border-color:rgba(74,100,68,.6)!important;box-shadow:inset 0 1px 0 #fff,0 6px 20px rgba(40,52,43,.12)!important}
+.wellness-quick-card:focus-visible{outline:2px solid #536a54!important;outline-offset:3px}
+html[data-glass=glass] .wellness-quick-card{background:rgba(247,246,241,.8)!important}
+@supports (backdrop-filter:blur(1px)){html[data-glass=glass] .wellness-quick-card{backdrop-filter:blur(10px)}}
+/* simple home */
+body.wellmode .home2.wel{grid-template-columns:minmax(0,1fr);grid-template-areas:"main" "strip" "foot"}
+.home2.wel .h2main{padding-bottom:20px!important}
+.whero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,38%);gap:32px;align-items:stretch}.whero>div{align-self:center}
+@media(min-width:1181px){.whero{margin-top:14px}}
+.whero img{width:100%;height:100%;min-height:210px;max-height:250px;object-fit:cover;object-position:50% 62%;border-radius:16px;display:block}
+.home2.wel .h2sec{margin:22px 0 10px!important;font-size:15px!important;font-weight:600;color:var(--wink)}
+.home2.wel .h2grid{gap:12px!important;margin-top:0!important}
+.home2.wel .h2card{display:flex!important;flex-direction:row!important;align-items:center!important;gap:16px!important;text-align:left}
+.home2.wel .h2card .h2ic{flex:none;width:auto!important;height:auto!important;margin:0!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;font-size:32px!important;color:#4a6444!important}
+.home2.wel .h2tx{gap:2px!important;margin:0!important}.home2.wel .h2card{min-height:88px!important;padding:16px 18px!important}.home2.wel .h2tx b{font-size:18px!important;font-weight:600!important;color:var(--wink)}.home2.wel .h2tx small{font-size:15px!important;color:var(--wsub)!important}
+.home2.wel .mood{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;backdrop-filter:none!important}.home2.wel .mood button{background:rgba(251,250,247,.9)!important;border-color:var(--wline)!important}.home2.wel .mood button[aria-pressed=true]{background:#4a6444!important;color:#fff!important}
+.home2.wel .h2strip{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px!important;border:0!important;padding-top:8px!important}
+.home2.wel .h2strip button{display:block!important;position:relative;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:12px!important;text-align:left;font-weight:600;font-size:15px!important;white-space:normal;color:var(--wink)!important;overflow:visible!important}
+.home2.wel .h2strip img{width:100%;aspect-ratio:3/2;height:auto;object-fit:cover;border-radius:12px;display:block;margin-bottom:8px}
+.home2.wel .h2foot{padding-bottom:96px!important;color:var(--wsub);text-align:left}
+/* the photo at the top of each room */
+.wtop{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:24px;align-items:center;margin-bottom:8px}.wtop.plain{display:block}
+.wtop img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block}
+body.retreat .wtop{display:block}body.retreat .wtop img{display:none}
+.wtop img[src*=recovery]{object-position:60% 60%}.wtop img[src*=movement]{object-position:50% 85%}.wtop img[src*=garden]{object-position:60% 45%}.wtop img[src*=notepad]{object-position:50% 40%}.wtop img[src*=pamper],.wtop img[src*=kitchen]{object-position:50% 70%}
+/* full view */
+body.retreat .hbar{display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important;gap:16px!important;align-items:stretch}
+body.retreat .qt{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+body.retreat .qt button:last-child:nth-child(odd){grid-column:1/-1}
+.wrooms img{aspect-ratio:3/2!important;height:auto!important;width:100%;object-fit:cover!important}
+.wrooms.wrec{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important}.wrooms.wrec small{display:none}
+.qt button{min-width:0!important;width:100%!important}.qt .wellness-quick-card{display:flex!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center;gap:14px;min-height:64px!important;padding:10px 18px!important;text-align:left;font-weight:600!important;font-size:16px!important}.qt .wellness-quick-card i{color:#4a6444;font-size:28px!important}.qt .wellness-quick-card.on{background:#4a6444!important;color:#fff!important}.qt .wellness-quick-card.on::before{display:none}.qt .wellness-quick-card.on i{color:#fff}
+.plate.wb{background:#f1eee4!important}.plate.wb .tag{color:#fff}
+/* panels: solid enough to read on in both looks */
+html[data-glass=calm] body.wellmode .panel:not(:has(.home2)){background:rgba(250,248,242,.96)!important}
+html[data-glass=glass] body.wellmode .panel:not(:has(.home2)){background:rgba(250,248,242,.84)!important}
+/* settings, always in reach */
+.wset{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--wline);background:rgba(251,250,247,.94);color:var(--wink);font:600 14px/1 inherit;font-family:inherit;cursor:pointer}.wset i{font-size:20px}.wset:hover{border-color:#4a6444}.wset:focus-visible{outline:2px solid #536a54;outline-offset:3px}
+@media(max-width:1180px){body.retreat .hbar{grid-template-columns:1fr!important}.home2.wel .h2grid.g3{grid-template-columns:repeat(2,minmax(0,1fr))!important}.home2.wel .h2strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.whero{grid-template-columns:1fr;gap:16px}.whero img{order:-1;min-height:0;height:150px}.home2.wel .h2grid.g3{grid-template-columns:1fr!important}.home2.wel .h2card{min-height:76px}.home2.wel .h2strip{grid-template-columns:repeat(2,minmax(0,1fr))}.wset{width:44px;padding:0;justify-content:center}.wset span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.wtop{grid-template-columns:1fr}.wtop img{order:-1;aspect-ratio:2/1}}
+@media(prefers-reduced-transparency:reduce){.wellness-quick-card{backdrop-filter:none!important;background:#f7f6f1!important}}
+/* no bounce or sweep on the quick cards */
+.soft .wellness-quick-card:hover{translate:0 -2px}
+@media(prefers-reduced-motion:reduce){.wellness-quick-card,.wellness-quick-card:hover{transition:none!important;translate:none!important;animation:none!important}}
+/* laundry day */
+.wone{margin-top:12px}.home2.wel .h2card.wone{width:100%}
+.lex{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-top:16px;padding:10px 14px;border:1px dashed rgba(86,105,86,.45);border-radius:12px;font-size:15px}
+.lnext{margin-top:16px;padding:22px;border-radius:16px;background:#4a6444;color:#fff;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}.lnext>div:first-child{flex:1 1 220px}
+.lnext h2{font-size:26px!important;line-height:1.2;margin:2px 0 4px;color:#fff;outline:0}.lnext p{margin:0;color:rgba(255,255,255,.92)!important;font-size:15px}
+.lgo{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.lgo .btn{background:#fbfaf5!important;color:#29332b!important;border-color:#fbfaf5!important}.lgo .btn.line{background:none!important;color:#fff!important;border-color:rgba(255,255,255,.6)!important}.lgo .linkbtn{color:#fff!important}.lnext :focus-visible{outline:2px solid #fff!important;outline-offset:3px}
+.laundry .btn,.lact button,.lgo button,.ldone button,.lex button,.lfoot button,.ladd .btn{min-height:44px}.lact .linkbtn,.lgo .linkbtn{padding:0 8px;font-size:15px}
+.ldone{display:flex;justify-content:space-between;align-items:center;min-height:44px;margin:4px 0 0;font-size:15px;color:var(--wsub)}
+.llist{list-style:none;margin:6px 0 20px;padding:0}.lrow{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--wline)}
+.lname b{display:block;font-size:16px;font-weight:600}.lname small{font-size:14px;color:var(--wsub)}.lname .lu{color:#7a4520;font-weight:600}.lact{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.lact .btn{width:auto;padding:0 14px;font-size:15px}
+.lcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:28px;border-top:1px solid var(--wline);padding-top:20px;margin-top:4px}.lcols h2{margin:0 0 10px}.lcols label{display:block;font-size:15px;margin:0 0 12px}.lcols .field{width:100%;min-height:44px;margin-top:4px;font-size:16px}.ladd .btn{width:100%}
+.lseg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:12px;background:rgba(86,105,86,.12);margin-bottom:14px}.lseg button{min-height:44px;border-radius:9px;font-weight:600;font-size:15px;color:var(--wink)}.lseg [aria-pressed=true]{background:#4a6444;color:#fff}
+.lrest{border-top:1px solid var(--wline)}.lrest summary{min-height:52px;display:flex;align-items:center;cursor:pointer;font-weight:600;font-size:16px}.lrest summary::after{content:"+";margin-left:auto;font-size:22px;font-weight:400}.lrest[open] summary::after{content:"–"}.lrest .lcols{border:0;padding-top:4px}
+.lfoot{margin-top:20px!important}:is(.lcols,.lrow,.lex,.ldone,.lrest,.lfoot) :focus-visible,.lrest summary:focus-visible{outline:2px solid #536a54!important;outline-offset:3px}
+@media(max-width:420px){.qt .wellness-quick-card{gap:10px!important;padding:10px 12px!important;font-size:15px!important}.qt .wellness-quick-card i{font-size:24px!important}.lgo,.lgo .btn:first-child{width:100%}}
+.wback{min-height:44px!important}
+.lgo .btn,.lact .btn{width:auto!important;padding:0 22px!important}.lact .btn{padding:0 16px!important}
+.lex{padding:2px 14px}.lex .linkbtn{font-size:15px}
+.lcols h2,.llist,.lrest h2,h2:has(+.llist),h2:has(+.sub+.llist){font-size:17px!important;font-weight:600!important;color:var(--wink)}
+.lcols select.field{font-family:inherit!important;color:var(--wink);background:#fbfaf5}.lseg button{border:0!important;background:none;font-family:inherit}.lseg button[aria-pressed=true]{background:#4a6444!important;color:#fff!important}
+@media(max-width:760px){.w-laundry img{display:none!important}}
+@media(max-width:420px){.lgo .btn:first-child{width:100%!important}}
