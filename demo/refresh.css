@@ -1,5 +1,5 @@
 /* Light glass refresh, to his brief of 31 Dec 2026. Wellness demo only. Loaded last. */
-html[data-look=calm]{--wink:#29332b;--wsub:#4d584d;--wline:rgba(86,105,86,.23);--wbase:#f7f6f1;--fg:#29332b;--muted:#4d584d;--faint:#566155;--bg:#f4f1e8}
+html[data-look=calm]{--wink:#29332b;--wsub:#3f493f;--wline:rgba(86,105,86,.23);--wbase:#f7f6f1;--fg:#29332b;--muted:#3f493f;--faint:#475147;--bg:#f4f1e8}
 /* one card for every quick action */
 .wellness-quick-card{position:relative;isolation:isolate;overflow:hidden;min-height:88px;padding:16px;color:var(--wink)!important;background:var(--wbase)!important;border:1px solid var(--wline)!important;border-radius:16px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 4px 16px rgba(40,52,43,.07)!important;transition:border-color .2s,box-shadow .2s}
 .wellness-quick-card::before{content:""!important;position:absolute!important;inset:0!important;z-index:-1;opacity:.8;pointer-events:none;background:linear-gradient(90deg,rgba(251,250,247,.95) 30%,rgba(251,250,247,.22) 100%),url("../images/wellness/glass-sage.webp") center/cover!important}
@@ -7,8 +7,6 @@ html[data-look=calm]{--wink:#29332b;--wsub:#4d584d;--wline:rgba(86,105,86,.23);-
 .wellness-quick-card::after{display:none!important}
 .wellness-quick-card:hover{border-color:rgba(74,100,68,.6)!important;box-shadow:inset 0 1px 0 #fff,0 6px 20px rgba(40,52,43,.12)!important}
 .wellness-quick-card:focus-visible{outline:2px solid #536a54!important;outline-offset:3px}
-html[data-glass=glass] .wellness-quick-card{background:rgba(247,246,241,.8)!important}
-@supports (backdrop-filter:blur(1px)){html[data-glass=glass] .wellness-quick-card{backdrop-filter:blur(10px)}}
 /* simple home */
 body.wellmode .home2.wel{grid-template-columns:minmax(0,1fr);grid-template-areas:"main" "strip" "foot"}
 .home2.wel .h2main{padding-bottom:20px!important}
@@ -39,8 +37,6 @@ body.retreat .qt button:last-child:nth-child(odd){grid-column:1/-1}
 .qt button{min-width:0!important;width:100%!important}.qt .wellness-quick-card{display:flex!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center;gap:14px;min-height:64px!important;padding:10px 18px!important;text-align:left;font-weight:600!important;font-size:16px!important}.qt .wellness-quick-card i{color:#4a6444;font-size:28px!important}.qt .wellness-quick-card.on{background:#4a6444!important;color:#fff!important}.qt .wellness-quick-card.on::before{display:none}.qt .wellness-quick-card.on i{color:#fff}
 .plate.wb{background:#f1eee4!important}.plate.wb .tag{color:#fff}
 /* panels: solid enough to read on in both looks */
-html[data-glass=calm] body.wellmode .panel:not(:has(.home2)){background:rgba(250,248,242,.96)!important}
-html[data-glass=glass] body.wellmode .panel:not(:has(.home2)){background:rgba(250,248,242,.84)!important}
 /* settings, always in reach */
 .wset{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--wline);background:rgba(251,250,247,.94);color:var(--wink);font:600 14px/1 inherit;font-family:inherit;cursor:pointer}.wset i{font-size:20px}.wset:hover{border-color:#4a6444}.wset:focus-visible{outline:2px solid #536a54;outline-offset:3px}
 @media(max-width:1180px){body.retreat .hbar{grid-template-columns:1fr!important}.home2.wel .h2grid.g3{grid-template-columns:repeat(2,minmax(0,1fr))!important}.home2.wel .h2strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -85,10 +81,8 @@ html[data-theme=dark] .wellness-quick-card{box-shadow:inset 0 1px 0 rgba(255,255
 html[data-theme=dark] .wellness-quick-card::before{opacity:1;background:linear-gradient(90deg,rgba(33,41,35,.97) 30%,rgba(33,41,35,.8) 100%),url("../images/wellness/glass-sage.webp") center/cover!important}
 html[data-theme=dark] .wellness-quick-card:nth-child(even)::before{background:linear-gradient(90deg,rgba(35,42,36,.97) 30%,rgba(38,44,38,.84) 100%),url("../images/wellness/glass-ivory.webp") center/cover!important}
 html[data-theme=dark] .wellness-quick-card:hover{border-color:#a9c8a0!important}
-html[data-theme=dark][data-glass=glass] .wellness-quick-card{background:rgba(29,36,31,.7)!important}html[data-theme=dark][data-glass=glass] .wellness-quick-card::before{opacity:.82}
 html[data-theme=dark] :is(.home2.wel .h2card .h2ic,.qt .wellness-quick-card i){color:#a9c8a0!important}
 html[data-theme=dark] .home2.wel .mood button{background:rgba(35,43,37,.94)!important}html[data-theme=dark] .mood button[aria-pressed=true]{background:#a9c8a0!important;color:#172018!important}
-html[data-theme=dark][data-glass=calm] body.wellmode .panel:not(:has(.home2)){background:rgba(27,33,28,.97)!important}html[data-theme=dark][data-glass=glass] body.wellmode .panel:not(:has(.home2)){background:rgba(27,33,28,.86)!important}
 html[data-theme=dark] .plate.wb{background:#d9d5c6!important}
 html[data-theme=dark] :is(.wset,.wdk){background:rgba(35,43,37,.94);color:#f3f0e6}html[data-theme=dark] .wdk::before{background:#a9c8a0}html[data-theme=dark] .wdk i:last-child{color:#172018}
 html[data-theme=dark] .lname .lu{color:#eeb98f}html[data-theme=dark] .lcols select.field{background:#2a322c}html[data-theme=dark] .lseg{background:rgba(214,224,206,.1)}html[data-theme=dark] .lseg button[aria-pressed=true]{background:#a9c8a0!important;color:#172018!important}html[data-theme=dark] .lgo .btn:not(.line){background:#f3f0e6!important}
@@ -98,3 +92,50 @@ html[data-page=wellness][data-pic=dark] #pic::after{background:rgba(15,20,16,.35
 @media(prefers-reduced-transparency:reduce){html[data-theme=dark] .wellness-quick-card{background:#232b25!important}}
 @media(max-width:420px){.top .foot,.nav .wrap{gap:6px!important}.wdk{width:70px}.wdk[aria-checked=true]::before{translate:26px 0}}
 .plate.wb svg text{fill:#3b443b!important;opacity:1!important}
+
+/* appearance: one set of colours for every surface, driven by demo/theme.js */
+html[data-ap]{--wpan:#faf8f2;--wpant:color-mix(in srgb,var(--wpan) 100%,var(--wtc))}html[data-ap][data-theme=dark]{--wpan:#1d241f}
+html[data-ap]:not([data-wtinted=none]){--wpant:color-mix(in srgb,var(--wpan) 84%,var(--wtc))}
+html[data-ap][data-look][data-theme]{--gl:color-mix(in srgb,var(--wpant) var(--wopp),transparent);--rail:color-mix(in srgb,var(--wpant) max(var(--wopp),84%),transparent);--wbase:var(--wpant)}
+html[data-ap] body.wellmode .panel:not(:has(.home2)){background:var(--gl)!important}
+html[data-ap] .wellness-quick-card{background:var(--gl)!important;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur))}
+html[data-ap][data-theme=light] .wellness-quick-card::before{opacity:.5}html[data-ap][data-theme=dark] .wellness-quick-card::before{opacity:.5}
+html[data-ap]:not([data-wtinted=none]) .wellness-quick-card::before,html[data-ap=clear] .wellness-quick-card::before{opacity:.22!important}html[data-ap=solid] .wellness-quick-card::before{opacity:0!important}
+html[data-ap] :is(.wset,.wdk){background:var(--rail)}
+html[data-pic=bright] #pic::after{background:rgba(255,250,244,calc(.28 + var(--wdim)*.7))!important}html[data-page=wellness][data-pic=bright] #pic::after{background:rgba(255,250,244,calc(.5 + var(--wdim)*.5))!important}
+html[data-pic=dark] #pic::after{background:rgba(15,20,16,calc(.05 + var(--wdim)*.95))!important}html[data-wbg=photo][data-wbgs] body.wellmode{--wwash:calc(50% + var(--wdim)*48%)}
+.lookw{display:none!important}
+.apcard{display:flex!important;width:100%;align-items:center;gap:16px;margin:16px 0 20px;text-align:left}.apcard .h2ic{font-size:30px;color:#4a6444;border:0!important;background:none!important;padding:0!important;margin:0!important;width:auto!important;height:auto!important}html[data-theme=dark] .apcard .h2ic{color:#a9c8a0}.apcard .h2tx{display:grid;gap:2px;margin:0!important;flex:1}.apcard b{font-size:18px;font-weight:600}.apcard small{font-size:15px;color:var(--wsub)}.apgo{font-size:20px}
+.appage{margin-top:16px}
+.appv{position:sticky;top:-28px;z-index:3;height:170px;border-radius:16px;overflow:hidden;border:1px solid var(--wline);background:var(--bg);display:grid;place-items:center;isolation:isolate}
+.appw{position:absolute;inset:0;z-index:-1;background:var(--pic) 70% 50%/cover}html[data-theme=dark] .appw{filter:brightness(.42) saturate(.7) sepia(.12)}.appw::after{content:"";position:absolute;inset:0;background:rgba(255,250,244,calc(.28 + var(--wdim)*.7))}html[data-theme=dark] .appw::after{background:rgba(0,0,0,calc(var(--wdim)*.95))}
+html[data-wbg]:not([data-wbg=""]):not([data-wbg=photo]) .appw{background:var(--bg);filter:none}html[data-wbg]:not([data-wbg=""]):not([data-wbg=photo]) .appw::after{display:none}html[data-wbg=photo] .appw{background:var(--wphoto) center/cover}
+.appc{display:grid;gap:4px;width:min(300px,80%);padding:16px 18px;border-radius:14px;border:1px solid var(--wline);background:var(--gl);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));color:var(--wink)}.appc b{font-size:18px;font-weight:600}.appc small{font-size:14px;color:var(--wsub)}.appc span{justify-self:start;margin-top:6px;padding:8px 14px;border-radius:99px;background:var(--on);color:var(--onink);font-size:14px;font-weight:600}
+.aptabs,.apseg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--wink) 9%,transparent)}.aptabs{margin:16px 0 8px}.apseg.wrap{grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+:is(.aptabs,.apseg) button{min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 8px;border:0;border-radius:10px;background:none;color:var(--wink);font-weight:600;font-size:15px;cursor:pointer}.aptabs button,.apseg button:not([style]){font-family:inherit}.aptabs i{font-size:19px}:is(.aptabs,.apseg) button[aria-pressed=true]{background:var(--on);color:var(--onink)}
+.apg h2{font-size:24px!important;font-weight:600;margin:20px 0 12px}.apg h3{font-size:17px;font-weight:600;margin:26px 0 8px;color:var(--wink)}.apg>h2+h3{margin-top:0}.apg .sub{margin:-4px 0 10px;font-size:15px;color:var(--wsub)}
+.apwall{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.apwall button{position:relative;padding:0 0 2px;border:0;background:none;text-align:left;color:var(--wink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer;border-radius:12px}.apwall img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:12px;margin-bottom:6px;outline:1px solid var(--wline);outline-offset:-1px;filter:none!important}
+.apwall [aria-pressed=true] img{outline:3px solid var(--on);outline-offset:2px}.apwall [aria-pressed=true]::after{content:"✓";position:absolute;right:8px;top:8px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--on);color:var(--onink);font-weight:700}
+.apsw{display:flex;flex-wrap:wrap;gap:8px}.apsw button{min-height:44px;display:flex;align-items:center;gap:8px;padding:0 14px 0 8px;border-radius:99px;border:1px solid var(--wline);background:none;color:var(--wink);font:600 15px/1 inherit;font-family:inherit;cursor:pointer}.apsw i{width:28px;height:28px;border-radius:50%;border:1px solid var(--wline)}.apsw [aria-pressed=true]{border-color:var(--on);box-shadow:inset 0 0 0 1px var(--on);background:color-mix(in srgb,var(--on) 16%,transparent)}
+.apsurf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.apsurf button{display:flex;align-items:center;gap:12px;min-height:72px;padding:10px;border-radius:14px;border:1px solid var(--wline);background:none;color:var(--wink);text-align:left;font-family:inherit;cursor:pointer}.apsurf span{display:grid;gap:2px}.apsurf b{font-size:16px;font-weight:600}.apsurf small{font-size:14px;color:var(--wsub)}.apsurf [aria-pressed=true]{border-color:var(--on);box-shadow:inset 0 0 0 1px var(--on);background:color-mix(in srgb,var(--on) 14%,transparent)}
+.apsurf i{position:relative;flex:none;width:52px;height:52px;border-radius:10px;overflow:hidden;background:var(--pic) 80% 50%/cover #b9c3ad}.apsurf i::after{content:"";position:absolute;inset:12px 6px 6px;border-radius:6px;border:1px solid rgba(255,255,255,.5);background:rgba(250,248,242,.8);backdrop-filter:blur(6px)}.apsurf .aps-clear::after{background:rgba(250,248,242,.5);backdrop-filter:blur(1px)}.apsurf .aps-calm::after{background:rgba(250,248,242,.94)}.apsurf .aps-solid::after{background:#faf8f2;border-color:#d8d4c6}
+.apbtn{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}.apbtn .btn{width:auto;min-height:44px;padding:0 20px}.apbtn .linkbtn{min-height:44px;font-size:15px}.apfoot{margin-top:28px;padding-top:18px;border-top:1px solid var(--wline)}.apfoot .sub{margin:0 0 12px;font-size:15px}
+.appage :focus-visible{outline:3px solid var(--on)!important;outline-offset:3px}
+body.retreat:has(.appage) .stage{display:none}body.retreat:has(.appage) .panel{grid-column:1/-1;width:100%;max-width:860px;margin:0 auto}
+@media(max-width:900px){.appv{top:72px;height:140px}.appc{padding:12px 16px}}@media(max-width:420px){.apwall{grid-template-columns:repeat(2,minmax(0,1fr))}.apsurf small{font-size:13px}.aptabs button{font-size:14px;gap:5px;padding:0 4px}}
+@media(prefers-reduced-transparency:reduce){html[data-ap] .wellness-quick-card::before{opacity:0!important}}
+/* front page: five sections */
+html[data-page=wellness] :is(section[id]){scroll-margin-top:96px}
+.jump{display:none}
+html[data-page=wellness] :is(.spaces,.split,.priv,.cta){padding:44px 0}html[data-page=wellness] .split.cont{padding-top:0;margin-top:-20px}html[data-page=wellness] .split h3{font-size:clamp(24px,2.4vw,34px);font-weight:500;letter-spacing:-.02em;line-height:1.12;margin:0 0 12px}html[data-page=wellness] .split.cont .wrap{grid-template-columns:1fr minmax(0,320px)}
+.priv .qh{grid-column:1;font-size:clamp(24px,2.4vw,34px);font-weight:500;letter-spacing:-.02em;line-height:1.12;margin:0;border-top:1px solid var(--line);padding-top:28px}.priv .qa{border-top:1px solid var(--line);padding-top:10px}
+html[data-page=wellness] .nav nav{gap:22px}.cta .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}.cta .ctas .btn{min-height:48px;padding:0 24px;display:inline-flex;align-items:center}.cta .btn:not(.sage){background:none!important;color:var(--fg)!important;border:1px solid var(--line)!important}
+html.bigtext[data-page=wellness] body>section{zoom:1.12}
+@media(max-width:1080px){html[data-page=wellness] .nav nav a:not(.btn){display:none}.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}.jump a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:99px;background:var(--rail);border:1px solid var(--line);color:var(--fg);text-decoration:none;font-weight:600;font-size:15px}}
+@media(max-width:860px){html[data-page=wellness] .split.cont .wrap{grid-template-columns:1fr}html[data-page=wellness] .sp{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}html[data-page=wellness] .sp a{min-height:0;padding:10px}html[data-page=wellness] .sp h3{font-size:18px}.sp p{font-size:14px}.priv .qa{border:0;padding:0}}
+.apcard.apcard{flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;padding:16px 20px!important;min-height:80px!important}.apcard.apcard .h2tx{flex:1;align-self:center}
+@media(max-width:900px){.appv{top:8px}}
+@media(max-width:420px){.apsurf{grid-template-columns:1fr}.apsurf button{min-height:64px;padding:6px 10px}}
+html[data-ap][data-theme=light]{--muted:#3f493f;--faint:#475147;--soft:#475147}html[data-ap] #panel small{opacity:1}
+@media(max-width:420px){.bigtext .aptabs i{display:none}.bigtext .aptabs button{font-size:13px;padding:0 2px}.bigtext :is(.apseg,.aptabs){grid-auto-columns:minmax(0,1fr)}.bigtext .apseg button{font-size:13px;padding:0 2px}}
+html[data-ap] body.wellmode :is(.ticks,.ticks span,.sl-top output small,.row .t,.done .t,.t.done){color:var(--wsub)!important;opacity:1!important}
