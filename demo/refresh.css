@@ -177,3 +177,5 @@ body.wellmode .chip.on:not([aria-pressed]),body.wellmode .chip.on{background:var
 @media(max-width:480px){.mcats button{font-size:14px;min-height:58px}.mlist .mt{flex-direction:column;align-items:flex-end}.minfo div{grid-template-columns:1fr;gap:2px}.mfil button{padding:0 11px}}
 @media(max-width:380px){.bigtext .mcats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .wtop:has(~.mrec),.wtop:has(~.block .mback){display:none!important}
+/* no photo beside the Home headline (his ask, 1 Jan 2027) */
+.whero{grid-template-columns:minmax(0,1fr)!important}

@@ -41,7 +41,7 @@ with sync_playwright() as p:
     g.goto(U+'app.html#wellness'); g.wait_for_timeout(1300)
     g.locator('.h2flare').first.click() if g.locator('.h2flare').count() else print('no flare link'); g.wait_for_timeout(900); g.screenshot(path='r2.png'); print('flare text:',re.findall(r'[^\n]*[Ff]lare mode[^\n]*',g.inner_text('body'))[:4])
     g=pg(390,844,reduced_motion='reduce'); ok('reduced motion: cards still',g.evaluate("(()=>{let s=getComputedStyle(document.querySelector('.wellness-quick-card'));return s.animationName=='none'||parseFloat(s.animationDuration)<.02})()"))
-    ld={x.split('/')[-1] for x in OUT if 'images/wellness' in x}; want=set(os.listdir('/home/claude/wellness-demo/images/wellness')); ok('all 16 pictures load',ld>=want,want-ld)
+    ld={x.split('/')[-1] for x in OUT if 'images/wellness' in x}; want=set(os.listdir('/home/claude/wellness-demo/images/wellness')); ok('all the room pictures load',ld>=want,want-ld)
     ok('only light backgrounds fetched',not [x for x in OUT if 'backgrounds/' in x and not any(k in x for k in ['garden-window','rose-garden']+os.listdir('/home/claude/wellness-demo/dist/images/backgrounds'))])
     print('errors',set(E),'missing',set(M)); b.close()
 i=Image.new('RGB',(1940,1220),'#888')
