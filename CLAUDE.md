@@ -162,3 +162,5 @@ The site and app share the look of his Command OS (first built as Command Centre
   - home.html: sections sit on the page without glass boxes, and the picture dims after the first scroll (`.past body::before`, end of css/home.css). Pricing is three lines (`.prow`). Command OS is one text link in the hero (the big card stays in the app). The tour pop-up is gone; "How it works" opens the same guide.
   - wellness.html: the six spaces are pictures (images/site/space-*.webp, cropped from the existing room pictures). No pictures of people on the site pages.
   - The Combined plan is shown as "Both centres" everywhere; its code name is still `combined`.
+- Springy page changes in the rooms (founder, 2 Jan 2027, same motion as Command OS): `keep()`, `spring()` in js/app-look.js and the "springy page changes" block in css/app-look.css. The old page leaves on a layer above (`.gst`), the new one is usable at once. Up or down follows the room order. Never in Wellness, Calm or reduced motion.
+- js/scene.js uses ids `scwat` and `scslp`. It used to share `wat` and `slp` with the water and sleep sliders in js/app.js, which broke them. Never reuse an id from app.js there.
