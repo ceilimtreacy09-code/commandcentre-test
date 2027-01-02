@@ -69,10 +69,10 @@ function paintScene(){
   document.getElementById('fj').innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
   ${lg('sky',1,[[0,'#455f60'],[.16,'#6d7b74'],[.3,'#a4978a'],[.4,'#d9ad8a'],[.47,'#efcfa8'],[.52,'#e3d3bb']])}
   ${lg('h1',1,[[0,'#8fa39d'],[1,'#c9cdbf']])}${lg('h2',1,[[0,'#6d8e8b'],[1,'#b4c2b8']])}${lg('h3',1,[[0,'#4a7472'],[1,'#94aea6']])}
-  ${lg('wat',1,[[0,'#d9d2c0'],[.1,'#a9bdb5'],[.3,'#4f8885'],[.62,'#17595b'],[1,'#07393d']])}
+  ${lg('scwat',1,[[0,'#d9d2c0'],[.1,'#a9bdb5'],[.3,'#4f8885'],[.62,'#17595b'],[1,'#07393d']])}
   ${lg('mtn',1,[[0,'#6b6a48'],[.35,'#3f5f3c'],[.7,'#1f4a38'],[1,'#12382f']])}
   ${lg('clf',1,[[0,'#f0a265'],[.5,'#c06f43'],[1,'#77553f']])}
-  ${lg('slp',1,[[0,'#3f6156'],[.4,'#1d4438'],[1,'#0c2a22']])}
+  ${lg('scslp',1,[[0,'#3f6156'],[.4,'#1d4438'],[1,'#0c2a22']])}
   ${lg('gra',1,[[0,'#94934a'],[.3,'#66732f'],[1,'#2c3b1a']])}
   ${lg('pth',1,[[0,'#d9c4a0'],[1,'#8c7a60']])}
   ${lg('shade',1,[[0,'#0d211f',.5],[.24,'#0d211f',.1],[.6,'#0d211f',0],[1,'#071a18',.34]])}
@@ -99,7 +99,7 @@ function paintScene(){
     <path d="${area(far3,620)}" fill="url(#h3)"/>
     <path d="${wood(far3,420,5,10,0,46)}" fill="#3e6a66" opacity=".45"/>
     <ellipse cx="620" cy="496" rx="420" ry="34" fill="url(#mist)"/>
-    <g clip-path="url(#cw)"><rect x="370" y="466" width="1076" height="430" fill="url(#wat)" filter="url(#wave)"/>
+    <g clip-path="url(#cw)"><rect x="370" y="466" width="1076" height="430" fill="url(#scwat)" filter="url(#wave)"/>
       <path d="M790 540C930 590 1130 640 1460 700V800C1200 742 960 650 790 556Z" fill="#0c3a33" opacity=".55" filter="url(#b14)"/>
       <ellipse cx="1290" cy="800" rx="190" ry="70" fill="url(#ref)" opacity=".7"/>
       <ellipse cx="640" cy="540" rx="120" ry="46" fill="#f1e2c6" opacity=".5" filter="url(#b14)"/>
@@ -111,7 +111,7 @@ function paintScene(){
     <path d="${shore}" stroke="#d6d8c4" stroke-width="2.4" fill="none" opacity=".35"/>
     <g mask="url(#m2)"><ellipse cx="1190" cy="530" rx="430" ry="130" fill="url(#mist)" filter="url(#cl2)"/></g>
     <ellipse cx="1210" cy="428" rx="330" ry="34" fill="url(#mist)" opacity=".75" transform="rotate(-13 1210 428)"/>
-    <path d="${area(slope,900)}" fill="url(#slp)" filter="url(#leaf)"/>
+    <path d="${area(slope,900)}" fill="url(#scslp)" filter="url(#leaf)"/>
     <path d="M600 474C560 522 450 542 380 622" stroke="#e8e2cc" stroke-width="3" fill="none" opacity=".3" filter="url(#b3)"/><path d="${wood(slope,520,16,34,2,120)}" fill="#1f4a3c"/>
     <g mask="url(#m2)"><ellipse cx="250" cy="530" rx="400" ry="130" fill="url(#mist)" filter="url(#cl1)"/></g>
     <ellipse cx="190" cy="560" rx="300" ry="40" fill="url(#mist)" opacity=".7" transform="rotate(20 190 560)"/>
@@ -138,12 +138,12 @@ function paintScene(){
 // split the painted fjord into layers, so near things move more than far ones
 function layers(){
  const S=document.getElementById('fj'),svg=S.querySelector('svg'),g=svg.querySelector('g.glass'),kids=[...g.children],vb=svg.getAttribute('viewBox'),wrap=(els,k,c='')=>`<div class="ly g" style="--k:${k}"><svg class="${c}" viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${els.map(e=>e.outerHTML).join('')}</svg></div>`;
- const at=f=>kids.findIndex(f),has=(e,s)=>e.outerHTML.includes(s),wat=at(e=>has(e,'url(#cw)')),slope=at(e=>has(e,'url(#slp)')),fore=at(e=>has(e,'url(#gra)')),run=at(e=>(e.getAttribute('transform')||'').startsWith('translate(268')),N=kids.length-1;
+ const at=f=>kids.findIndex(f),has=(e,s)=>e.outerHTML.includes(s),scwat=at(e=>has(e,'url(#cw)')),slope=at(e=>has(e,'url(#scslp)')),fore=at(e=>has(e,'url(#gra)')),run=at(e=>(e.getAttribute('transform')||'').startsWith('translate(268')),N=kids.length-1;
  const cl=kids.slice(0,slope).filter(e=>has(e,'url(#cl')),cl2=kids.slice(slope,fore).filter(e=>has(e,'url(#cl')),sun=kids[at(e=>has(e,'url(#sun)'))],no=e=>!has(e,'url(#cl')&&e!=sun;
  const r=kids[run],p=[...r.children];
  // the runner gets hips and shoulders: two legs, two arms, a body that bobs
  const st='stroke-linecap="round" stroke-linejoin="round" fill="none"',man=`<g transform="translate(268 668)" ${st}><ellipse cx="6" cy="48" rx="15" ry="3" fill="#1d2410" opacity=".5"/><g class="bob"><g class="leg"><path d="M0 24L-4 34L-1 46" stroke="#c99a78" stroke-width="3.4"/><path d="M-3 22L-3 27" stroke="#15191a" stroke-width="5"/><path d="M-2 47h5" stroke="#f47f4c" stroke-width="2.6"/></g><g class="leg b"><path d="M1 24L7 33L2 40" stroke="#c99a78" stroke-width="3.4"/><path d="M3 22L5 28" stroke="#15191a" stroke-width="5"/><path d="M1 41h5" stroke="#f47f4c" stroke-width="2.6"/></g><path d="M0 4V20" stroke="#26383e" stroke-width="9"/><path class="arm" d="M-5 5L-9 13L-5 18" stroke="#c99a78" stroke-width="2.8"/><path class="arm b" d="M5 5L10 12L8 17" stroke="#c99a78" stroke-width="2.8"/><circle cx="1" cy="-5" r="4.4" fill="#3a2a20"/></g></g>`;
- const html=wrap(kids.slice(0,wat).filter(no),.25)+wrap([sun],.25,'breathe')+wrap(cl.slice(0,1),.35,'drift')+wrap(kids.slice(wat,slope).filter(no),.55)+wrap(cl.slice(1),.7,'drift b')+wrap(kids.slice(slope,fore).filter(no),.95)+wrap(cl2,1.1,'drift')+wrap(kids.slice(fore,N).filter(e=>e!=r),1.6)+`<div class="ly g rn" style="--k:1.6"><svg viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${man}</svg></div>`+wrap([kids[N]],0);
+ const html=wrap(kids.slice(0,scwat).filter(no),.25)+wrap([sun],.25,'breathe')+wrap(cl.slice(0,1),.35,'drift')+wrap(kids.slice(scwat,slope).filter(no),.55)+wrap(cl.slice(1),.7,'drift b')+wrap(kids.slice(slope,fore).filter(no),.95)+wrap(cl2,1.1,'drift')+wrap(kids.slice(fore,N).filter(e=>e!=r),1.6)+`<div class="ly g rn" style="--k:1.6"><svg viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${man}</svg></div>`+wrap([kids[N]],0);
  g.remove();svg.insertAdjacentHTML('afterend',html);S.insertAdjacentHTML('beforeend','<canvas></canvas>')}
 /* the air above the scene: birds, glints, fireflies, shooting stars, runners on the track */
 const air=(()=>{let cv,cx,W,H,s,ox,oy,P=[],B=[],T=[],shot=null,last=0,tx=0,ty=0,px=0,py=0,cam=0,slow=0,lite=false,rate=33,track,topo;const R=rng(5),rr=(a,b)=>a+(b-a)*R();

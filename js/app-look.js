@@ -23,8 +23,29 @@
     } else if (rail.offsetWidth && rail.querySelector('.disc')?.style.opacity !== '1') look.glide(rail, true);
     // a new room or home arrives with movement; changes inside a room don't
     const now = p.at + wel;
-    if (now !== lastNav) { const first = !lastNav; lastNav = now; for (const v of [$('#panel .view'), wel && $('#whome')]) if (v && !look.still.matches) { v.classList.remove('arrive'); [...v.querySelectorAll('.h2card,.h2strip.rooms button,.block')].forEach((e, k) => e.style.setProperty('--n', k)); if (look.soft()) [...v.querySelectorAll('.h2card,.h2sec,.mood,.h2flare,.h2strip,.welcome,.qt button,.wrooms li,.block')].forEach((e, k) => e.style.setProperty('--n', Math.min(k, 14))); if (!look.quiet() || look.soft()) { const h = v.querySelector('h1'); if (h && !h.querySelector('.w')) { look.words(h); h.querySelectorAll('.w').forEach(w => w.classList.add('go1')); } } void v.offsetWidth; v.classList.add('arrive'); } if (!first) { const k = all.findIndex(a => a[3]); window.CCScene?.cam((3 - k) * 3); } }
+    if (now !== lastNav) { const first = !lastNav, was = lastNav; lastNav = now; if (!first && !wel && !was.endsWith('true')) spring(was, now); old = null; for (const v of [$('#panel .view'), wel && $('#whome')]) if (v && !look.still.matches) { v.classList.remove('arrive'); [...v.querySelectorAll('.h2card,.h2strip.rooms button,.block')].forEach((e, k) => e.style.setProperty('--n', k)); if (look.soft()) [...v.querySelectorAll('.h2card,.h2sec,.mood,.h2flare,.h2strip,.welcome,.qt button,.wrooms li,.block')].forEach((e, k) => e.style.setProperty('--n', Math.min(k, 14))); if (!look.quiet() || look.soft()) { const h = v.querySelector('h1'); if (h && !h.querySelector('.w')) { look.words(h); h.querySelectorAll('.w').forEach(w => w.classList.add('go1')); } } void v.offsetWidth; v.classList.add('arrive'); } if (!first) { const k = all.findIndex(a => a[3]); window.CCScene?.cam((3 - k) * 3); } }
   }
+  /* Springy page changes, the same as Command OS (its bye, rise and word moves). Command rooms only: Wellness keeps its soft fades.
+     The old page leaves on a layer above, so the new one is in place at once and nothing waits. */
+  const ORDER = ['kitchen', 'gym', 'bedroom', 'office', 'journal', 'hallway'];
+  const place = k => { const [r, sp, , simple, home] = k.split('|'); return simple === 'true' && home.startsWith('true') ? 0 : ORDER.indexOf(r) + 1 + (sp ? .5 : 0); };
+  let old = null;
+  function keep() {   // a picture of the page, taken just before a tap changes it
+    old = null; if (look.quiet() || look.still.matches || !window.CC_NAV || window.CC_NAV().wel) return;
+    old = [$('#plate'), $('#panel')].filter(e => e && e.offsetWidth && e.checkVisibility?.() !== false).map(e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e), k = e.cloneNode(true); k.removeAttribute('id'); k.classList.remove('spr');
+      for (const n of ['padding', 'background', 'borderRadius', 'boxShadow', 'fontSize', 'overflow']) k.style[n] = c[n]; k.style.borderColor = c.borderColor; return { k, r, top: e.scrollTop, plate: e.id === 'plate' }; });
+  }
+  function spring(was, now) {
+    if (look.quiet() || look.still.matches) return;
+    const from = place(was), to = place(now), same = was.split('|')[0] === now.split('|')[0] && from > 0 && to > 0, dir = to < from ? -1 : 1, home = to === 0; H.style.setProperty('--dir', dir);
+    (old || []).forEach(o => { if (o.plate && same) return; const g = document.createElement('div'); g.className = 'gst'; g.inert = true; g.setAttribute('aria-hidden', 'true'); Object.assign(g.style, { left: o.r.left + 'px', top: o.r.top + 'px', width: o.r.width + 'px', height: o.r.height + 'px' }); g.append(o.k); B.append(g); o.k.scrollTop = o.top; setTimeout(() => g.remove(), 300); });
+    for (const e of [!same && !home && $('#plate'), !home && $('#panel')]) if (e) { e.classList.remove('spr'); void e.offsetWidth; e.classList.add('spr'); clearTimeout(e.spr); e.spr = setTimeout(() => e.classList.remove('spr'), 1500); }
+  }
+  document.addEventListener('click', e => { if (e.target.closest('[data-cgo],[data-chome],[data-spot],#back,.dock button')) keep(); }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') keep(); }, true);
+  // the next room's picture is fetched as you reach for it, so it never lands late
+  const got = new Set(), fetchPic = e => { const r = e.target.closest?.('[data-cgo]')?.dataset.cgo.split(':')[0]; if (r && !got.has(r)) { got.add(r); new Image().src = `images/rooms/${r}.webp`; } };
+  for (const n of ['pointerover', 'pointerdown', 'focusin']) document.addEventListener(n, fetchPic, { passive: true });
   function open() {
     const p = window.CC_NAV(), wel = p.wel; back = document.activeElement;
     const items = wel ? p.logs : p.acts.map(([r, sp, ph, title, desc]) => `<button type="button" data-cgo="${r}:${sp}"><i class="ph-light ph-${ph}" aria-hidden="true"></i><span><b>${title}</b><small>${desc}</small></span></button>`);
