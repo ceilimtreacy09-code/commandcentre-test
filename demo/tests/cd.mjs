@@ -1,0 +1,9 @@
+import http from 'node:http';import fs from 'node:fs';import {DatabaseSync} from 'node:sqlite';
+const R='/home/claude/command-demo/',f=await import(R+'functions/api/feedback.js'),db=new DatabaseSync(':memory:');db.exec(fs.readFileSync(R+'demo/schema.sql','utf8'));
+const st=q=>{let a=[];const c=()=>{const p=[];const t=q.replace(/\?(\d+)?/g,(_,n)=>{p.push(n?a[n-1]:a[p.length]);return'?'});return[t,p]};const o={bind(...x){a=x;return o},async first(){const[t,p]=c();return db.prepare(t).get(...p)??null},async run(){const[t,p]=c();return db.prepare(t).run(...p)}};return o};
+const env={DB:{prepare:st},FEEDBACK_TO:'owner@x.ie'};const mails=[];globalThis.fetch=async(u,o)=>{mails.push({u:String(u),k:o.headers['api-key'],b:JSON.parse(o.body)});return new Response('{}',{status:env.bad?500:201})};
+const T={html:'text/html',css:'text/css',js:'text/javascript',webp:'image/webp',png:'image/png',svg:'image/svg+xml',woff2:'font/woff2'};
+http.createServer(async(q,s)=>{const u=new URL(q.url,'http://localhost:8793');let b='';for await(const x of q)b+=x;
+ if(u.pathname=='/ctl'){const c=JSON.parse(b||'{}');if('key'in c)env.BREVO_KEY=c.key;if('bad'in c)env.bad=c.bad;if(c.sql)db.exec(c.sql);return s.end(JSON.stringify({rows:db.prepare('select * from feedback').all(),hits:db.prepare('select * from hits').all(),mails}))}
+ if(u.pathname=='/api/feedback'){const w=[];const rq=new Request(u,{method:q.method,headers:{...q.headers,'CF-Connecting-IP':q.headers['x-ip']||'1.2.3.4'},...(q.method=='GET'?{}:{body:b})});const r=await(q.method=='POST'?f.onRequestPost({request:rq,env,waitUntil:p=>w.push(p)}):f.onRequest());await Promise.all(w);s.writeHead(r.status,Object.fromEntries(r.headers));return s.end(await r.text())}
+ let p=u.pathname=='/'?'/index.html':u.pathname;if(!/\.\w+$/.test(p))p+='.html';p=R+'dist'+p;if(!fs.existsSync(p)){s.writeHead(404);return s.end('no')}s.writeHead(200,{'Content-Type':T[p.split('.').pop()]||'text/plain'});s.end(fs.readFileSync(p))}).listen(8793);
